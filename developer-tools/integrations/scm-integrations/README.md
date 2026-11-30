@@ -64,7 +64,9 @@ For detailed steps on migrating from GitHub to GitHub Enterprise, see [Migrate t
 
 In general, Snyk recommends using the new Bitbucket Cloud app integration. However, the new integration does not fit all cases. The information in this section is intended to help you decide which integration is right for you.
 
-See [Migrate to the Snyk Bitbucket Cloud App](organization-level-integrations/bitbucket-cloud.md#migrate-to-the-bitbucket-cloud-app) for detailed migration instructions.
+To switch from the Bitbucket Cloud API token integration, visit [Migrate to the Bitbucket Cloud App](organization-level-integrations/bitbucket-cloud.md#migrate-to-the-bitbucket-cloud-app). Review the effects on existing Projects before you migrate.
+
+If you already use the Bitbucket Cloud App and must replace its original Connect version, visit [Migrate the Bitbucket Cloud App to Forge](organization-level-integrations/bitbucket-cloud-app-forge-migration.md).
 
 **Main capabilities unlocked by the new app integration**
 

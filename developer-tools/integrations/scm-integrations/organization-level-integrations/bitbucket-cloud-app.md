@@ -11,6 +11,8 @@ last_reviewed_source: bulk-sync
 
 {% include "../../../.gitbook/includes/new-navigation-banner.md" %}
 
+{% include "../../../.gitbook/includes/bitbucket-cloud-forge-migration-banner.md" %}
+
 ## Bitbucket Cloud App
 
 The Bitbucket Cloud App is positioned to be the default Bitbucket Cloud integration
