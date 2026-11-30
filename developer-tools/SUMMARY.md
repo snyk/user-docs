@@ -24,6 +24,7 @@
     * [GitLab](integrations/scm-integrations/organization-level-integrations/gitlab.md)
     * [Bitbucket Cloud](integrations/scm-integrations/organization-level-integrations/bitbucket-cloud.md)
     * [Bitbucket Cloud App](integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app.md)
+      * [Migrate the Bitbucket Cloud App to Forge](integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app-forge-migration.md)
     * [Bitbucket Data Center/Server](integrations/scm-integrations/organization-level-integrations/bitbucket-data-center-server.md)
     * [Azure Repositories (TFS)](integrations/scm-integrations/organization-level-integrations/azure-repositories-tfs.md)
   * [Application context for SCM integrations](integrations/scm-integrations/application-context-for-scm-integrations/README.md)
