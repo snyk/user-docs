@@ -5801,7 +5801,7 @@
             "type": "string"
           },
           "aliases": {
-            "description": "Alternate identifiers for this asset, distinct from its natural key. Values are returned in lexicographic order. Omitted when the asset has none.\n",
+            "description": "Alternate identifiers for this asset, distinct from its natural key. For incubating assets, values omit the implicit subtype namespace. Values are returned in lexicographic order. Omitted when the asset has none.\n",
             "items": {
               "maxLength": 1024,
               "minLength": 1,
@@ -5866,6 +5866,15 @@
             "format": "date-time",
             "nullable": true,
             "type": "string"
+          },
+          "policy_labels": {
+            "description": "Labels set by the policy engine",
+            "items": {
+              "maxLength": 64,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "type": "array"
           },
           "risk_score": {
             "description": "Risk score for the asset",
@@ -17216,30 +17225,36 @@
             "additionalProperties": {
               "anyOf": [
                 {
+                  "nullable": true,
                   "type": "string"
                 },
                 {
+                  "nullable": true,
                   "type": "integer"
                 },
                 {
+                  "nullable": true,
                   "type": "number"
                 },
                 {
+                  "nullable": true,
                   "type": "boolean"
                 },
                 {
                   "additionalProperties": true,
+                  "nullable": true,
                   "type": "object"
                 },
                 {
                   "items": {
                     "nullable": true
                   },
+                  "nullable": true,
                   "type": "array"
                 }
               ]
             },
-            "description": "The fields the subtype declares. Keys and value types depend on the subtype.\nObject and array fields have unrestricted nested JSON contents.\n",
+            "description": "The fields the subtype declares. Keys and value types depend on the subtype.\nOptional fields may be null. Required fields must be non-null and present on creation.\nWrites preserve omitted keys and set explicitly null keys to null.\nObject and array fields have unrestricted nested JSON contents.\n",
             "type": "object"
           },
           "subtype": {
@@ -17410,7 +17425,7 @@
             "items": {
               "properties": {
                 "code_flows": {
-                  "description": "The data flows in an application which may trigger a vulnerability.\nOnly populated on Code issues when include_code_flows=true and data flows\nin the issues API are enabled for the tenant.\n",
+                  "description": "The data flows in an application which may trigger a vulnerability.\nOnly populated on Code issues when include_code_flows=true.\n",
                   "items": {
                     "description": "The flow of data from source to sink which can trigger a SAST vulnerability.\n",
                     "properties": {
@@ -23680,7 +23695,7 @@
         "type": "object"
       },
       "ProjectStatus": {
-        "description": "Whether the project containing an issue is currently monitored or de-activated.",
+        "description": "Whether the project containing an issue is currently monitored (active) or deactivated (inactive).",
         "enum": [
           "active",
           "inactive"
@@ -24663,6 +24678,15 @@
             "nullable": true,
             "type": "string"
           },
+          "scm_labels": {
+            "description": "Labels derived from the SCM, such as GitHub custom properties",
+            "items": {
+              "maxLength": 64,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "type": "array"
+          },
           "scm_organization": {
             "description": "SCM organization name",
             "maxLength": 256,
@@ -25240,7 +25264,7 @@
         "type": "object"
       },
       "RsqlFilterString": {
-        "description": "RSQL filter expression for filtering results.\n\n**Supported operators:**\n- `==` (equal), `!=` (not equal)\n- `\u003c` or `=lt=` (less than), `\u003e` or `=gt=` (greater than)\n- `\u003c=` or `=le=` (less than or equal), `\u003e=` or `=ge=` (greater than or equal)\n- `=in=(val1,val2)` (IN list), `=out=(val1,val2)` (NOT IN list)\n- `;` or ` and ` (logical AND), `,` or ` or ` (logical OR) - word operators are case-insensitive\n\n**Wildcard pattern matching:**\nUse `*` (asterisk) for flexible string matching with `==` and `!=` operators:\n- `*value*` - Contains (e.g., `registry==*docker*` matches \"docker.io\")\n- `value*` - Starts with (e.g., `registry==docker*` matches \"docker.io\")\n- `*value` - Ends with (e.g., `name==*nginx` matches \"library/nginx\")\n- `!=*value*` - Does not contain (e.g., `class!=*test*`)\n\nNote: Special SQL characters (%, _) are automatically escaped for security.\n\n**Quoted values:**\nValues can optionally be wrapped in single quotes (`'...'`) or double quotes (`\"...\"`).\nQuotes are stripped before comparison, so `registry=='docker.io'` is equivalent to `registry==docker.io`.\nEscaped quotes inside quoted values are supported (e.g., `name==\"O\\\"Reilly\"`).\nQuoting is required when filtering for empty values (see below).\n\n**Filtering for empty values:**\nUse empty quotes (`''` or `\"\"`) with `==` or `!=` to filter by empty fields:\n- `registry==''` - Matches assets where registry is empty\n- `registry!=''` - Matches assets where registry has a value\n\n**Multi-field substring search:**\nUse the special `q` field to search across multiple fields simultaneously using case-insensitive substring matching:\n- `q==\u003csearch_term\u003e` - Searches across all searchable string fields (labels, tags, registry, repository, name, config_digest, manifest_digest, index_digest, image_tag)\n- Only supports the `==` operator (no wildcards needed - automatically searches for substring matches)\n- Uses case-insensitive pattern matching (PostgreSQL ILIKE)\n- Does not support linguistic features like stemming or ranking\n- Special characters are automatically escaped for security\n- Can be combined with other filters: `q==nginx;type==container_images`\n\n**Supported fields:**\n\nCommon fields (apply to all asset types):\n- `q` (string) - Multi-field substring search (see above)\n- `id` (UUID) - Asset ID\n- `key` (object) - Case-sensitive match against an asset natural key, then its aliases. Requires an asset type sub-field, for example `key.repositories==github.com/843480392`. Supports `==` and `=in=` only. Each value matches at most one asset of that type: the natural-key hit wins when the same value is also an alias of a different asset.\n- `type` (string) - Type of asset. Allowed values: `container_images`\n- `class` (string) - Class of asset (e.g., A, B)\n- `created_at` (timestamp) - Asset creation timestamp (ISO 8601 format)\n- `updated_at` (timestamp) - Asset last update timestamp (ISO 8601 format)\n- `name` (string) - Asset display name\n- `labels` (string array) - Asset labels\n- `tags` (object) - Asset tags. Requires a sub-field (e.g., `tags.env==production`)\n\nContainer image fields (apply when type is `container_images`):\n- `registry` (string) - Container image registry (e.g., docker.io)\n- `repository` (string) - Container image repository path\n- `config_digest` (string) - Image config digest\n- `manifest_digest` (string) - Distribution manifest digest\n- `index_digest` (string) - Distribution index digest\n- `image_tag` (string) - Image tag from discovery source\n- `image_labels` (object) - OCI image config labels. Requires a sub-field (e.g., `image_labels.vendor==nginx`)\n\n**Examples:**\n- `q==nginx` - Multi-field substring search for \"nginx\"\n- `q==docker.io;type==container_images` - Search \"docker.io\" substring in container images only\n- `type==container_images` - Exact match on asset type\n- `registry==*docker*` - Registry contains \"docker\" (wildcard)\n- `created_at\u003e2024-01-01` or `created_at=gt=2024-01-01` - Date comparison\n- `class==A;created_at=ge=2024-01-01` - AND combination\n- `key.repositories==github.com/843480392` - Case-sensitive. The repository whose natural key matches, or the alias when no visible repository has that natural key\n- `key.repositories=in=(github.com/843480392,github.com/snyk/assets-api)` - Several keys, repositories only\n- `labels=in=(production,staging)` - Labels IN list\n- `tags.env==production` - Tag sub-field filter\n- `image_labels.vendor==nginx` - Image label sub-field filter\n- `registry=='docker.io'` - Quoted value (equivalent to `registry==docker.io`)\n- `registry==''` - Assets where registry is empty\n- `registry!=''` - Assets where registry has a value\n",
+        "description": "RSQL filter expression for filtering results.\n\n**Supported operators:**\n- `==` (equal), `!=` (not equal)\n- `\u003c` or `=lt=` (less than), `\u003e` or `=gt=` (greater than)\n- `\u003c=` or `=le=` (less than or equal), `\u003e=` or `=ge=` (greater than or equal)\n- `=in=(val1,val2)` (IN list), `=out=(val1,val2)` (NOT IN list)\n- `;` or ` and ` (logical AND), `,` or ` or ` (logical OR) - word operators are case-insensitive\n\n**Wildcard pattern matching:**\nUse `*` (asterisk) for flexible string matching with `==` and `!=` operators:\n- `*value*` - Contains (e.g., `registry==*docker*` matches \"docker.io\")\n- `value*` - Starts with (e.g., `registry==docker*` matches \"docker.io\")\n- `*value` - Ends with (e.g., `name==*nginx` matches \"library/nginx\")\n- `!=*value*` - Does not contain (e.g., `class!=*test*`)\n\nNote: Special SQL characters (%, _) are automatically escaped for security.\n\n**Quoted values:**\nValues can optionally be wrapped in single quotes (`'...'`) or double quotes (`\"...\"`).\nQuotes are stripped before comparison, so `registry=='docker.io'` is equivalent to `registry==docker.io`.\nEscaped quotes inside quoted values are supported (e.g., `name==\"O\\\"Reilly\"`).\nQuoting is required when filtering for empty values (see below).\n\n**Filtering for empty values:**\nUse empty quotes (`''` or `\"\"`) with `==` or `!=` to filter by empty fields:\n- `registry==''` - Matches assets where registry is empty\n- `registry!=''` - Matches assets where registry has a value\n\n**Multi-field substring search:**\nUse the special `q` field to search across multiple fields simultaneously using case-insensitive substring matching:\n- `q==\u003csearch_term\u003e` - Searches across all searchable string fields (labels, tags, registry, repository, name, config_digest, manifest_digest, index_digest, image_tag)\n- Only supports the `==` operator (no wildcards needed - automatically searches for substring matches)\n- Uses case-insensitive pattern matching (PostgreSQL ILIKE)\n- Does not support linguistic features like stemming or ranking\n- Special characters are automatically escaped for security\n- Can be combined with other filters: `q==nginx;type==container_images`\n\n**Supported fields:**\n\nCommon fields (apply to all asset types):\n- `q` (string) - Multi-field substring search (see above)\n- `id` (UUID) - Asset ID\n- `key` (object) - Case-sensitive match against an asset natural key, then its aliases. Requires an asset type sub-field, for example `key.repositories==github.com/843480392`. Incubating keys require a subtype path and unprefixed values, for example `key.incubating.machine==SN123`. Supports `==` and `=in=` only. Each value matches at most one asset of that type: the natural-key hit wins when the same value is also an alias of a different asset.\n- `type` (string) - Type of asset. Allowed values: `container_images`\n- `class` (string) - Class of asset (e.g., A, B)\n- `created_at` (timestamp) - Asset creation timestamp (ISO 8601 format)\n- `updated_at` (timestamp) - Asset last update timestamp (ISO 8601 format)\n- `name` (string) - Asset display name\n- `labels` (string array) - Asset labels\n- `tags` (object) - Asset tags. Requires a sub-field (e.g., `tags.env==production`)\n\nContainer image fields (apply when type is `container_images`):\n- `registry` (string) - Container image registry (e.g., docker.io)\n- `repository` (string) - Container image repository path\n- `config_digest` (string) - Image config digest\n- `manifest_digest` (string) - Distribution manifest digest\n- `index_digest` (string) - Distribution index digest\n- `image_tag` (string) - Image tag from discovery source\n- `image_labels` (object) - OCI image config labels. Requires a sub-field (e.g., `image_labels.vendor==nginx`)\n\n**Examples:**\n- `q==nginx` - Multi-field substring search for \"nginx\"\n- `q==docker.io;type==container_images` - Search \"docker.io\" substring in container images only\n- `type==container_images` - Exact match on asset type\n- `registry==*docker*` - Registry contains \"docker\" (wildcard)\n- `created_at\u003e2024-01-01` or `created_at=gt=2024-01-01` - Date comparison\n- `class==A;created_at=ge=2024-01-01` - AND combination\n- `key.repositories==github.com/843480392` - Case-sensitive. The repository whose natural key matches, or the alias when no visible repository has that natural key\n- `key.repositories=in=(github.com/843480392,github.com/snyk/assets-api)` - Several keys, repositories only\n- `labels=in=(production,staging)` - Labels IN list\n- `tags.env==production` - Tag sub-field filter\n- `image_labels.vendor==nginx` - Image label sub-field filter\n- `registry=='docker.io'` - Quoted value (equivalent to `registry==docker.io`)\n- `registry==''` - Assets where registry is empty\n- `registry!=''` - Assets where registry has a value\n",
         "example": "type==container_images;created_at\u003e2024-01-01",
         "type": "string"
       },
@@ -33344,6 +33368,16 @@
             }
           },
           {
+            "description": "Required when type is incubating.",
+            "in": "query",
+            "name": "subtype",
+            "schema": {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9]*$",
+              "type": "string"
+            }
+          },
+          {
             "description": "Natural key or alias. A natural key match is preferred over an alias match.",
             "in": "query",
             "name": "key",
@@ -33448,6 +33482,16 @@
             "required": true,
             "schema": {
               "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required when type is incubating.",
+            "in": "query",
+            "name": "subtype",
+            "schema": {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9]*$",
               "type": "string"
             }
           },
@@ -73795,6 +73839,16 @@
             }
           },
           {
+            "description": "Required when type is incubating.",
+            "in": "query",
+            "name": "subtype",
+            "schema": {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9]*$",
+              "type": "string"
+            }
+          },
+          {
             "description": "Natural key or alias. A natural key match is preferred over an alias match.",
             "in": "query",
             "name": "key",
@@ -73899,6 +73953,16 @@
             "required": true,
             "schema": {
               "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required when type is incubating.",
+            "in": "query",
+            "name": "subtype",
+            "schema": {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9]*$",
               "type": "string"
             }
           },
@@ -118282,6 +118346,16 @@
             }
           },
           {
+            "description": "Required when type is incubating.",
+            "in": "query",
+            "name": "subtype",
+            "schema": {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9]*$",
+              "type": "string"
+            }
+          },
+          {
             "description": "Natural key or alias. A natural key match is preferred over an alias match.",
             "in": "query",
             "name": "key",
@@ -118386,6 +118460,16 @@
             "required": true,
             "schema": {
               "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required when type is incubating.",
+            "in": "query",
+            "name": "subtype",
+            "schema": {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9]*$",
               "type": "string"
             }
           },
