@@ -3,8 +3,8 @@ nav_context: classic
 description: >-
   How to configure Agentic Development Security and install it on one machine or
   across your company
-last_reviewed: 2026-10-23
-last_reviewed_source: focused-edit
+last_reviewed: 2026-12-02
+last_reviewed_source: reviewed
 ---
 
 # Activation and deployment
@@ -114,7 +114,7 @@ Managed mode does not show this prompt. Use managed mode for fleets where develo
 
 **Managed mode** is for companies that need the products to apply to every user on a machine and to be protected from removal by the people using them. Managed mode does not show the Codex prompt. Add `--install-mode managed` and run the installer with elevated privileges. Managed mode requires ADS installer v1.88.0 or later, with Machines and Agent Behavior Governance on version 0.6.4 or later. Existing user-mode installs are not migrated.
 
-The mode applies to the whole installer run. Agent Supply Chain Security and Agent Behavior Governance both take the mode you pass. There is no per-component setting, so you cannot install one in user mode and the other in managed mode.
+The mode applies to the whole installer run. Agent Supply Chain Security, Agent Behavior Governance, and Snyk Studio all take the mode you pass. There is no per-component setting, so you cannot install one product in user mode and another in managed mode. In managed mode, ADS installer v1.91.0 or later installs Snyk Studio when the Studio version is 1.1308.4 or later. Earlier installer versions do not install Studio in managed mode.
 
 For Agent Supply Chain Security, the mode changes where the installer registers the scheduled task. In user mode, the installer registers it for the user who ran the installer. In managed mode, the installer registers it at the system level, so a non-privileged user cannot remove or disable it.
 

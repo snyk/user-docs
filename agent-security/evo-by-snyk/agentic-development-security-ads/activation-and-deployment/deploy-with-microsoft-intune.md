@@ -1,23 +1,23 @@
 ---
-last_reviewed: 2026-10-23T00:00:00.000Z
-last_reviewed_source: focused-edit
 description: >-
   How to deploy Agentic Development Security to Windows and macOS devices with
   Microsoft Intune
+last_reviewed: 2026-12-02
+last_reviewed_source: reviewed
 ---
 
 # Deploy with Microsoft Intune
 
 Deploy Agentic Development Security (ADS) to Windows and macOS devices with Microsoft Intune. On Windows, Intune supports two methods. Assign each group of Windows devices to one method only. On macOS, use the [macOS managed install](deploy-with-microsoft-intune.md#macos-managed-install).
 
-* Managed install: The `.msi` is a line-of-business app, and your Tenant credentials are command-line arguments. One install places the installer and onboards the device in managed mode. Machines, Agent Behavior Governance, and the managed hooks for Snyk Studio are installed to machine-wide paths and protected from removal by the people using the device. The managed configuration covers Claude, Cursor, Gemini CLI, and Codex. Assistants that exist only in a developer's own configuration are not installed.
+* Managed install: The `.msi` is a line-of-business app, and your Tenant credentials are command-line arguments. One install places the installer and onboards the device in managed mode. Machines and Agent Behavior Governance are installed to machine-wide paths and protected from removal by the people using the device. With ADS installer v1.91.0 or later, the managed hooks for Snyk Studio are also installed when the Studio version is installed through the Snyk CLI. The managed configuration covers Claude, Cursor, Gemini CLI, and Codex. Assistants that exist only in a developer's own configuration are not installed.
 * User-level install: The `.msi` is deployed with no command-line arguments, so it only places the installer. A remediation script then runs the installer as the signed-in user and configures Machines, Agent Behavior Governance, and Snyk Studio in that user's profile.
 
 ## Choose a method
 
 | Feature                | User-level install                                                                    | Managed install                                                                                                                       |
 | ---------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **Products installed** | Machines, Agent Behavior Governance, and Snyk Studio, in the signed-in user's profile | Machines and Agent Behavior Governance for every local user, plus Snyk Studio managed hooks for Claude, Cursor, Gemini CLI, and Codex |
+| **Products installed** | Machines, Agent Behavior Governance, and Snyk Studio, in the signed-in user's profile | Machines and Agent Behavior Governance for every local user, plus Snyk Studio managed hooks for Claude, Cursor, Gemini CLI, and Codex when the ADS installer is v1.91.0 or later |
 | **Applies to**         | The signed-in user                                                                    | Every user on the machine. The products are protected from removal.                                                                   |
 | **How you deploy**     | A line-of-business app and a remediation script                                       | A line-of-business app with command-line arguments, and no remediation script                                                         |
 | **Codex governance**   | Each developer must accept a prompt                                                   | No prompt                                                                                                                             |
@@ -52,7 +52,7 @@ You need the following:
 The managed install needs no script. Do not create a detection script or a remediation, and do not run the installer from PowerShell.
 {% endhint %}
 
-Use the managed install when Machines and Agent Behavior Governance must cover every local user on a device, including shared machines and machines where nobody has signed in yet. When the Snyk Studio version for your Tenant is installed through the Snyk CLI, this install also writes Studio's managed hooks for Claude, Cursor, Gemini CLI, and Codex. Assistants that have no managed configuration are not installed. A legacy studio-recipes pin is not installed in managed mode.
+Use the managed install when Machines and Agent Behavior Governance must cover every local user on a device, including shared machines and machines where nobody has signed in yet. When the Snyk Studio version for your Tenant is installed through the Snyk CLI and the ADS installer is v1.91.0 or later, this install also writes Studio's managed hooks for Claude, Cursor, Gemini CLI, and Codex. The installer does not write hooks for assistants that have no managed configuration, and it does not install a legacy studio-recipes pin in managed mode.
 
 Managed mode requires ADS installer v1.88.0 or later, with Machines and Agent Behavior Governance on version 0.6.4 or later. For how the two modes differ, visit [Installation mode](./#installation-mode).
 
@@ -99,15 +99,17 @@ After Intune reports the app as installed, confirm the result from an elevated P
 {% code overflow="wrap" expandable="true" %}
 ```powershell
 & "C:\Program Files\Snyk\ADS Installer\snyk-ads-installer-windows-x86_64.exe" --version
-Get-ChildItem "$env:ProgramFiles\Snyk\ADS\ads-scan\bin" -File | Select-Object Name, Length
+Get-ChildItem "$env:ProgramFiles\Snyk\ads-scan\bin" -File | Select-Object Name, Length
 Get-ChildItem "$env:ProgramData\Snyk\ads-scan" -File | Select-Object Name, Length
 schtasks /Query /TN "\Snyk\ADS\" /V /FO LIST 2>$null | Select-String "TaskName|Run As User"
+Get-Item "C:\Program Files\Snyk\ads-scan\bin\snyk-cli-windows-x86_64.exe" | Select-Object FullName, Length
+Get-Item "$env:ProgramData\snyk-studio\install-state.json" | Select-Object FullName, Length
 ```
 {% endcode %}
 
 `Run As User` for the scheduled task shows `BUILTIN\Users`. That principal applies the scan to every local user.
 
-When Snyk Studio is enabled with a CLI pin, the same install places the Snyk CLI at `C:\Program Files\Snyk\ads-scan\bin\snyk-cli-windows-x86_64.exe` and records the machine in `%ProgramData%\snyk-studio\install-state.json`. Hooks for Claude, Cursor, Gemini CLI, and Codex are in each assistant's managed configuration.
+When Snyk Studio is enabled with a CLI pin and the ADS installer is v1.91.0 or later, the same install places the Snyk CLI at `C:\Program Files\Snyk\ads-scan\bin\snyk-cli-windows-x86_64.exe` and records the machine in `%ProgramData%\snyk-studio\install-state.json`. Hooks for Claude, Cursor, Gemini CLI, and Codex are in each assistant's managed configuration. The Studio `Get-Item` checks fail when Studio is not selected, the Studio version is below 1.1308.4, or the installer is older than v1.91.0.
 
 To confirm the machine in Evo, visit [Verify an installation](verify-an-installation.md#managed-mode-on-windows).
 
