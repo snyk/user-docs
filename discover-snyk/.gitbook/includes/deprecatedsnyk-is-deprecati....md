@@ -12,3 +12,9 @@ Snyk is deprecating the Snyk Learn platform. **After January 15, 2027, Snyk Lear
 
 If you have questions, contact your Snyk account team or submit a request at the [Snyk Support site](https://support.snyk.io/s/).
 {% endhint %}
+
+{% hint style="info" %}
+**Secure Code Warrior partnership offer**
+
+Snyk has partnered with Secure Code Warrior to help Snyk Learn customers transition. For details, visit the [Secure Code Warrior Snyk partnership page](https://www.securecodewarrior.com/our-partners/snyk). For more information, contact your Snyk account team.
+{% endhint %}
