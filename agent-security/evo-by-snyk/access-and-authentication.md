@@ -17,7 +17,7 @@ Snyk supports private, single-Tenant deployments. Contact your Snyk representati
 
 After you enable Evo, follow these steps:
 
-1. Navigate to `https://evo.snyk.io`.
+1. Navigate to the Evo URL for your region, from the following table.
 2. Log in using your existing Snyk authentication workflow.
 
 The following table maps regions to environment URLs:
@@ -33,17 +33,9 @@ The following table maps regions to environment URLs:
 
 You must be a Tenant Admin to add members or modify roles.
 
-A user joins a Tenant as a Tenant Member. This role gives read-only Evo access limited to the Organizations the user belongs to. Navigate to **Tenant** > **Members** in app.snyk.io and assign the role that matches the user's required access:
+A user joins a Tenant as a Tenant Member. This role gives read-only Evo access limited to the Organizations the user belongs to. Navigate to **Tenant** > **Members** in app.snyk.io and assign the role that matches the user's required access. For what each role can see and do, visit [Roles and permissions](roles-and-permissions.md).
 
-| Tenant role                   | Evo access                                                                    |
-| ----------------------------- | ----------------------------------------------------------------------------- |
-| Tenant Admin                  | Every asset and issue in the Tenant, and every write action                   |
-| Tenant Viewer                 | Read access to the assets and issues in the Organizations the user belongs to |
-| Tenant Member                 | Read access to the assets and issues in the Organizations the user belongs to |
-| Tenant Member with Evo access | Every asset and issue in the Tenant, and every write action                   |
-| Tenant Viewer with Evo access | Every asset and issue in the Tenant, and every write action                   |
-
-To limit user access to specific Organizations, visit [Restrict access to specific Organizations](#restrict-access-to-specific-organizations).
+To limit user access to specific Organizations, follow [Restrict access to specific Organizations](#restrict-access-to-specific-organizations).
 
 For more information, visit [Manage users in a Tenant](https://docs.snyk.io/platform-administration/snyk-hierarchy/tenant/manage-users-in-a-tenant).
 
@@ -59,17 +51,7 @@ The Tenant Member and Tenant Viewer roles are limited by Organization. To scope 
 
 #### Restricted actions
 
-Organization-scoped users have read-only access. They cannot perform the following actions:
-
-* Create, edit, delete, disable, or enable policies
-* Save or delete reports
-* Approve or reject custom discovery results
-* Delete a repository added with the Snyk CLI
-* Open the ADS **Settings** page (activation, deployment, and product selection)
-* Start or cancel a Continuous Offensive Security scan, or create, edit, or delete a target
-* Change Agent Behavior Governance policies, retention settings, or guardrail settings, or redact or delete events
-
-Evo disables these actions in the interface and explains the reason. Evo chat applies the same limitation. It labels policy changes as restricted, keeps policy reads available, and offers to draft policy clauses for an administrator rather than attempting changes the platform rejects.
+Organization-scoped users have read-only access. For the actions they cannot perform, visit [Roles and permissions](roles-and-permissions.md#actions-restricted-to-full-evo-access).
 
 #### Coverage and limitations
 

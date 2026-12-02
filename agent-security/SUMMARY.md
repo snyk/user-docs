@@ -42,6 +42,7 @@
 
 * [Overview](evo-by-snyk/overview.md)
 * [Access and authentication](evo-by-snyk/access-and-authentication.md)
+  * [Roles and permissions](evo-by-snyk/roles-and-permissions.md)
 * [Platform surfaces](evo-by-snyk/platform-surfaces/README.md)
   * [Evo MCP server](evo-by-snyk/platform-surfaces/evo-mcp-server/README.md)
     * [Common use cases](evo-by-snyk/platform-surfaces/evo-mcp-server/common-use-cases.md)
