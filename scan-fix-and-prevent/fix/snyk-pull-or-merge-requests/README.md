@@ -65,9 +65,11 @@ Snyk provides a report for Enterprise customers that gives an overview of how [F
 
 ### Snyk SCM webhooks
 
-To track pull request events, Snyk adds webhooks to your imported repositories. For more information, see the [GitHub and Git repository integrations](https://docs.snyk.io/developer-tools/integrations/scm-integrations/organization-level-integrations).
+Depending on the SCM integration and webhook configuration, Snyk receives notifications about:
 
-Snyk uses these webhooks to:
+* Code pushed to the repository.
+* Pull requests or merge requests opened, updated, or closed.
+* Comments on pull requests or merge requests.
+* GitHub merge queue activity.
 
-* Track the state of Snyk pull requests: when PRs are triggered, created, updated, merged, and so on.
-* Send push events to trigger PR checks.
+Snyk uses repository notifications to track pull requests and merge requests, trigger automatic scans, and respond to supported Snyk commands in comments.
