@@ -1,10 +1,10 @@
 ---
 nav_context: classic
+last_reviewed: 2026-10-09T00:00:00.000Z
+last_reviewed_source: bulk-sync
 description: >-
   How to set up the Snyk GitHub Cloud App integration, including use with
   Universal Broker
-last_reviewed: 2026-10-09
-last_reviewed_source: bulk-sync
 ---
 
 # GitHub Cloud App
@@ -36,14 +36,13 @@ The GitHub Cloud App integration is available at the Organization level within t
 
 ### GitHub Cloud App benefits
 
-The GitHub Cloud App improves on many features as compared to the current GitHub integration, including role-based, granular access control, increased API rate limits, and \
+The GitHub Cloud App improves on many features as compared to the current GitHub integration, including role-based, granular access control, increased API rate limits, and\
 a foundation for an enhanced developer experience.
 
 * Role-Based Access Control (RBAC) Compliance: The GitHub Cloud App decouples access control from user accounts, linking it to the app. This separation improves the management and enforcement of RBAC policies at the application level instead of individual accounts.
 * Granular access control: The GitHub Cloud App allows fine-grained control over repository-level access permissions.
 * The GitHub Cloud App provides a higher rate limit, enabling Snyk to make more requests and helping manage large-scale cases such as monorepos and organizations with many repositories.
 * Enabler for an enhanced developer experience:
-  * Pull request checks: The Checks tab in GitHub is only accessible through the Cloud App, providing an SCM-native experience for potential future PR check workflow improvements.
   * Fix and upgrade pull requests: The GitHub App performs Snyk-initiated pull requests directly rather than going through a service account.
 
 ### How to set up the GitHub Cloud App
@@ -79,7 +78,7 @@ If the GitHub Cloud App is already installed in a GitHub organization, you can s
 
 Specify whether to install the app in all repositories in the selected GitHub organization or in only some of them. Then click **Install & Authorize**.
 
-<figure><img src="../../../.gitbook/assets/06-install-and-authorize-settings-for-github-org.png" alt="Install and authorize settings for the GitHub organization you are installing the GitHub Cloud App into" width="375"><figcaption><p>Install and authorize settings for the GitHub organization <br>you are installing the GitHub Cloud App into</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/06-install-and-authorize-settings-for-github-org.png" alt="Install and authorize settings for the GitHub organization you are installing the GitHub Cloud App into" width="375"><figcaption><p>Install and authorize settings for the GitHub organization<br>you are installing the GitHub Cloud App into</p></figcaption></figure>
 
 {% hint style="warning" %}
 The GitHub Cloud App loses access to Snyk if you uninstall it from the GitHub organization or edit the repositories that the app instance can access.
