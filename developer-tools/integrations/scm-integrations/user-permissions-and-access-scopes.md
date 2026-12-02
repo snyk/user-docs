@@ -59,8 +59,10 @@ Snyk uses PRs to tell [GitHub Enterprise](organization-level-integrations/github
 
 Snyk uses SCM webhooks to:
 
-* Track the state of Snyk pull requests when PRs are created, updated triggered, merged, and so on.
-* Send push events to trigger PR checks.
+* Track the state of Snyk pull requests.
+* Trigger PR checks when changes are pushed.
+
+For the repository activity Snyk receives through webhooks, visit [Snyk SCM webhooks](https://docs.snyk.io/scan-fix-and-prevent/fix/snyk-pull-or-merge-requests#snyk-scm-webhooks).
 
 ### GitHub Cloud App permission requirements
 
@@ -160,8 +162,8 @@ Bitbucket lists token scopes by access level. Verify you have the correct scopes
 
 Snyk uses SCM webhooks in Bitbucket to:
 
-* Track the state of pull requests when PRs are created, updated triggered, merged, and so on.
-* Send push events to trigger PR checks.
+* Track the state of pull requests.
+* Trigger PR checks when changes are pushed.
 
 #### Bitbucket Cloud App scopes
 
