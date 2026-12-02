@@ -49,9 +49,9 @@ See [How Snyk handles your data](https://docs.snyk.io/snyk-data-and-governance/h
 
 ### Outbound requests allowed
 
-When you configure your Broker Client setup, Git repository webhooks are set to enable automatic Snyk scans, triggered when your developers submit new pull requests or merge events.
+Repository webhooks notify Snyk about activity in your repositories, including pushes and pull requests. Snyk uses these notifications to trigger automatic scans.
 
-Webhook notifications are delivered to Snyk through the Broker Client only for events relevant to Snyk actions: push to branch and open pull request, and only when the event data also shows a scan has occurred. For example, for Open Source, the event data must include a dependency manifest file or a `.snyk` policy file.
+By default, the Broker Client forwards the webhook notifications for the repositories it serves. You can narrow which requests are forwarded by configuring a custom `accept.json` file.
 
 ### Default approved data list and `accept.json` file
 
