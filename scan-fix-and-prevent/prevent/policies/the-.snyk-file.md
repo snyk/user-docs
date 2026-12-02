@@ -158,9 +158,13 @@ For more information, see [Setting Python version in Git Projects](https://docs.
 **Set vulnerability ignore rules**
 
 {% hint style="warning" %}
-The `expires` field is optional. If you need a permanent ignore, omit the field.
+Ignore duration depends on how you create the ignore:
 
-To ensure that expiration dates are enforced for ignores that are created through the `.snyk` file, you must specify a valid expiration date. The date must be in the Date Time String Javascript format like `YYYY-MM-DDThh:mm:ss.fffZ`. If the specified expiration date does not adhere to this format, the ignore will be respected and persist indefinitely. For details, see the [--expiry option in the snyk ignore command help](https://docs.snyk.io/developer-tools/snyk-cli/commands/ignore#expiry-less-than-expiry-greater-than).
+* Hand-edited `.snyk` file: The `expires` field is optional. Omit it for a permanent ignore.
+* `snyk ignore` CLI with `--id`: If you omit `--expiry` or pass a value that is not a valid date, the CLI writes an expiry of 30 days from now. To keep an ignore in place for a long time when you create it with the CLI, set `--expiry` to a date far in the future. For details, visit [the `--expiry` option](https://docs.snyk.io/developer-tools/snyk-cli/commands/ignore#expiry-less-than-expiry-greater-than).
+* Ignores API: Omit the `expires` field for a permanent ignore. To set an expiry, use a future ISO 8601 timestamp. The API rejects an empty `expires` string. For details, visit [Ignores (v1)](https://docs.snyk.io/developer-tools/snyk-api/reference/ignores-v1).
+
+To make Snyk enforce an expiry in a `.snyk` file, write `expires` in ISO 8601 format, such as `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ss.fffZ`. Snyk compares the value as text with the current time in that format, so other formats are not enforced as expected. For example, an ignore with an RFC 2822 date never expires.
 {% endhint %}
 
 Ignore a specific vulnerability for a given path:
@@ -271,7 +275,7 @@ The `ignore:` key applies to Snyk Open Source, Snyk Container, and Snyk IaC issu
 Note that a double indent is required for the `reason` and `expires` fields.
 {% endhint %}
 
-The`expires` field is optional. If you need a permanent ignore, omit this field as shown in the following example:
+In a hand-edited `.snyk` file, the `expires` field is optional. Omit it for a permanent ignore, as shown in the following example:
 
 ```
 ignore:

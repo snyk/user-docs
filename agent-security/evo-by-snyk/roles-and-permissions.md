@@ -1,13 +1,24 @@
 ---
 nav_context: classic
 description: Tenant roles and Organization permissions that control what each user can see and do in Evo
-last_reviewed: 2026-10-30
-last_reviewed_source: focused-edit
+last_reviewed: 2026-12-02
+last_reviewed_source: reviewed
 ---
 
 # Roles and permissions
 
 Your Tenant role determines which assets and issues you can see in Evo, and whether you can change anything. The same access applies in the Evo interface, in Evo chat, and through the [Evo MCP server](platform-surfaces/evo-mcp-server/README.md).
+
+## Who does what
+
+| Task | Who | Role required |
+| --- | --- | --- |
+| Enable Evo for your Tenant | Your Snyk account team | Not a customer role. Contact your Snyk account team. |
+| Name your first Tenant Admin | Your Snyk account team, at your request | Not a customer role. Give your Snyk account team the person's name and email address. |
+| Assign Tenant roles to users | Your Tenant Admin | Tenant Admin |
+| Assign roles automatically through SSO | Your SSO administrator, with your Snyk account team or Snyk Support | Edit access to your identity provider's Snyk application. Snyk turns on custom mapping for your SSO connection. For the role values and setup, visit [Custom mapping](https://docs.snyk.io/platform-administration/user-management/single-sign-on-sso-for-authentication-to-snyk/custom-mapping). |
+| Limit a user to specific Organizations | Your Tenant Admin, then an Organization Admin or Group Admin | Tenant Admin, then Organization Admin or Group Admin |
+| Activate and deploy capabilities, manage policies, run scans | Your security team | A Tenant role with full Evo access |
 
 ## Tenant roles
 

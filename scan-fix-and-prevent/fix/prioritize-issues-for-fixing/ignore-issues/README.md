@@ -36,6 +36,7 @@ You can view and ignore issues in several ways:
 * [Ignore issues in the CLI](./#ignore-issues-in-the-cli)
 * [Scan from the CLI or CI/CD, ignore in the Web UI](./#scan-from-the-cli-or-ci-cd-ignore-in-the-web-ui)
 * [Use the .snyk file to ignore issues](./#use-the-.snyk-file-to-ignore-issues)
+* [Ignore issues with the API](./#ignore-issues-with-the-api)
 * [Use policy actions to ignore issues](./#use-policy-actions-to-ignore-issues)
 
 #### Ignore issues in the Snyk Web UI
@@ -110,9 +111,13 @@ You can use the `.snyk` file to ignore Snyk Open Source, Snyk Container, and Sny
 {% endhint %}
 
 {% hint style="warning" %}
-The `expires` field is optional. If you need a permanent ignore, omit the field.
+Ignore duration depends on how you create the ignore:
 
-To ensure that expiration dates are enforced for ignores that are created through the `.snyk` file, you must specify a valid expiration date. The date must be in the Date Time String Javascript format like `YYYY-MM-DDThh:mm:ss.fffZ`. If the specified expiration date does not adhere to this format, the ignore will be respected and persist indefinitely. For details, see the [--expiry option in the snyk ignore command help](https://docs.snyk.io/developer-tools/snyk-cli/commands/ignore#expiry-less-than-expiry-greater-than).
+* Hand-edited `.snyk` file: The `expires` field is optional. Omit it for a permanent ignore.
+* `snyk ignore` CLI with `--id`: If you omit `--expiry` or pass a value that is not a valid date, the CLI writes an expiry of 30 days from now. To keep an ignore in place for a long time when you create it with the CLI, set `--expiry` to a date far in the future. For details, visit [the `--expiry` option](https://docs.snyk.io/developer-tools/snyk-cli/commands/ignore#expiry-less-than-expiry-greater-than).
+* Ignores API: Omit the `expires` field for a permanent ignore. To set an expiry, use a future ISO 8601 timestamp. The API rejects an empty `expires` string. For details, visit [Ignore issues with the API](./#ignore-issues-with-the-api).
+
+To make Snyk enforce an expiry in a `.snyk` file, write `expires` in ISO 8601 format, such as `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ss.fffZ`. Snyk compares the value as text with the current time in that format, so other formats are not enforced as expected. For example, an ignore with an RFC 2822 date never expires.
 {% endhint %}
 
 For Open Source Projects, you can ignore the vulnerability by creating a `.snyk` YAML file or modifying the existing `.snyk` file.
@@ -133,6 +138,29 @@ ignore:
 {% hint style="info" %}
 For more information, see [The .snyk file](../../../prevent/policies/the-.snyk-file.md), including the section about [.snyk files in monorepos](../../../prevent/policies/the-.snyk-file.md#use-the-.snyk-file-with-monorepos-and-complex-projects) and .[snyk files in different directories from manifest files](https://docs.snyk.io/developer-tools/snyk-cli/scan-and-maintain-projects-using-the-cli/a-.snyk-policy-file-in-a-different-directory-from-the-manifest-file).
 {% endhint %}
+
+#### Ignore issues with the API
+
+You can create, list, replace, and delete Project ignores with the [Ignores (v1)](https://docs.snyk.io/developer-tools/snyk-api/reference/ignores-v1) API. These endpoints manage ignores stored for the Project. They do not include ignores from a `.snyk` file.
+
+To create a permanent ignore, omit the `expires` field. Temporary ignores include an `expires` value, which must be a future ISO 8601 timestamp. An empty `expires` string does not create a permanent ignore. The API rejects it.
+
+Example: create a permanent ignore for an issue:
+
+```bash
+curl --request POST \
+  --url "https://api.snyk.io/v1/org/{orgId}/project/{projectId}/ignore/{issueId}" \
+  --header "Authorization: token <SNYK_TOKEN>" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "ignorePath": "*",
+    "reason": "Not vulnerable in this configuration",
+    "reasonType": "not-vulnerable",
+    "disregardIfFixable": false
+  }'
+```
+
+For request parameters and response schemas, visit [Ignores (v1)](https://docs.snyk.io/developer-tools/snyk-api/reference/ignores-v1).
 
 #### Use policy actions to ignore issues
 
