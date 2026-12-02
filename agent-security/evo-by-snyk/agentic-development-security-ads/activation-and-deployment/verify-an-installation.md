@@ -2,8 +2,8 @@
 description: >-
   How to confirm ADS installed on a machine, and what to check when the results
   are not what you expect
-last_reviewed: 2026-10-14
-last_reviewed_source: focused-edit
+last_reviewed: 2026-12-02
+last_reviewed_source: reviewed
 ---
 
 # Verify an installation
@@ -39,14 +39,18 @@ After Intune reports the app as installed, confirm the products are in place. Ru
 
 ```powershell
 & "C:\Program Files\Snyk\ADS Installer\snyk-ads-installer-windows-x86_64.exe" --version
-Get-ChildItem "$env:ProgramFiles\Snyk\ADS\ads-scan\bin" -File | Select-Object Name, Length
+Get-ChildItem "$env:ProgramFiles\Snyk\ads-scan\bin" -File | Select-Object Name, Length
 Get-ChildItem "$env:ProgramData\Snyk\ads-scan" -File | Select-Object Name, Length
 schtasks /Query /TN "\Snyk\ADS\" /V /FO LIST 2>$null | Select-String "TaskName|Run As User"
+Get-Item "C:\Program Files\Snyk\ads-scan\bin\snyk-cli-windows-x86_64.exe" | Select-Object FullName, Length
+Get-Item "$env:ProgramData\snyk-studio\install-state.json" | Select-Object FullName, Length
 ```
 
 `Run As User` for the scheduled task must show `BUILTIN\Users` rather than one specific account. That is the machine-wide principal that applies the scan to every local user.
 
 The scheduled task exists only when Machines is on version 0.6.0 or later. On an earlier version the query returns nothing, which does not mean the install failed.
+
+When Snyk Studio is enabled with a CLI pin and the ADS installer is v1.91.0 or later, the Studio `Get-Item` checks confirm the Snyk CLI at `C:\Program Files\Snyk\ads-scan\bin\snyk-cli-windows-x86_64.exe` and the machine record at `%ProgramData%\snyk-studio\install-state.json`. Those checks fail when Studio is not selected, the Studio version is below 1.1308.4, or the installer is older than v1.91.0.
 
 ## If a machine is missing from Evo
 
