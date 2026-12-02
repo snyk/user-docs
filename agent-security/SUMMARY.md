@@ -41,6 +41,7 @@
 ## Evo by Snyk
 
 * [Overview](evo-by-snyk/overview.md)
+* [Getting started with Evo by Snyk](getting-started/getting-started-with-evo-by-snyk.md)
 * [Access and authentication](evo-by-snyk/access-and-authentication.md)
   * [Roles and permissions](evo-by-snyk/roles-and-permissions.md)
   * [Troubleshoot Evo access](evo-by-snyk/troubleshoot-evo-access.md)
