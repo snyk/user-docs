@@ -140,7 +140,7 @@ Agent Supply Chain Security scans run every 24 hours by default on macOS and Win
 
 The first scan runs at install time rather than waiting for the job's first run. Running the installer again before the configured scan interval has elapsed does not trigger another scan or disturb the schedule, so you can safely run the installer on a frequent MDM policy.
 
-The scheduled job runs the scan only. It does not fetch changes to your product selection or versions. Those apply the next time the installer itself runs on the machine.
+The scheduled scan job runs the scan only. It does not fetch changes to your product selection or versions. Changes apply when the installer itself runs again, either through the sync job that keeps components up to date (below) or through an MDM or manual run of the installer.
 
 #### Change the schedule
 
@@ -159,7 +159,7 @@ For example, to scan every 12 hours:
 ```
 
 {% hint style="info" %}
-The Windows `.msi` accepts only `TENANTID`, `PUSHKEY`, `INSTALLMODE`, and `BASEURL`. A `.msi` install that onboards in one command gets the schedule from your Tenant's configuration. To override the schedule on Windows, run the installer executable directly with the flags above, for example from the Intune remediation script.
+The Windows `.msi` accepts only `TENANTID`, `PUSHKEY`, `INSTALLMODE`, and `BASEURL`. From installer 1.99.0, it also accepts the sync job properties `SYNCJOB` and `SYNCINTERVALSECOND`, described in the following section. A `.msi` install that onboards in one command gets the schedule from your Tenant's configuration. To override the schedule on Windows, run the installer executable directly with the flags above, for example from the Intune remediation script.
 {% endhint %}
 
 ### What the installer does
@@ -169,6 +169,16 @@ When the installer runs, it sets up each selected product on the machine:
 * **Agent Supply Chain Security** discovers the skills and MCP servers in the known directories, performs a risk assessment, and sends the results to the Evo Tenant associated with the push key.
 * **Agent Behavior Governance** checks whether the supported agents have the required hooks configured. If they do not, it writes them with the push key, so subsequent agent activity is pushed to Evo and evaluated against your Tenant's policies.
 * **Trusted Output Assurance** checks whether the required configuration is in place: the Snyk CLI (which provides Studio and its MCP server), the Secure at inception hooks, and the package health check, fix commands, and skills. It adds anything missing, and downloads its own copy of the Snyk CLI version that matches the selected Studio version. It does not use a Snyk CLI that a developer installed. Subsequent agent activity runs through the Secure-at-inception loop. Each developer still authenticates the Snyk CLI and MCP server individually.
+
+### Keep components up to date (sync job)
+
+From installer 1.99.0, installing also registers a sync job on the machine by default, in user mode and in managed mode. The sync job keeps the components up to date without an MDM push. Every 24 hours by default, it re-runs the installer, which applies the products, versions and configuration published in **Settings**. If a download or check of a component update fails, the machine keeps the version it already has.
+
+The sync job does not update the installer itself. New installer versions still reach devices through your MDM or a manual run. A machine gets the sync job only when it runs installer 1.99.0 or later, so update the installer through your MDM before you rely on the job.
+
+- To opt out, pass `--sync-job off` on every install run. On the Windows `.msi`, pass `SYNCJOB=off`. You can also pass `--install-config <ABSOLUTE_PATH>`, a JSON or YAML file whose keys are flag names, with `sync-job: "off"` in that file. Flags on the command line take precedence over the file. The path must be absolute. In a managed run, the installer checks the file's ownership and refuses a file that a non-admin user could replace. The opt-out is not saved on the device: a later run without it registers the job again. Pass `--sync-job` only to installer 1.99.0 or later, because earlier installers can fail a run that passes it.
+- To change how often the job runs on one device, pass `--sync-interval-second <SECONDS>` (or `SYNCINTERVALSECOND=<SECONDS>` for the `.msi`), with a value of at least 900 (15 minutes). Omit it, or pass `0`, to use the default interval of 24 hours.
+- Removing all products with `uninstall --all` removes the sync job.
 
 ## Manage push keys
 
@@ -279,3 +289,5 @@ If the installer installed Studio through the Snyk CLI, `--studio` and `--all` a
 `--scan` also requires `--tenant-id`, so that the installer removes only that Tenant's scheduled scan and configuration.
 
 If you pass both `--tenant-id` and `--push-key`, the installer reports the uninstall to Evo. Without them, the installer still removes the products.
+
+Selective uninstall keeps the sync job. The job installs a removed product again at its next run if the product is still selected in **Settings**. To keep a product off that machine, uninstall all products, or unselect the product in **Settings**.

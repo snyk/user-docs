@@ -67,7 +67,7 @@ Snyk supports [rubygems.org](https://rubygems.org/) as a package registry.
 
 For an overview of the supported security rules, visit [Ruby rules](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-code/snyk-code-security-rules/ruby-rules).
 
-For Ruby with Snyk Code, Snyk supports the following file formats: `.erb`, `.haml`, `.rb`, `.rhtml`, `.slm`
+For Ruby with Snyk Code, Snyk supports the following file formats: `.erb`, `.haml`, `.rb`, `.rhtml`, `.slim`
 
 Available features:
 
