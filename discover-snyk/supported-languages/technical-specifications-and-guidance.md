@@ -46,6 +46,33 @@ Snyk Code automatically excludes the following files from analysis:
 * In the CLI and IDE: files larger than 1MB
 * Minified JavaScript files with three or fewer lines
 
+### File extensions for Snyk Code analysis
+
+Snyk Code analyzes files with the following extensions for each supported language. For template files, visit [Template file analysis](#template-file-analysis).
+
+| Language | File extensions |
+| :--- | :--- |
+| Apex | `.cls`, `.trigger`, `.tgr` |
+| C and C++ | `.c`, `.cc`, `.cpp`, `.cxx`, `.h`, `.hpp`, `.hxx` |
+| COBOL | `.cbl`, `.ccp`, `.cob`, `.cpy` |
+| C# | `.aspx`, `.cs` |
+| Dart (Early Access) | `.dart` |
+| Go | `.go` |
+| Groovy (Early Access) | `.groovy`, `.grt`, `.gtpl`, `.gvy` |
+| Java | `.java`, `.jsp`, `.jspx` |
+| JavaScript and TypeScript | `.ejs`, `.erb`, `.es`, `.es6`, `.htm`, `.html`, `.js`, `.jsx`, `.ts`, `.cts`, `.mts`, `.tsx`, `.vue`, `.mjs`, `.cjs` |
+| Kotlin | `.kt` |
+| Objective-C (Early Access) | `.m`, `.mm` |
+| PHP | `.php`, `.phtml`, `.inc`, `.module`, `.install`, `.theme`, `.profile` |
+| Python | `.py` |
+| Ruby | `.erb`, `.haml`, `.rb`, `.rhtml`, `.slim` |
+| Rust (Early Access) | `.rs` |
+| Scala | `.scala` |
+| Swift | `.swift` |
+| VB.NET | `.vb` |
+
+For the languages Snyk Code supports, visit [Supported languages, package managers, and frameworks](supported-languages-package-managers-and-frameworks.md).
+
 ### Filename length limitation
 
 Snyk Code analyzes only files with names of 255 characters or fewer. If a filename exceeds this limit, you receive an error. To ensure that Snyk Code analyzes all files, Snyk recommends shortening long filenames.
@@ -88,9 +115,9 @@ The pairing of a template engine with the language that renders the template def
 | :--- | :--- | :--- |
 | EJS | `.ejs` | JavaScript |
 | FreeMarker | `.ftl`, `.ftlh`, `.ftlx` | Java, Kotlin, Groovy |
-| Handlebars | `.hbs`, `.handlebars` | JavaScript |
+| Handlebars | `.hbs`, `.handlebars` | JavaScript, Java |
 | Jinja2 | `.j2`, `.jinja`, `.jinja2` | Python |
-| Mustache | `.mustache`, `.mu` | JavaScript, C# |
+| Mustache | `.mustache` | JavaScript, C#, Java |
 | Pug | `.pug`, `.jade` | JavaScript |
 | Razor | `.cshtml`, `.razor` | C# |
 | Thymeleaf | `.html` | Java, Kotlin, Groovy |

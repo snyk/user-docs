@@ -78,6 +78,7 @@
     * [Before you begin](evo-by-snyk/continuous-offensive-security-cos/targets/before-you-begin.md)
     * [Define the Target Scope](evo-by-snyk/continuous-offensive-security-cos/targets/define-the-target-scope.md)
     * [Configure authentication](evo-by-snyk/continuous-offensive-security-cos/targets/configure-authentication.md)
+    * [Validate your target readiness](evo-by-snyk/continuous-offensive-security-cos/targets/validate-your-target-readiness.md)
     * [Manage Targets](evo-by-snyk/continuous-offensive-security-cos/targets/manage-targets.md)
   * [Scans](evo-by-snyk/continuous-offensive-security-cos/scans/README.md)
     * [Scanner IP addresses](evo-by-snyk/continuous-offensive-security-cos/scans/scanner-ip-addresses.md)

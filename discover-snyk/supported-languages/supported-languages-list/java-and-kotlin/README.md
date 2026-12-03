@@ -160,6 +160,8 @@ For Java and Kotlin, Snyk Code supports the following template engines:
 * Thymeleaf
 * Velocity
 
+For Java, Snyk Code also supports Handlebars and Mustache.
+
 For file extensions and the full set of supported language and template engine combinations, visit [Template file analysis](../../technical-specifications-and-guidance.md#template-file-analysis).
 
 ## Java and Kotlin for Snyk Open Source

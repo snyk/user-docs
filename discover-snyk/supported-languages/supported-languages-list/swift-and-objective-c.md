@@ -75,7 +75,7 @@ For Swift and Objective-C, Snyk supports the following frameworks and libraries:
 
 For Swift, Snyk supports `.swift` files.
 
-For Objective-C, Snyk supports `.m` files, and implicitly supports `.h` files.
+For Objective-C, Snyk supports `.m` and `.mm` files, and implicitly supports `.h` files.
 
 ### Available features
 

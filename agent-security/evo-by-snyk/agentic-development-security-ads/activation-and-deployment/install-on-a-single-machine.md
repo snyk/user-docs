@@ -2,13 +2,15 @@
 description: >-
   How to install Agentic Development Security on one machine, without a device
   management tool
-last_reviewed: 2026-10-23
-last_reviewed_source: focused-edit
+last_reviewed: 2026-12-02
+last_reviewed_source: reviewed
 ---
 
 # Install on a single machine
 
 Install Agentic Development Security (ADS) on your own machine, for testing or a demo. To deploy across a fleet, use your device management tool instead: visit [Deploy with Jamf Pro](deploy-with-jamf-pro.md) or [Deploy with Microsoft Intune](deploy-with-microsoft-intune.md).
+
+From installer 1.99.0, the install also registers the sync job that keeps components up to date, by default, in user mode and in managed mode. Every 24 hours by default, the job re-runs the installer and applies the products, versions and configuration published in **Settings**. The sync job does not update the installer itself.
 
 Linux has no package. On Linux, use [Install from the command line](install-on-a-single-machine.md#install-from-the-command-line). The package sections of this page apply to macOS and Windows.
 
@@ -165,6 +167,36 @@ $ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest -UseBasicParsing -Ur
 On macOS and Linux, the command deletes the installer when it finishes. You need the installer again to uninstall, so either download it again or run the command without the final `rm -f` step. On Windows, the installer stays in `%TEMP%`.
 {% endhint %}
 
+### Keep components up to date (sync job)
+
+From installer 1.99.0, onboarding also registers the sync job. It re-runs the installer every 24 hours by default.
+
+To opt out, add `--sync-job off` to the onboarding command and keep it in every later run. The machine does not remember the opt-out. On Windows `.msi`, pass `SYNCJOB=off`.
+
+To check that the sync job is registered in user mode, run the command for your platform. Replace `<FIRST_8_TENANT_ID_CHARS>` with the first 8 characters of your Tenant ID. If the command reports that the service or timer cannot be found, the job is not registered.
+
+{% tabs %}
+{% tab title="macOS" %}
+```bash
+launchctl print gui/$(id -u)/io.snyk.ads.sync.<FIRST_8_TENANT_ID_CHARS>
+```
+{% endtab %}
+
+{% tab title="Linux" %}
+```bash
+systemctl --user list-timers 'io.snyk.ads.sync.<FIRST_8_TENANT_ID_CHARS>*'
+```
+{% endtab %}
+
+{% tab title="Windows" %}
+```powershell
+schtasks /Query /TN "\Snyk\ADS\" /V /FO LIST 2>$null | Select-String "TaskName"
+```
+
+Look for a task named `io.snyk.ads.sync.<FIRST_8_TENANT_ID_CHARS>` followed by a suffix for your account.
+{% endtab %}
+{% endtabs %}
+
 ### Differences from the package install
 
 The command-line install always uses the latest published installer. It has no version selector, so you cannot pin a build this way. It also leaves nothing at a predictable path on macOS and Linux, which makes a later uninstall harder. Packages solve both problems, which is why they are the default.
@@ -179,7 +211,7 @@ In user mode, either method sets up the products for the signed-in user. In [man
 
 ## Apply a configuration change
 
-Publish your changes in **Settings**, then run the same command again. The installer fetches your current published configuration each time and skips anything already up to date, so you can safely repeat it.
+Publish your changes in **Settings**. With the sync job, a change reaches the machine at the job's next run (within 24 hours by default). Without it, or to apply a change sooner, run the same command again. The installer fetches your current published configuration each time and skips anything already up to date, so you can safely repeat it.
 
 ## Upgrade the installer
 
