@@ -13,6 +13,8 @@ Deploy Agentic Development Security (ADS) to Windows and macOS devices with Micr
 * Managed install: The `.msi` is a line-of-business app, and your Tenant credentials are command-line arguments. One install places the installer and onboards the device in managed mode. Machines and Agent Behavior Governance are installed to machine-wide paths and protected from removal by the people using the device. With ADS installer v1.91.0 or later, the managed hooks for Snyk Studio are also installed when the Studio version is installed through the Snyk CLI. The managed configuration covers Claude, Cursor, Gemini CLI, and Codex. Assistants that exist only in a developer's own configuration are not installed.
 * User-level install: The `.msi` is deployed with no command-line arguments, so it only places the installer. A remediation script then runs the installer as the signed-in user and configures Machines, Agent Behavior Governance, and Snyk Studio in that user's profile.
 
+From installer 1.99.0, every method on this page also registers the sync job that keeps components up to date, unless you opt out. Every 24 hours by default, the job re-runs the installer and applies the products, versions and configuration published in **Settings**, with no further Intune action. The installer itself still updates through Intune. A device gets the sync job only after it runs installer 1.99.0 or later, so devices you already deployed to need one installer upgrade through Intune first.
+
 ## Choose a method
 
 | Feature                | User-level install                                                                    | Managed install                                                                                                                       |
@@ -76,7 +78,7 @@ Navigate to **Apps** > **Windows** > **Create**, and upload the `.msi` as a **Li
     TENANTID=<TENANT_ID> PUSHKEY=<PUSH_KEY> INSTALLMODE=managed /qn
     ```
 
-    `/qn` keeps the `msiexec` run fully silent, with no interface and no prompts. If you log in outside the default US region, add `BASEURL=<BASE_URL>` before `/qn`.
+    `/qn` keeps the `msiexec` run fully silent, with no interface and no prompts. If you log in outside the default US region, add `BASEURL=<BASE_URL>` before `/qn`. To opt out of the sync job, add `SYNCJOB=off` before `/qn`.
 
     The `.msi` does not pass the push key to the installer's command line or write it to the verbose MSI log. The push key is still stored in the Intune app configuration and passed to `msiexec`, so restrict access to the app configuration. Do not enable the machine-wide Windows Installer `Debug=7` policy, which logs command-line properties even when an MSI marks them as hidden.
 {% endstep %}
@@ -107,7 +109,7 @@ Get-Item "$env:ProgramData\snyk-studio\install-state.json" | Select-Object FullN
 ```
 {% endcode %}
 
-`Run As User` for the scheduled task shows `BUILTIN\Users`. That principal applies the scan to every local user.
+`Run As User` for the scan task, `\Snyk\ADS\io.snyk.ads.scan.managed`, shows `BUILTIN\Users`. That principal applies the scan to every local user. When the device has the sync job, its task, `\Snyk\ADS\io.snyk.ads.sync`, is listed too and runs as `SYSTEM`.
 
 When Snyk Studio is enabled with a CLI pin and the ADS installer is v1.91.0 or later, the same install places the Snyk CLI at `C:\Program Files\Snyk\ads-scan\bin\snyk-cli-windows-x86_64.exe` and records the machine in `%ProgramData%\snyk-studio\install-state.json`. Hooks for Claude, Cursor, Gemini CLI, and Codex are in each assistant's managed configuration. The Studio `Get-Item` checks fail when Studio is not selected, the Studio version is below 1.1308.4, or the installer is older than v1.91.0.
 
@@ -117,7 +119,9 @@ If the Tenant was not onboarded, for example because the push key was wrong, the
 
 ### Apply a configuration change to a managed install
 
-Publish the change in **Settings** first. After Intune installs the app on a device, it does not run the install command again on its own. Intune detects the app by the package product code, which does not change when you change your Tenant's configuration. **Sync** on the device requests a check-in. It does not reinstall an app that Intune already reports as installed.
+Publish the change in **Settings** first. On a device with the sync job, a change reaches the device at the job's next run (within 24 hours by default).
+
+After Intune installs the app on a device, it does not run the install command again on its own. Intune detects the app by the package product code, which does not change when you change your Tenant's configuration. **Sync** on the device requests a check-in. It does not reinstall an app that Intune already reports as installed.
 
 To force a refresh, remove the device group from the app's **Required** assignment, then add that same group back:
 
@@ -126,7 +130,7 @@ To force a refresh, remove the device group from the app's **Required** assignme
 3. Wait until those devices are no longer targeted by the assignment.
 4. Edit **Assignments** again, add the same device group under **Required**, and save.
 
-Devices run the install again on their next check-in after the group is added back. You can repeat this. Each run fetches your current published configuration and skips binaries that already match by checksum. The `.msi` command-line arguments are already the full onboarding command.
+Devices run the install again on their next check-in after the group is added back. You can repeat this. Each run fetches your current published configuration and skips binaries that already match by checksum. The `.msi` command-line arguments are already the full onboarding command. The sync job does not update the installer. The app keeps its command-line arguments, so `SYNCJOB=off` carries over to an upgrade.
 
 To upgrade the installer, replace the `.msi` on the app and redeploy. Intune detects the new package by its product code and reinstalls it.
 
@@ -167,15 +171,17 @@ The `.msi` only places the installer on the device. A remediation script complet
        $tenantId = "&#x3C;TENANT_ID>"   # replace with your Tenant ID
        $pushKey  = "&#x3C;PUSH_KEY>"    # replace with your push key
        $baseUrl  = ""              # leave empty for the default US region
+       $syncJob  = ""              # set to "off" to opt out of the sync job
 
        $installerArgs = @("--tenant-id", $tenantId, "--push-key", $pushKey, "--install-mode", "user")
        if ($baseUrl) { $installerArgs += @("--base-url", $baseUrl) }
+       if ($syncJob) { $installerArgs += @("--sync-job", $syncJob) }
 
        &#x26; $exe @installerArgs
        exit $LASTEXITCODE
        </code></pre>
 
-       The script passes `--install-mode user`, which takes precedence over the installation mode in your Tenant's configuration, so the user-level install runs in user mode even when your Tenant is set to managed. The script runs as the signed-in user without elevation, and a managed install cannot run that way. If you log in outside the default US region, set `$baseUrl` to your region's base URL, as listed in [If you log in outside the United States](./#if-you-log-in-outside-the-united-states).
+       The script passes `--install-mode user`, which takes precedence over the installation mode in your Tenant's configuration, so the user-level install runs in user mode even when your Tenant is set to managed. The script runs as the signed-in user without elevation, and a managed install cannot run that way. If you log in outside the default US region, set `$baseUrl` to your region's base URL, as listed in [If you log in outside the United States](./#if-you-log-in-outside-the-united-states). Set `$syncJob = "off"` to opt out of the sync job.
 4.  On the remediation's **Settings** page, set:
 
     * **Run this script using the logged-on credentials**: **Yes**
@@ -201,13 +207,15 @@ schtasks /Query /TN "\Snyk\ADS\" 2>$null
 ```
 {% endcode %}
 
+When the device has the sync job, the `\Snyk\ADS\` query also lists one task per user, named `io.snyk.ads.sync.<FIRST_8_TENANT_ID_CHARS>` followed by a suffix for that user. `<FIRST_8_TENANT_ID_CHARS>` is the first 8 characters of your Tenant ID. The task runs as that user while they are logged in.
+
 To confirm the machine in Evo, visit [Verify an installation](verify-an-installation.md).
 
 If the Tenant was not onboarded, for example because the push key was wrong, Intune reports the remediation as failed even though the app installed.
 
 ### Apply a configuration change to a user-level install
 
-Publish the change in **Settings** first. The `Snyk ADS – onboard tenant` remediation runs on its own schedule and fetches your current published configuration each time, so changes apply on the next run. To apply a change sooner, click **Sync** on the device, or shorten the interval between remediation runs.
+Publish the change in **Settings** first. On a device with the sync job, each signed-in user's job applies a change at its next run (within 24 hours by default). The `Snyk ADS – onboard tenant` remediation also keeps configuration in sync and is the only way for a device that opted out. To apply a change sooner, click **Sync** on the device, or shorten the interval between remediation runs.
 
 Each run skips binaries that already match by checksum, so repeated runs are cheap.
 
@@ -231,6 +239,7 @@ The `.pkg` only places the installer on the Mac. A post-install script completes
     tenant_id="&#x3C;TENANT_ID>"   # replace with your Tenant ID
     push_key="&#x3C;PUSH_KEY>"     # replace with your push key
     base_url=""               # leave empty for the default US region
+    sync_job=""               # set to "off" to opt out of the sync job
     # The package receipt records where this version installed the installer.
     location=$(pkgutil --pkg-info io.snyk.ads-installer 2>/dev/null | sed -n 's/^location: //p')
     installer="/${location#/}/snyk-ads-installer"
@@ -259,6 +268,9 @@ The `.pkg` only places the installer on the Mac. A post-install script completes
     )
     if [[ -n "$base_url" ]]; then
       args+=(--base-url "$base_url")
+    fi
+    if [[ -n "$sync_job" ]]; then
+      args+=(--sync-job "$sync_job")
     fi
 
     "$installer" "${args[@]}"
@@ -291,13 +303,13 @@ sudo ls -lt /Library/Logs/Snyk/ads-scan/
 
 On packages before 1.93.0, run `/usr/local/bin/snyk-ads/snyk-ads-installer --version` instead.
 
-The scan binary and LaunchAgent are present when Machines is enabled. Read the newest installer log under `/Library/Logs/Snyk/ads-scan` to confirm onboarding finished and which components were installed. A successful run can skip disabled components and not create their managed files.
+The scan binary and LaunchAgent are present when Machines is enabled. When the Mac has the sync job, the LaunchDaemon `/Library/LaunchDaemons/io.snyk.ads.sync.plist` is present too, and runs as root. Read the newest installer log under `/Library/Logs/Snyk/ads-scan` to confirm onboarding finished and which components were installed. A successful run can skip disabled components and not create their managed files.
 
 If the Tenant was not onboarded, for example because the push key was wrong, Intune can still report the app as installed. A failed post-install script does not fail the package installation status. The installer log is what confirms that onboarding succeeded.
 
 ### Apply a configuration change on macOS
 
-Publish the change in **Settings** first. After Intune installs the package, changing your Tenant's configuration or editing the post-install script does not guarantee another onboarding run. For a recurring refresh, deploy the same onboarding script as a separate macOS shell script. Run it as root: set **Run script as signed-in user** to **No**, and choose the frequency you need.
+Publish the change in **Settings** first. On a Mac with the sync job, a change reaches the Mac at the job's next run (within 24 hours by default). Changing your Tenant's configuration or editing the post-install script does not guarantee another onboarding run. For Macs that opted out or to apply a change sooner, deploy the same onboarding script as a separate macOS shell script. Run it as root: set **Run script as signed-in user** to **No**, and choose the frequency you need. Keep the same `sync_job` value you used for onboarding.
 
 You can run the script repeatedly. Each run fetches your current published configuration and skips binaries that already match by checksum.
 

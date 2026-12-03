@@ -31,7 +31,7 @@ pkgutil --pkg-info io.snyk.ads-installer
 
 For a managed mode install on Windows, run the check from an elevated PowerShell session.
 
-A command-line install on macOS or Linux deletes the installer when it finishes, so there is nothing to check on the machine. Confirm those installs in Evo instead.
+A command-line install on macOS or Linux deletes the installer when it finishes. Confirm those installs in Evo instead. From installer 1.99.0, you can also check that the install registered the sync job, as described in [Keep components up to date (sync job)](install-on-a-single-machine.md#keep-components-up-to-date-sync-job).
 
 ## Managed mode on Windows
 
@@ -46,7 +46,7 @@ Get-Item "C:\Program Files\Snyk\ads-scan\bin\snyk-cli-windows-x86_64.exe" | Sele
 Get-Item "$env:ProgramData\snyk-studio\install-state.json" | Select-Object FullName, Length
 ```
 
-`Run As User` for the scheduled task must show `BUILTIN\Users` rather than one specific account. That is the machine-wide principal that applies the scan to every local user.
+`Run As User` for the scan task, `\Snyk\ADS\io.snyk.ads.scan.managed`, must show `BUILTIN\Users` rather than one specific account. That is the machine-wide principal that applies the scan to every local user.
 
 The scheduled task exists only when Machines is on version 0.6.0 or later. On an earlier version the query returns nothing, which does not mean the install failed.
 
