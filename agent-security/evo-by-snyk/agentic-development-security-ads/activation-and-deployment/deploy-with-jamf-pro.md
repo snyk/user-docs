@@ -1,12 +1,12 @@
 ---
 description: How to deploy Agentic Development Security to macOS devices with Jamf Pro
-last_reviewed: 2026-10-23
-last_reviewed_source: focused-edit
+last_reviewed: 2026-12-02
+last_reviewed_source: reviewed
 ---
 
 # Deploy with Jamf Pro
 
-Deploy Agentic Development Security (ADS) to managed Macs with Jamf Pro. The package delivers the installer only. A policy script then runs the installer with your Tenant credentials, which installs and configures the products you selected.
+Deploy Agentic Development Security (ADS) to managed Macs with Jamf Pro. The package delivers the installer only. A policy script then runs the installer with your Tenant credentials, which installs and configures the products you selected. From installer 1.99.0, the same run also registers the sync job that keeps components up to date, by default, unless you opt out.
 
 ## Prerequisites
 
@@ -75,6 +75,23 @@ In user mode, Codex prompts each developer to allow hook configuration outside t
 
 If you are not ready to move to packages, the previous command-line install is still supported, and you can run it from your existing deployment script. For the command per platform, visit [Install from the command line](install-on-a-single-machine.md#install-from-the-command-line). The command-line install always takes the latest installer, so you cannot pin a version that way.
 
+## Keep components up to date (sync job)
+
+From installer 1.99.0, the policy script also registers the sync job. Every 24 hours by default, the job re-runs the installer and applies the products, versions and configuration published in **Settings**, so you do not need a recurring Jamf policy to update components. The installer itself still updates through Jamf. A Mac gets the sync job only after it runs installer 1.99.0 or later, so update the package before you rely on the job.
+
+What the policy registers depends on the installation mode:
+
+* User mode: the LaunchAgent `io.snyk.ads.sync.<FIRST_8_TENANT_ID_CHARS>` in `~/Library/LaunchAgents` of the logged-in user, which runs as that user. `<FIRST_8_TENANT_ID_CHARS>` is the first 8 characters of your Tenant ID.
+* Managed mode: the LaunchDaemon `/Library/LaunchDaemons/io.snyk.ads.sync.plist`, which runs as root.
+
+To check the user-mode job on a Mac, visit [Keep components up to date (sync job)](install-on-a-single-machine.md#keep-components-up-to-date-sync-job).
+
+To opt out, add `--sync-job off` to the `args` line of the script, and keep it there for as long as you opt out. In managed mode, keep `--install-mode managed` on the same line. Add `--sync-job` only after the package delivers installer 1.99.0 or later, because earlier installers can fail a run that passes it.
+
+```zsh
+args=(--tenant-id "$tenant_id" --push-key "$push_key" --sync-job off)
+```
+
 ## If you log in outside the United States
 
 Set **Parameter 6** to the base URL for your region, as listed in [If you log in outside the United States](./#if-you-log-in-outside-the-united-states). Leave it blank for the default US region.
@@ -91,7 +108,7 @@ For Macs in managed mode, deploy a configuration profile that gives the scan Ful
 
 ## Apply a configuration change
 
-Publish the change in **Settings** first. A **Once per computer** policy does not repeat on a machine, so create a second policy that runs the installer without a package:
+Publish the change in **Settings** first. On a Mac with the sync job, the change reaches the Mac at the job's next run (within 24 hours by default). A **Once per computer** policy does not repeat on a machine, so for Macs that opted out or to apply a change sooner, create a second policy that runs the installer without a package:
 
 1. Navigate to **Computers** > **Policies** > **New**.
 2. Under **General**, set **Trigger** to **Recurring Check-in**, and choose how often to refresh the configuration, for example daily.
