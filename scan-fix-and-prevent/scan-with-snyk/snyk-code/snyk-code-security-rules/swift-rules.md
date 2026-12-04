@@ -21,6 +21,7 @@ Each rule includes the following information.
 | Device Authentication Bypass                                 | CWE-287          | OWASP:A07:2025                                                   |
 | Hardcoded Secret                                             | CWE-547          | OWASP:A02:2025                                                   |
 | Use of a Broken or Risky Cryptographic Algorithm             | CWE-327          | OWASP:A04:2025                                                   |
+| Use of non-post-quantum cryptography                         | CWE-327          | OWASP:A04:2025                                                   |
 | Use of Password Hash With Insufficient Computational Effort  | CWE-916          | OWASP:A04:2025                                                   |
 | Information Exposure                                         | CWE-200          | CWE Top 25, OWASP:A01:2025, OWASP-API:API10:2023                 |
 | Use of Insufficiently Random Values                          | CWE-330          | OWASP:A04:2025                                                   |

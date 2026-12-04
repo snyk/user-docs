@@ -17,6 +17,7 @@ Each rule includes the following information.
 | ----------------------------------------------------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------- |
 | Disabling Strict Contextual escaping (SCE) could provide additional attack surface for Cross-site Scripting (XSS) | CWE-79                  | CWE Top 25, OWASP:A05:2025                                             |
 | Use of a Broken or Risky Cryptographic Algorithm                                                                  | CWE-327                 | OWASP:A04:2025                                                         |
+| Use of non-post-quantum cryptography                                                                              | CWE-327                 | OWASP:A04:2025                                                         |
 | Clear Text Sensitive Storage                                                                                      | CWE-200, CWE-312        | CWE Top 25, OWASP:A01:2025, OWASP:A06:2025, OWASP-API:API10:2023       |
 | Code Injection                                                                                                    | CWE-94                  | CWE Top 25, OWASP:A05:2025                                             |
 | Command Injection                                                                                                 | CWE-78                  | CWE Top 25, OWASP:A05:2025                                             |

@@ -25,6 +25,7 @@ Each rule includes the following information.
 | Use of Hardcoded Passwords                                   | CWE-798, CWE-259 | OWASP:A07:2025                                      |
 | Inadequate Padding for Public Key Encryption                 | CWE-326          | OWASP:A04:2025                                      |
 | Use of a Broken or Risky Cryptographic Algorithm             | CWE-327          | OWASP:A04:2025                                      |
+| Use of non-post-quantum cryptography                         | CWE-327          | OWASP:A04:2025                                      |
 | Use of Password Hash With Insufficient Computational Effort  | CWE-916          | OWASP:A04:2025                                      |
 | Use of Insufficiently Random Values                          | CWE-330          | OWASP:A04:2025                                      |
 | Cross-site Scripting (XSS)                                   | CWE-79           | CWE Top 25, OWASP:A05:2025                          |

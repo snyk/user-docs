@@ -32,3 +32,4 @@ Each rule includes the following information.
 | Missing SQL Communication Area (SQLCA)              | CWE-391          | OWASP:A10:2025                                                         |
 | Ignored Error Condition                             | CWE-754          | OWASP:A10:2025                                                         |
 | Use of a Broken or Risky Cryptographic Algorithm    | CWE-327          | OWASP:A04:2025                                                         |
+| Use of non-post-quantum cryptography                | CWE-327          | OWASP:A04:2025                                                         |
