@@ -3412,6 +3412,24 @@ The SBOM document you provided does not contain any packages supported by Snyk v
 
 ***
 
+## SupplyChain
+
+### [SNYK-SC-REGPROXY-0006](error-catalog.md#snyk-sc-regproxy-0006)
+
+**Package manager configuration change refused**
+
+Writing package manager configuration on this machine as it stands would be unsafe. That configuration was left unchanged, so those package managers keep reading what they read before. Fix each package manager configuration file named in the error details, then run the command again.
+
+
+### [SNYK-SC-REGPROXY-0007](error-catalog.md#snyk-sc-regproxy-0007)
+
+**Package manager configuration cannot be read**
+
+A package manager configuration file couldn't be read. Without it, there is no way to tell whether its package managers install through the Registry Proxy. Fix each package manager configuration file or path named in the error details, then run the command again.
+
+
+***
+
 ## SCM
 
 ### [SNYK-SCM-0001](error-catalog.md#snyk-scm-0001)
