@@ -3,8 +3,8 @@ nav_context: agnostic
 description: >-
   Snyk support for PHP with Snyk Code and Snyk Open Source, including supported
   versions, frameworks, and interfile analysis
-last_reviewed: 2026-09-14
-last_reviewed_source: focused-edit
+last_reviewed: 2026-11-30
+last_reviewed_source: reviewed
 ---
 
 # PHP
@@ -53,7 +53,7 @@ For file extensions and the full set of supported language and template engine c
 
 ## PHP for Snyk Open Source
 
-For PHP with Snyk Open Source, Snyk supports PHP versions 5.2 through 8.5.
+For PHP with Snyk Open Source, Snyk supports PHP versions 5.2 through 8.6.
 
 For PHP with Snyk Open Source, Snyk supports the following file formats: `composer.json` and `composer.lock`
 

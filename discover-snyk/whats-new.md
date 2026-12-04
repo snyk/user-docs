@@ -5,13 +5,72 @@ description: >-
   changes, and knowledge base improvements
 cover: .gitbook/assets/docs-banner-nov25.webp
 coverY: 0
-last_reviewed: 2026-11-19
-last_reviewed_source: focused-edit
+last_reviewed: 2026-12-04
+last_reviewed_source: reviewed
 ---
 
 # What's new?
 
 The most recent updates include significant changes to the user docs, such as features added or removed, structural changes that affect how you find relevant information, and other improvements to enhance your interaction with the Snyk knowledge base.
+
+## November 2026
+
+### Evo by Snyk
+
+* A new Global Risk Database page lists every AI model that Snyk has scored, including models that are not in your repositories, so you can weigh risk against capability, filter by provider or cost tier, and compare up to five models side by side. See [Global Risk Database](https://docs.snyk.io/agent-security/evo-by-snyk/ai-spm/risk-intelligence/global-risk-database).
+* Risk intelligence now describes Risk Taxonomy v3, with risk categories such as Privacy & Confidentiality and Code Security, severity ceilings for each attacker goal, and remediation advice grouped by type of risk. The framework mappings follow the same risk categories. See [Risk intelligence](https://docs.snyk.io/agent-security/evo-by-snyk/ai-spm/risk-intelligence) and [Framework mappings](https://docs.snyk.io/agent-security/evo-by-snyk/ai-spm/risk-intelligence/framework-mappings).
+* MCP Governance documents more Evo MCP server use cases, including creating a policy or updating the allowlist from an MCP client, and Agent Behavior Governance lists macOS, Linux, and Windows support for its supported agents. See [MCP Governance](https://docs.snyk.io/agent-security/evo-by-snyk/agentic-development-security-ads/agent-behavior-governance/mcp-governance) and [Agent Behavior Governance](https://docs.snyk.io/agent-security/evo-by-snyk/agentic-development-security-ads/agent-behavior-governance).
+* Agentic Development Security now documents a managed mode install with `sudo` on a single machine, and the Microsoft Intune page describes user-level and managed installs for Windows and macOS, with verify, configuration refresh, and upgrade steps. See [Install on a single machine](https://docs.snyk.io/agent-security/evo-by-snyk/agentic-development-security-ads/activation-and-deployment/install-on-a-single-machine) and [Deploy with Microsoft Intune](https://docs.snyk.io/agent-security/evo-by-snyk/agentic-development-security-ads/activation-and-deployment/deploy-with-microsoft-intune).
+* The ADS configuration profiles for macOS now grant Full Disk Access to the ADS installer, which starts the scheduled scan. If you deployed an earlier profile, replace it with the updated one. See [Grant Full Disk Access on macOS](https://docs.snyk.io/agent-security/evo-by-snyk/agentic-development-security-ads/activation-and-deployment/grant-full-disk-access-on-macos).
+* The Microsoft Intune and Jamf Pro pages now state that you run the uninstall command before you remove the ADS installer package. See [Activation and deployment](https://docs.snyk.io/agent-security/evo-by-snyk/agentic-development-security-ads/activation-and-deployment).
+
+### Platform administration
+
+* Two new default Tenant roles, Tenant Viewer with Evo access and Tenant Member with Evo access, give full access to the Evo platform and are documented across the pre-defined roles, Tenant, and SSO custom mapping pages. See [Pre-defined roles](https://docs.snyk.io/platform-administration/user-management/pre-defined-roles).
+* SSO custom mapping adds a Prerequisites section and a Troubleshooting section for role mappings that do not apply after setup. See [Custom mapping](https://docs.snyk.io/platform-administration/user-management/single-sign-on-sso-for-authentication-to-snyk/custom-mapping).
+* Custom roles need the Test Packages permission, together with Test Project, to run Snyk Open Source tests with `snyk test` in the Snyk CLI. Snyk is rolling out this requirement from Snyk CLI v1.1307.3. See [User role management](https://docs.snyk.io/platform-administration/user-management/user-role-management).
+* The Snyk Platform Subscription navigation includes a Legacy plans group, and View your plan notes that a Tenant Admin turns capabilities that use Credits on and off in Capability Access. See [View your plan](https://docs.snyk.io/platform-administration/snyk-platform-subscription/viewing-your-plan).
+
+### Snyk API & Web
+
+* New pages explain how to log in for the first time to a Snyk-managed account, how to select a Group and an Organization, and how Snyk roles map to Snyk API & Web permissions. A role change in Snyk can take up to 5 minutes to reach Snyk API & Web, and applies the next time the user logs in or opens the Organization. See [Understand Snyk-managed accounts](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-api-web/managing-account/snyk-managed-accounts).
+* Browser login for API targets is no longer in Early Access and now supports two-factor authentication. See [Browser login for APIs](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-api-web/configure-targets/configure-authentication/browser-login-for-apis).
+* Configuring an API target without a schema file is no longer in Early Access. See [Configure an API target without a schema file](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-api-web/configure-targets/configure-api-targets/configure-an-api-target-without-a-schema-file).
+
+### Snyk CLI
+
+* The Snyk CLI help adds `snyk cos gateway` pages for the `create`, `list`, `get`, `update`, `delete`, and `run` commands, which let COS scans reach targets in a private network. The gateway reads its token from `SNYK_GATEWAY_TOKEN` or `--token-file`. See [COS gateway](https://docs.snyk.io/developer-tools/snyk-cli/commands/cos-gateway).
+* The COS target commands document `snyk cos target create`, `snyk cos target get`, `snyk cos target update`, and `snyk cos target delete`. The target template adds gateway routing, scope rules, and repositories for gray-box scanning. See [COS target](https://docs.snyk.io/developer-tools/snyk-cli/commands/cos-target).
+* The `snyk test` and `snyk monitor` pages now describe `--dotnet-runtime-resolution` as on by default for SDK-style Projects when the .NET SDK is on your PATH, with `--dotnet-runtime-resolution=false` to turn it off. See [Test](https://docs.snyk.io/developer-tools/snyk-cli/commands/test) and [Monitor](https://docs.snyk.io/developer-tools/snyk-cli/commands/monitor).
+
+### Snyk Code
+
+* The November 2026 release adds kong-pdk to the Python and JavaScript framework lists, and Kong/go-pdk to the Go list. See [Supported languages list](https://docs.snyk.io/supported-languages/supported-languages-list).
+* Snyk Code now supports PHP versions 5.2 through 8.5, up from 8.0, and Swift versions up to 6.4, up from 5.7.x. It also documents support for C# up to version 14 and VB.NET up to version 16.9, and for `using` and `await using` declarations in JavaScript and TypeScript. See [Supported languages list](https://docs.snyk.io/supported-languages/supported-languages-list).
+
+### Snyk Open Source
+
+* Snyk Open Source now supports Ruby 4.0 (4.0.0 to 4.0.10) and newer 3.2, 3.3, and 3.4 patch versions, and Fix PRs require Ruby 3.1 or later. See [Ruby](https://docs.snyk.io/supported-languages/supported-languages-list/ruby).
+* The Go page documents that brokered Go package sources need a brokered SCM integration, and that, with full source code analysis disabled, private modules through the GitHub Cloud App or GitHub Server App need a brokered integration. See [Go](https://docs.snyk.io/supported-languages/supported-languages-list/go).
+* The npm Teams and npm Enterprise page adds token requirements and Azure Artifacts feed setup, and the NuGet page warns that NuGet on Linux reads only specific `nuget.config` casings. See [npm Teams and npm Enterprise integration](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/package-repository-integrations/npm-teams-and-npm-enterprise-integration) and [Private NuGet repositories for .NET configuration](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/package-repository-integrations/private-nuget-repositories-for-.net-configuration).
+* The CLI support for .NET page restores the Dependency analysis section, which explains how the Snyk CLI and SCM integrations resolve .NET dependencies and why their results can differ. See [CLI support for .NET](https://docs.snyk.io/supported-languages/supported-languages-list/.net/snyk-cli-for-.net).
+* Remediation campaigns now support private packages, and the page explains how campaigns access private dependencies. See [Remediation campaigns](https://docs.snyk.io/scan-fix-and-prevent/fix/remediation-agent/remediation-campaigns).
+
+### Snyk Studio
+
+* The Snyk Studio setup and quickstart guides are refreshed, and the troubleshooting page adds a triage table and steps to recover Codex hook trust. See [Getting started with Snyk Studio](https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/getting-started-with-snyk-studio) and [Troubleshooting](https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/troubleshooting).
+* ADS now installs Snyk Studio through the Snyk CLI, starting with Studio version 1.1308.4, and the installer downloads the CLI version that matches the Studio version. See [Activation and deployment](https://docs.snyk.io/agent-security/evo-by-snyk/agentic-development-security-ads/activation-and-deployment).
+
+### Other updates
+
+* Snyk release statuses are renamed to Prototype, Experimental Preview, Open Preview, and Generally Available. The page adds notice periods of one, three, or six months and a section on brownouts before a feature is removed. See [Snyk release process](https://docs.snyk.io/snyk-release-process).
+* Snyk Learn is deprecated and is unavailable after January 15, 2027. The Snyk Learn pages explain how to download your data and certificates before that date. See [Developer security education and Snyk product training with Snyk Learn](https://docs.snyk.io/developer-education-with-snyk-learn/snyk-learn).
+* The Insights Kubernetes connector reached end of life on November 2, 2026. Its setup steps are replaced with uninstall steps, and Snyk removed the retired Insights and risk-factor content. See [Insights Kubernetes connector (end of life)](https://docs.snyk.io/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/set-up-insights/set-up-insights-kubernetes-connector) and [Insights (end of life)](https://docs.snyk.io/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/set-up-insights).
+* A new guide explains how to migrate the Bitbucket Cloud App from Atlassian Connect to Atlassian Forge. See [Migrate the Bitbucket Cloud App to Forge](https://docs.snyk.io/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app-forge-migration).
+* Secrets scanning in the Snyk CLI and SCM integrations now scans files up to 50MB, up from 1MB. See [Secrets scanning in the Snyk CLI](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-secrets/secrets-scanning-in-the-snyk-cli) and [Secrets scanning in the SCM](https://docs.snyk.io/developer-tools/integrations/scm-integrations/secrets-scanning-in-the-scm).
+* Regional hosting and data residency now lists Evo by Snyk and explains regional generative AI processing, and the generative AI page adds Snyk API & Web Automated Target Authentication Configuration. See [Regional hosting and data residency](https://docs.snyk.io/snyk-data-and-governance/regional-hosting-and-data-residency) and [How Snyk incorporates generative AI into the platform](https://docs.snyk.io/snyk-data-and-governance/how-snyk-incorporates-generative-ai-into-the-platform).
+* SKU-based licensing usage settings now state the Free plan limit of 200 Snyk Open Source tests each month. See [SKU-based licensing usage settings](https://docs.snyk.io/platform-administration/snyk-platform-subscription/legacy-plans/usage-settings).
+* The List issues for a package endpoint recognizes Broadcom Tanzu Spring Enterprise commercial builds as fixed, from API version `2025-11-05`, for Organizations where Snyk turns on the feature. See [Issues: List issues for a package](https://docs.snyk.io/developer-tools/snyk-api/using-specific-snyk-apis/issues-list-issues-for-a-package).
 
 ## October 2026
 
