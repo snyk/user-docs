@@ -1,3 +1,18 @@
+## 2026-09-09 - Updated 2026-12-04
+
+### PATCH - `/orgs/{org_id}/settings/sast` - Updated
+- added the new optional request property `data/attributes/dot_snyk_file_excludes_enabled`
+
+- the request property `data/attributes/sast_enabled` became optional
+
+- added the optional property `data/attributes/dot_snyk_file_excludes_enabled` to the response with the `201` status
+
+
+
+### GET - `/orgs/{org_id}/settings/sast` - Updated
+- added the optional property `data/attributes/dot_snyk_file_excludes_enabled` to the response with the `200` status
+
+
 ## 2026-09-09 - Updated 2026-11-27
 
 ### POST - `/orgs/{org_id}/policies` - Updated
