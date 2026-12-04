@@ -32,5 +32,6 @@ Each rule includes the following information.
 | XML External Entity (XXE) Injection                         | CWE-611          | OWASP:A02:2025                                  |
 | Inadequate Padding for AES encryption                       | CWE-326          | OWASP:A04:2025                                  |
 | Use of a Broken or Risky Cryptographic Algorithm            | CWE-327          | OWASP:A04:2025                                  |
+| Use of non-post-quantum cryptography                        | CWE-327          | OWASP:A04:2025                                  |
 | Use of Password Hash With Insufficient Computational Effort | CWE-916          | OWASP:A04:2025                                  |
 | Improper Certificate Validation                             | CWE-295          | OWASP:A07:2025                                  |

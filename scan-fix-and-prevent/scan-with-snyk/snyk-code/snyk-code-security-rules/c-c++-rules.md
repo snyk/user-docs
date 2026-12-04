@@ -38,6 +38,7 @@ Each rule includes the following information.
 | SQL Injection                                                            | CWE-89           | CWE Top 25, OWASP:A05:2025                      |
 | Server-Side Request Forgery (SSRF)                                       | CWE-918          | CWE Top 25, OWASP:A01:2025, OWASP-API:API7:2023 |
 | Inadequate Encryption Strength                                           | CWE-326          | OWASP:A04:2025                                  |
+| Use of non-post-quantum cryptography                                     | CWE-327          | OWASP:A04:2025                                  |
 | Potential buffer overflow from usage of unsafe function                  | CWE-122          | CWE Top 25                                      |
 | Use of Expired File Descriptor                                           | CWE-910          | None                                            |
 | Use After Free                                                           | CWE-416          | CWE Top 25                                      |

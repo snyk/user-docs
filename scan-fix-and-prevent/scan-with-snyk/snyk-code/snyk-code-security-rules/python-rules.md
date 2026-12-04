@@ -28,6 +28,7 @@ Each rule includes the following information.
 | Hardcoded Secret                                                           | CWE-547          | OWASP:A02:2025                                            |
 | Improper Neutralization of CRLF Sequences in HTTP Headers                  | CWE-113          | OWASP:A05:2025                                            |
 | Use of a Broken or Risky Cryptographic Algorithm                           | CWE-327          | OWASP:A04:2025                                            |
+| Use of non-post-quantum cryptography                                       | CWE-327          | OWASP:A04:2025                                            |
 | Insecure default value                                                     | CWE-453          | None                                                      |
 | Insecure File Permissions                                                  | CWE-732          | OWASP:A01:2025                                            |
 | Use of Password Hash With Insufficient Computational Effort                | CWE-916          | OWASP:A04:2025                                            |

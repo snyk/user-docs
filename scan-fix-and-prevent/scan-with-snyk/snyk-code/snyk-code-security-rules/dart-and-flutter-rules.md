@@ -34,3 +34,4 @@ Each rule includes the following information.
 | Use of Insufficiently Random Values - Secrets                | CWE-330          | OWASP:A04:2025                                                   |
 | Use of Password Hash With Insufficient Computational Effort  | CWE-916          | OWASP:A04:2025                                                   |
 | Use of a Broken or Risky Cryptographic Algorithm             | CWE-327          | OWASP:A04:2025                                                   |
+| Use of non-post-quantum cryptography                         | CWE-327          | OWASP:A04:2025                                                   |
