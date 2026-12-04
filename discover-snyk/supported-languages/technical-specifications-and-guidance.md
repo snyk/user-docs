@@ -13,6 +13,8 @@ last_reviewed_source: focused-edit
 
 Both Snyk Code and Snyk Open Source accept source code files in UTF-8 encoding. Convert source files to this encoding type before importing them into Snyk.
 
+Snyk Code attempts to convert source files in other encodings, such as Latin-1 and Windows-1252, to UTF-8 when you import a Project through an SCM integration or scan with the Snyk CLI. Snyk Code replaces each character that is not valid UTF-8 with the Unicode replacement character, so the converted text can differ from your file. Snyk recommends that you convert your codebase to UTF-8 instead of relying on this conversion.
+
 ## Snyk Open Source
 
 Snyk analyzes and builds the dependency tree depending on the language and package manager for the Project and the location of the Project.
