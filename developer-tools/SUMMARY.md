@@ -246,6 +246,7 @@
   * [Test (v1)](snyk-api/reference/test-v1.md)
   * [Tests](snyk-api/reference/tests.md)
   * [Universal Broker](snyk-api/reference/universal-broker.md)
+  * [Upload Revision](snyk-api/reference/upload-revision.md)
   * [Users (v1)](snyk-api/reference/users-v1.md)
   * [Users](snyk-api/reference/users.md)
   * [Webhooks (v1)](snyk-api/reference/webhooks-v1.md)

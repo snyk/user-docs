@@ -1,5 +1,52 @@
 ## 2026-09-09 - Updated 2026-12-04
 
+### POST - `/orgs/{org_id}/upload_revisions` - Added
+- Create an empty upload revision. 
+
+An upload revision represents a collection of uploaded files.
+
+**API interaction pattern:**
+
+1. Create an upload revision using the current endpoint
+
+2. Upload and associate files with an upload revision using the `Populate an upload revision` endpoint 
+
+3. After you have uploaded all the files, seal the upload revision using the `Update an upload revision` endpoint, so that Snyk can process the files.
+
+#### Required permissions
+
+- `View Organization (org.read)`
+
+
+### PATCH - `/orgs/{org_id}/upload_revisions/{upload_revision_id}` - Added
+- Mark an upload revision as completed.
+
+Update the revision with `sealed: true` so Snyk can process the files. The revision becomes immutable when sealed and any further uploads will fail.
+
+#### Required permissions
+
+- `View Organization (org.read)`
+
+
+### POST - `/orgs/{org_id}/upload_revisions/{upload_revision_id}/files` - Added
+- Upload files to an upload revision using `multipart/form-data` requests.
+
+Each request can contain one or more files, with each passed as individual parts.  Provide the file path in the `name` parameter of the `Content-Disposition` header.  Snyk ignores the `filename` parameter.
+
+Do not use carriage return, newline, or literal " characters in file paths. Inconsistent encoding across HTTP clients prevents reliable interpretation of these characters.
+
+Use Unix-style directory separators (`/`). Backslashes (`\`) are not supported as directory separators. Snyk treats them as literal characters in filepaths.
+
+You can upload up to 50 MB of files per request. The maximum size of a single file is 50MB. An upload revision can contain up to 300,000 files, with a maximum combined size of 10GB. You can upload at most 210 batches of files per upload revision.
+
+If you upload to the same file path multiple times, the new upload replaces the previous one. Snyk uses the final version.
+
+#### Required permissions
+
+- `View Organization (org.read)`
+
+## 2026-09-09 - Updated 2026-12-04
+
 ### PATCH - `/orgs/{org_id}/settings/sast` - Updated
 - added the new optional request property `data/attributes/dot_snyk_file_excludes_enabled`
 
