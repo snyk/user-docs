@@ -1978,6 +1978,15 @@
           "type": "string"
         }
       },
+      "IgnoreCase": {
+        "description": "Match package names and versions without regard to case. Accepts `true` or `false`; any other value is rejected with 400. When several stored package identifiers differ only by case, an exact match is preferred; otherwise the first identifier in bytewise order is used. Only that identifier is queried, so issues stored under its other case variants are not returned. Versions and vulnerable ranges are lowercased before comparison. Some ecosystems (for example RPM, npm, RubyGems and Debian) order mixed-case qualifiers case-sensitively, so this can both add and remove issues.",
+        "in": "query",
+        "name": "ignore_case",
+        "schema": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
       "Ignored": {
         "description": "Whether an issue is ignored or not.",
         "in": "query",
@@ -8169,6 +8178,21 @@
             "required": [
               "purl",
               "checksum"
+            ],
+            "type": "object"
+          },
+          "matched": {
+            "description": "The package in Snyk's database that this match resolved to, in its stored casing. For a full match this is the package matched by name and version (null when the full match comes from Commercial OSS vendor fix data). For a partial match where only the checksum was found, this is the package that owns the checksum. Otherwise it is null.",
+            "properties": {
+              "purl": {
+                "description": "The matched package as a purl (`pkg:maven/\u003cgroup\u003e/\u003cartifact\u003e@\u003cversion\u003e`) in stored casing, without qualifiers, or null when no package was matched",
+                "example": "pkg:maven/xerces/xercesImpl@2.11.0",
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "purl"
             ],
             "type": "object"
           },
@@ -24784,7 +24808,12 @@
             "type": "string"
           },
           "org_context": {
-            "$ref": "#/components/schemas/OrgContext"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrgContext"
+              }
+            ],
+            "nullable": true
           },
           "pushed_at": {
             "description": "When code was last pushed to the repository",
@@ -78591,6 +78620,9 @@
               "format": "uuid",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/IgnoreCase"
           }
         ],
         "requestBody": {
@@ -78714,6 +78746,9 @@
               "minimum": 1,
               "type": "integer"
             }
+          },
+          {
+            "$ref": "#/components/parameters/IgnoreCase"
           }
         ],
         "responses": {
