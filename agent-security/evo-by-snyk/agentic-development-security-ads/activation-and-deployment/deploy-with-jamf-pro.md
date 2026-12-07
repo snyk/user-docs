@@ -8,6 +8,8 @@ last_reviewed_source: reviewed
 
 Deploy Agentic Development Security (ADS) to managed Macs with Jamf Pro. The package delivers the installer only. A policy script then runs the installer with your Tenant credentials, which installs and configures the products you selected. From installer 1.99.0, the same run also registers the sync job that keeps components up to date, by default, unless you opt out.
 
+To deploy Dependency Firewall, follow this page with the changes in [Deploy Dependency Firewall with Jamf Pro](../../dependency-firewall/deploy-dependency-firewall-with-jamf-pro.md).
+
 ## Prerequisites
 
 You need the following:
