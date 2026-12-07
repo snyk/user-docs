@@ -1,8 +1,8 @@
 ---
 nav_context: classic
 description: How to exclude directories and files when importing a Project
-last_reviewed: 2026-10-09
-last_reviewed_source: bulk-sync
+last_reviewed: 2026-12-03
+last_reviewed_source: reviewed
 ---
 
 # Exclude directories and files from Project import
@@ -17,7 +17,7 @@ When you import a repository to be tested by Snyk Code, you can exclude certain 
 
 {% hint style="info" %}
 * In Snyk Code, the `.snyk` file can only be used to exclude directories and files from import. It cannot be used to ignore vulnerabilities or for any other action, as in other Snyk products.
-* The `exclude` option in the `.snyk` file applies only to the Snyk Web UI, CLI, and IDE environments.
+* The `exclude` option in the `.snyk` file applies to SCM imports, recurring scans, pull request checks, the Snyk CLI, and IDEs. In the Snyk CLI and IDEs, `.dcignore` files follow the same Organization setting.
 * In certain situations, your excluded files may not be excluded if there is an invalid `.snyk` file. In these situations, the scan continues without the `.snyk` file.
 {% endhint %}
 
@@ -106,6 +106,23 @@ exclude:
 * If the repository has not been imported yet to Snyk, [import the repository](../../snyk-code/import-project-with-snyk-code.md).
 
 Your repository is imported to Snyk, without the directories and files you selected to exclude.
+
+### Choose whether Snyk Code applies the `.snyk` file exclusions
+
+An Organization Admin can choose whether Snyk Code applies the `exclude` options from `.snyk` files. By default, the setting is **Enabled**. When the setting is **Disabled**, Snyk Code scans all files, including the files that a `.snyk` file excludes, so scans can report additional findings.
+
+The setting applies to every Snyk Code scan of the Organization: SCM imports, recurring scans, pull request checks, the Snyk CLI, and IDEs.
+
+In the Snyk CLI and IDEs, the setting also controls `.dcignore` files. When it is disabled, those scans skip the `.dcignore` rules as well. SCM scans never read `.dcignore`. Rules in `.gitignore` files apply regardless of the setting.
+
+To change the setting:
+
+1. Log in to the Snyk Web UI and select your Organization.
+2. Navigate to **Settings** > **Snyk Code**.
+3. Under **Apply file exclusions from .snyk**, select **Disabled** to scan all files, or **Enabled** to apply the exclusions.
+4. Click **Save changes**.
+
+Snyk records each change to the setting in the Organization audit log.
 
 ### Example: Excluding two files from Snyk Code analysis
 
