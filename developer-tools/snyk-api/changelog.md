@@ -1,3 +1,16 @@
+## 2026-09-09 - Updated 2026-12-07
+
+### GET - `/orgs/{org_id}/packages/{purl}/issues` - Updated
+- added the new optional `query` request parameter `ignore_case`
+
+- added the optional property `meta/match/matched` to the response with the `200` status
+
+
+
+### POST - `/orgs/{org_id}/packages/issues` - Updated
+- added the new optional `query` request parameter `ignore_case`
+
+
 ## 2026-09-09 - Updated 2026-12-04
 
 ### POST - `/orgs/{org_id}/upload_revisions` - Added
