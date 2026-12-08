@@ -287,7 +287,7 @@ The `.pkg` only places the installer on the Mac. A post-install script completes
 
 Onboarding runs after Intune installs the package. To request a check-in, open Company Portal on the Mac, select the device, and choose **Check status**. **Check status** requests both an MDM check-in and an agent check-in. **Sync** in the Intune admin center requests only an MDM check-in. Microsoft documents the agent in [Microsoft Intune management agent for macOS](https://learn.microsoft.com/en-us/intune/app-management/deployment/management-agent-macos).
 
-For Macs in managed mode, deploy a configuration profile that gives the scan Full Disk Access. For the profiles and the steps, visit [Grant Full Disk Access on macOS](grant-full-disk-access-on-macos.md).
+For Macs in managed mode, deploy a configuration profile that gives the scan Full Disk Access. For the profiles and the steps, visit [Grant Full Disk Access on macOS](grant-full-disk-access-on-macos.md). To stop users from switching off ADS in Login Items, also deploy the profile in [Allow ADS in Login Items on macOS](allow-ads-in-login-items-on-macos.md).
 
 ### Verify the macOS managed install
 

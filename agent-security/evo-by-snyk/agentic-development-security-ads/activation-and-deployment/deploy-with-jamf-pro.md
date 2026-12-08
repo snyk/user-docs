@@ -106,7 +106,7 @@ If the Tenant was not onboarded, for example because the push key was wrong, the
 
 ## Grant Full Disk Access
 
-For Macs in managed mode, deploy a configuration profile that gives the scan Full Disk Access. For the profiles and the steps to upload them, visit [Grant Full Disk Access on macOS](grant-full-disk-access-on-macos.md).
+For Macs in managed mode, deploy a configuration profile that gives the scan Full Disk Access. For the profiles and the steps to upload them, visit [Grant Full Disk Access on macOS](grant-full-disk-access-on-macos.md). To stop users from switching off ADS in Login Items, also deploy the profile in [Allow ADS in Login Items on macOS](allow-ads-in-login-items-on-macos.md).
 
 ## Apply a configuration change
 

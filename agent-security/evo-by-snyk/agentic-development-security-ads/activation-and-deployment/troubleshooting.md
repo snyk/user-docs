@@ -43,3 +43,7 @@ To fix this on a machine that is already installed, the developer reviews and tr
 Codex trusts a hook by its exact definition, so Codex asks the developer to review the hook again if the definition changes.
 
 To avoid the prompt for a fleet, install in managed mode, as described in [Installation mode](README.md#installation-mode).
+
+## A Mac stops sending scan data after a user switches off ADS in Login Items
+
+Switching off **Snyk Limited** in Login Items stops the scheduled scan, and running the installer again does not start it. Switch it back on under **System Settings** > **General** > **Login Items & Extensions** > **Allow in the Background**. For a managed install, deploy the profile in [Allow ADS in Login Items on macOS](allow-ads-in-login-items-on-macos.md) to stop users from switching it off.
