@@ -1,8 +1,8 @@
 ---
 nav_context: classic
-last_reviewed: 2026-10-09T00:00:00.000Z
-last_reviewed_source: bulk-sync
 description: How the .snyk file stores Snyk policy configuration for a Project
+last_reviewed: 2026-12-03
+last_reviewed_source: reviewed
 ---
 
 # The .snyk file
@@ -71,9 +71,11 @@ patch:
 For Snyk Code, the `.snyk` file excludes files and directories from the scan. You cannot use the `.snyk` file to ignore a specific Snyk Code finding, and the `ignore` block does not accept Snyk Code rule IDs. To ignore a Snyk Code finding, see [Ignore issues in Snyk Code](../../fix/prioritize-issues-for-fixing/ignore-issues/#ignore-issues-in-snyk-code).
 {% endhint %}
 
-You can use the `.snyk` file to specify files or directories in a repository that are to be excluded from the Snyk Code scan that will import files for Snyk Code testing and generate the Code Analysis Project. The `exclude from import` option is supported only in Snyk Code, and only for imports that are performed using the Snyk Web UI and CLI.
+You can use the `.snyk` file to exclude files or directories in a repository from the Snyk Code scan that imports files for Snyk Code testing and generates the Code Analysis Project. The `exclude from import` option is supported only in Snyk Code. It applies to SCM imports, recurring scans, pull request checks, the Snyk CLI, and IDEs.
 
 For Projects imported using a code repository integration as opposed to using the `snyk monitor` command, the `--policy-path` option is not available. The `.snyk` file applies only to Projects found on the same path as the `.snyk` file.
+
+An Organization Admin can turn off the `.snyk` file exclusions. For details, visit [Choose whether Snyk Code applies the `.snyk` file exclusions](../../scan-with-snyk/snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import.md#choose-whether-snyk-code-applies-the-.snyk-file-exclusions).
 
 For details, see [Excluding directories and files from the import process](../../scan-with-snyk/snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import.md).
 

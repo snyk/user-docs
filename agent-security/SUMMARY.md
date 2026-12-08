@@ -80,6 +80,7 @@
     * [Configure authentication](evo-by-snyk/continuous-offensive-security-cos/targets/configure-authentication.md)
     * [Validate your target readiness](evo-by-snyk/continuous-offensive-security-cos/targets/validate-your-target-readiness.md)
     * [Manage Targets](evo-by-snyk/continuous-offensive-security-cos/targets/manage-targets.md)
+    * [Verify Domain Ownership](evo-by-snyk/continuous-offensive-security-cos/targets/verify-domain-ownership.md)
   * [Scans](evo-by-snyk/continuous-offensive-security-cos/scans/README.md)
     * [Scanner IP addresses](evo-by-snyk/continuous-offensive-security-cos/scans/scanner-ip-addresses.md)
     * [Customer Gateway](evo-by-snyk/continuous-offensive-security-cos/scans/customer-gateway.md)

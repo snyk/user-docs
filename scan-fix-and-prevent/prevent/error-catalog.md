@@ -3655,3 +3655,15 @@ The multipart request has a missing or empty name parameter in the Content-Dispo
 The upload revision cannot be consumed before it is sealed. Seal the revision or create a new one and retry the operation.
 
 **HTTP Status:** [400](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400)
+
+***
+
+## Workspace
+
+### [SNYK-WS-9007](error-catalog.md#snyk-ws-9007)
+
+**Invalid repository URI**
+
+The repository URI is invalid. Provide a repository URL without query parameters, fragments, embedded credentials, or empty path segments.
+
+**HTTP Status:** [400](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400)
