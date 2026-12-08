@@ -1,9 +1,9 @@
 ---
+last_reviewed: 2026-08-17T00:00:00.000Z
+last_reviewed_source: bulk-sync
 description: >-
   How to add a Continuous Offensive Security target, including authorization
   requirements
-last_reviewed: 2026-08-17
-last_reviewed_source: bulk-sync
 ---
 
 # Before you begin
@@ -21,6 +21,7 @@ Configuring a target arms Snyk Continuous Offensive Security to send real attack
 Have the following ready:
 
 * The main URL of the application you want to test, reachable from the internet.
+* A verified domain for the main URL. Snyk starts scans only on verified domains. Visit [Verify a domain for COS targets](verify-domain-ownership.md).
 * The list of other hosts your application depends on: your API, your identity provider, any CDN or external JavaScript source. You will need these to define the scope.
 * Test credentials for at least one user. Two or more users with different roles produce a better assessment, because agents can then test for privilege escalation and broken authorization.
 * If your network controls block automated traffic, the scanner IP addresses to allow through your WAF or firewall.
@@ -159,9 +160,8 @@ There is no separate setting to enable greybox. It is selected automatically whe
 
 ## After you save
 
-The target appears in your targets list, ready to scan. Nothing is tested until you start a scan.&#x20;
+The target appears in your targets list, ready to scan. Nothing is tested until you start a scan.
 
-Some configuration problems are caught immediately: a scan will not start at all if the target is unreachable or if authentication fails.
+Some configuration problems are caught immediately: a scan will not start at all if the target is unreachable, if authentication fails, or if its domain is not verified.
 
 Others only show up once the scan is underway. Because a scan takes a few hours, check the recon numbers early rather than waiting for the result. If recon discovers only your login page, or far less of the application than you expect, agents are most likely not getting past authentication or the rest of your application is out of scope. Cancel, fix the target, and start again. See [Monitor and manage scans](../scans/monitor-and-manage-scans.md).
-

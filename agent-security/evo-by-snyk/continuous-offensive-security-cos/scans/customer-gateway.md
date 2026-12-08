@@ -1,9 +1,9 @@
 ---
+last_reviewed: 2026-11-25T00:00:00.000Z
+last_reviewed_source: reviewed
 description: >-
   Install a customer gateway in your network so Continuous Offensive Security
   can scan your internal applications.
-last_reviewed: 2026-11-25
-last_reviewed_source: reviewed
 ---
 
 # Customer Gateway
@@ -66,9 +66,11 @@ In the window that opens, copy and save the information you need to start the ga
 
 To create the gateway from the CLI instead, run the following command. Replace `<gateway name>` with a name for the gateway. Use the [stable version](https://docs.snyk.io/developer-tools/snyk-cli/releases-and-channels-for-the-snyk-cli) of the CLI.
 
+{% code collapsedlinecount="10" %}
 ```
 snyk cos gateway create --name <gateway_name>
 ```
+{% endcode %}
 
 The command prints the gateway ID, name, state, and the gateway token.
 
@@ -80,14 +82,16 @@ Snyk shows the gateway token only once, when you create the gateway. Save it sec
 
 Start the gateway inside your network. You can start it from the CLI with the gateway token, or deploy it with Docker, Docker Compose, or Kubernetes.
 
-To start the gateway from the CLI, run the following commands. Use the [stable version](https://docs.snyk.io/developer-tools/snyk-cli/releases-and-channels-for-the-snyk-cli) of the CLI. Replace `<token>` with the gateway token. \
+To start the gateway from the CLI, run the following commands. Use the [stable version](https://docs.snyk.io/developer-tools/snyk-cli/releases-and-channels-for-the-snyk-cli) of the CLI. Replace `<token>` with the gateway token.\
 Replace `<api url>` with the Snyk API URL for your region from the table in [Prerequisites](customer-gateway.md#prerequisites). Use the API URL of the account that created the gateway, and do not add `/rest` to the URL.
 
+{% code collapsedlinecount="10" %}
 ```bash
 export SNYK_GATEWAY_TOKEN=<token>
 export SNYK_API=<api url>
 snyk cos gateway run
 ```
+{% endcode %}
 
 Until the gateway connects for the first time, its status is **Disconnected**. After you start the gateway, its status changes to **Connected**.
 
@@ -110,6 +114,8 @@ Save the target.
 {% endstepper %}
 
 ## Scan a target through a gateway
+
+Targets on private hosts, reached through a gateway, do not require domain verification. A public hostname still requires verification, even through a gateway. Visit [Verify a domain for COS targets](../targets/verify-domain-ownership.md).
 
 Before every scan of a gateway-routed target, a pre-flight check confirms that the gateway is connected. What happens next depends on the state of the gateway.
 

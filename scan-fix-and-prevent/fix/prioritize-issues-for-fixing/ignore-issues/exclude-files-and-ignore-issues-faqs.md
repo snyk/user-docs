@@ -1,8 +1,8 @@
 ---
 nav_context: agnostic
 description: Frequently asked questions about excluding files and ignoring issues in Snyk
-last_reviewed: 2026-10-09
-last_reviewed_source: bulk-sync
+last_reviewed: 2026-12-03
+last_reviewed_source: reviewed
 ---
 
 # Exclude files and ignore issues FAQs
@@ -41,7 +41,7 @@ The `snyk-to-html` tool displays all issues for Code scans, whether the issues a
 * A `.snyk` file with file or folder exclusions and contained in the root directory of your repository or SCM will exclude those files and folders from being scanned when you import using an SCM.
 * The CLI `--exclude` option used with `snyk test` and `snyk monitor` does not apply for Code scans.
 * The Exclude Folders option in the import windows in the Web UI does not apply for Code scans.
-* The `.snyk` file does not apply for excluding files and directories from IDE scanning of Code.
+* The `.snyk` file excludes files and directories from Snyk Code scans in SCM imports, the CLI, and IDEs. An Organization Admin can turn this off. The same setting turns off `.dcignore` rules in the CLI and IDEs. For details, visit [Choose whether Snyk Code applies the `.snyk` file exclusions](../../../scan-with-snyk/snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import.md#choose-whether-snyk-code-applies-the-.snyk-file-exclusions).
 * For Code and Container scans only., you can use exclusion globs in API import, including an import with the `snyk-api-import` tool. This exclusion works the same way as an SCM integration exclusion.
 
 ### Can I ignore a Snyk Code finding by rule ID in the `.snyk` file?

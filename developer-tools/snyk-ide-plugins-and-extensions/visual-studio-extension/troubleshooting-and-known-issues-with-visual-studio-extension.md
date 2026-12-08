@@ -3,8 +3,8 @@ nav_context: classic
 description: >-
   How to troubleshoot the Snyk Visual Studio extension, including known issues
   and unsupported systems
-last_reviewed: 2026-10-16
-last_reviewed_source: bulk-sync
+last_reviewed: 2026-12-03
+last_reviewed_source: reviewed
 ---
 
 # Troubleshooting and known issues with Visual Studio extension
@@ -95,7 +95,7 @@ If a user has a bug with the Snyk plugin, especially bugs where the plugin fails
 
 #### Snyk Code ignores
 
-Snyk Code allows developers to ignore files in their codebase. This is done through the use of Snyk Code Ignores. However, in Visual Studio, the `.snyk` file cannot be used to manage Snyk Code Ignores for C# Projects. Instead, developers must use `.dcignore` or `.gitignore` files to manage Code Ignores for C# Projects in Visual Studio.
+Snyk Code allows developers to ignore files in their codebase. This is done through the use of Snyk Code Ignores. However, in Visual Studio, the `.snyk` file cannot be used to manage Snyk Code Ignores for C# Projects. Instead, developers must use `.dcignore` or `.gitignore` files to manage Code Ignores for C# Projects in Visual Studio. An Organization Admin can turn off the `.dcignore` rules with the Organization setting **Apply file exclusions from .snyk**. For details, visit [Choose whether Snyk Code applies the `.snyk` file exclusions](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import#choose-whether-snyk-code-applies-the-.snyk-file-exclusions).
 
 #### Settings storage
 
