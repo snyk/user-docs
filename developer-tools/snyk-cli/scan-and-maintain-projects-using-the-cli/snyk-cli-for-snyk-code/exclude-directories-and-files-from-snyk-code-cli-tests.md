@@ -1,8 +1,8 @@
 ---
 description: How to exclude directories and files from Snyk Code CLI tests
 nav_context: classic
-last_reviewed: 2026-09-16
-last_reviewed_source: bulk-sync
+last_reviewed: 2026-12-03
+last_reviewed_source: reviewed
 ---
 
 {% include "../../../.gitbook/includes/new-navigation-banner.md" %}
@@ -14,6 +14,7 @@ When you test a Snyk Code repository using the CLI, you can exclude certain dire
 {% hint style="info" %}
 * You can also create the `.snyk` file manually in your repository, and use it to exclude directories and files from the CLI test. For more information about the manual creation of the `.snyk` file, see [Exclude directories and files from Project import](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import).
 * The `snyk ignore --file-path` command does not ignore specific vulnerability issues. It excludes only directories and files from the CLI test.
+* An Organization Admin can turn off the `.snyk` file exclusions. When they are off, `snyk code test` scans all files. For details, visit [Choose whether Snyk Code applies the `.snyk` file exclusions](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import#choose-whether-snyk-code-applies-the-.snyk-file-exclusions).
 * Consider excluding directories and files only if you do not publish or compile them into production. If a trace goes through an excluded file or directory with existing vulnerabilities, Snyk might miss potential issues.
 {% endhint %}
 

@@ -1,8 +1,8 @@
 ---
 nav_context: classic
 description: How to configure Snyk Code for your Organization
-last_reviewed: 2026-09-30
-last_reviewed_source: focused-edit
+last_reviewed: 2026-12-03
+last_reviewed_source: reviewed
 ---
 
 # Configure Snyk Code
@@ -98,7 +98,7 @@ Depending on your existing Snyk account and what you want to do:
 * If you already have repositories in your Snyk account and do not want to import additional ones but want to scan your existing repositories with Snyk Code, you must [re-import these repositories](import-project-with-snyk-code.md#re-import-repository-to-snyk).
 * If you already have repositories in your Snyk account and want to import more repositories to scan with Snyk Code, [import additional repositories to Snyk](import-project-with-snyk-code.md).
 
-Before you import or re-import a repository to scan with Snyk Code, you can [exclude certain directories and files from the import by using the .snyk file](../snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import.md).
+Before you import or re-import a repository to scan with Snyk Code, you can [exclude certain directories and files from the import by using the .snyk file](../snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import.md). An Organization Admin can [turn off the `.snyk` file exclusions](../snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import.md#choose-whether-snyk-code-applies-the-.snyk-file-exclusions).
 
 ### What's next?
 
