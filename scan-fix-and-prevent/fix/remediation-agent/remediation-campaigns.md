@@ -28,22 +28,34 @@ For repositories with private dependencies, configure the required integrations 
 
 ## Supported package managers
 
-Remediation campaigns support the following package managers and build tools:
+Remediation campaigns run in a Snyk-hosted sandbox. Your repository's package manager, build plugins, and dependencies must work with the sandbox toolchains. The runtime versions in this section describe the sandbox environment, rather than minimum language versions for your source code.
 
-| Package manager or build tool | Language |
-|---|---|
-| Maven | Java |
-| npm | JavaScript |
-| Yarn | JavaScript |
-| NuGet | .NET |
-| Gradle with the Groovy DSL | Java |
-| Gradle with the Kotlin DSL | Java |
-| Go Modules | Go |
-| pnpm | JavaScript |
-| sbt | Scala |
-| Bundler | Ruby |
+| Package manager or build tool | Language | Compatibility and repository configuration |
+|---|---|---|
+| Maven | Java | Uses the checked-in `./mvnw` wrapper when present, otherwise Maven 3.9.9. The build must run on Java 17. |
+| npm | JavaScript and TypeScript | Uses npm 12 on Node.js 24. Handles lockfile versions 1, 2, and 3, including npm workspaces. |
+| Yarn | JavaScript and TypeScript | Handles Yarn Classic (1.x), Berry (2 or later), and Yarn workspaces. Set the `packageManager` field in `package.json` to specify the Yarn version for Corepack. Yarn also honors `yarnPath` in `.yarnrc.yml` to run a checked-in Yarn binary. The selected version must run on Node.js 24. |
+| NuGet | .NET | Uses the .NET CLI with SDKs from the 9.0 and 10.0 channels. Supports SDK-style projects that use `PackageReference`, including Central Package Management. For legacy non-SDK projects that use `packages.config`, the agent describes the required manual changes and does not edit the project. |
+| Gradle with the Groovy DSL | Java | Uses the checked-in `./gradlew` wrapper when present, otherwise Gradle 9.9.1. The build runs on Java 17, which requires Gradle 7.3 or later. |
+| Gradle with the Kotlin DSL | Java | Uses the same wrapper and Java requirements as the Groovy DSL. |
+| Go Modules | Go | The sandbox includes Go 1.26.10. |
+| pnpm | JavaScript and TypeScript | Handles standalone projects and pnpm workspaces. Set the `packageManager` field in `package.json` to specify the pnpm version for Corepack. The selected version must run on Node.js 24. |
+| sbt | Scala | The sandbox provides sbt 1.10.7. The project's sbt version, Scala version, and plugins must work with Java 17. |
+| Bundler | Ruby | Uses the sandbox's Ruby 3.4 and Bundler installation. The agent updates `Gemfile.lock` and can change `Gemfile` constraints when a fix requires it. It does not install a different Ruby or Bundler version. |
 
-Bundler support is limited to relock operations.
+The sandbox does not pin a default Yarn or pnpm version. If neither `packageManager` nor `devEngines.packageManager` specifies a version, Corepack uses its cached Known Good Release or resolves a version from the package registry. Set `packageManager` to select a specific version.
+
+Java 17 runs the Maven, Gradle, and sbt build tools. A build's compilation target or Java toolchain setting is separate from the JVM that runs the build tool. For the Gradle runtime requirement, visit the [Gradle Java compatibility matrix](https://docs.gradle.org/current/userguide/compatibility.html#java_runtime).
+
+The .NET SDK version is also separate from the target framework. A project that targets .NET 8 does not necessarily require the .NET 8 SDK. However, a `global.json` that requires an unavailable SDK and does not permit roll-forward prevents SDK selection.
+
+### Package manager workspaces and multi-module builds
+
+The agent handles npm, Yarn, and pnpm workspaces using the workspace's shared lockfile and package manager configuration. For Yarn, it runs commands for the relevant workspace and applies `resolutions` in the root `package.json`. npm `overrides` also belong in the root `package.json`.
+
+The agent checks the pnpm version before adding overrides. For pnpm 11 or later, it writes `overrides` in the root `pnpm-workspace.yaml`. For pnpm 10 or earlier, it writes `pnpm.overrides` in the root `package.json`. If the root `package.json` already contains `resolutions`, the agent adds the pin there instead to preserve existing pins.
+
+The agent also scopes Maven and Gradle commands to the relevant module or subproject. Include the root manifests, shared lockfiles, workspace configuration, and checked-in build wrappers in your repository. Use [repository instructions](#repository-instructions) to describe any additional setup or test commands.
 
 ## Private package support
 
