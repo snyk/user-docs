@@ -50,6 +50,34 @@ Holds newly published versions for a defined period. A version matches when `now
 
 Snyk recommends a cooldown between 48 hours and seven days. Longer windows reduce risk but delay upgrades.
 
+#### Skip the cooldown for vulnerability fixes
+
+A Cooldown policy can serve a version before its window ends when a security advisory names that exact version as the fix for a vulnerability at or above a minimum severity. A security fix then reaches your builds shortly after Snyk publishes the advisory, without waiting for the cooldown to end or turning it off.
+
+| Setting          | Value                                                             |
+| ---------------- | ----------------------------------------------------------------- |
+| Minimum severity | **Low**, **Medium**, **High**, or **Critical**. Default: **High** |
+| Applies to       | Only the exact version an advisory names as its fix               |
+
+* The skip works only when the policy action is **Block**. A **Warn** cooldown holds nothing back, so Evo hides the **Vulnerability fixes** section. Switching a Cooldown policy to **Warn** turns the skip off.
+* A release published after the fix waits for the cooldown to end, even one published minutes later.
+* The **Known malware** policy still applies, so Dependency Firewall blocks a malicious fix.
+* The skip starts shortly after Snyk publishes the advisory. Until then, the cooldown holds the version as usual. If advisory data is unavailable, the cooldown holds.
+* For Go modules, only an advisory that names the module itself counts, not one that names a package inside the module.
+* A download that skips the cooldown appears in **Install requests** as **Cooldown skipped**, with the advisories the version fixes. For details, visit [Recognize a skipped cooldown](review-dependency-firewall-install-requests.md#recognize-a-skipped-cooldown).
+
+{% hint style="warning" %}
+The skip trusts the advisory, not the package. An advisory confirms that a version fixes a vulnerability. It does not confirm that the package published under that version is the maintainer's genuine release, so Dependency Firewall can serve a compromised fix release shortly after Snyk publishes its advisory.
+{% endhint %}
+
+To turn on the skip:
+
+1. In Evo, navigate to **Application Supply Chain** > **Policies**.
+2. Open the Cooldown policy for the ecosystem. Its action must be **Block**.
+3. In the **Vulnerability fixes** section, select **Let a version that fixes a known vulnerability skip the cooldown**.
+4. In **Minimum severity**, select the lowest advisory severity whose fix skips the cooldown. The default is **High**.
+5. Click **Save changes**.
+
 ### Unmaintained package
 
 Blocks packages whose most recent release is older than a configured number of months.

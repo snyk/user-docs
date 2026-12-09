@@ -16,10 +16,14 @@ In Evo, **Application Supply Chain** > **Install requests** records every proxie
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Operation**     | `metadata` for an index or packument request, or `artifact` for a download.                                                                                                                                                                                                             |
 | **Outcome**       | <p><code>served</code>: the request cleared policy and was served to the client.</p><p></p><p><code>quarantined</code>: the version was withheld and an older allowed version was offered to the client.</p><p></p><p><code>blocked</code>: nothing was served to the client.</p> |
-| **Action**        | Per-version outcome, listed under **Intercepted versions** when you open a request: `blocked` or `warn`.                                                                                                                                                                                |
+| **Action**        | Per-version outcome, listed under **Intercepted versions** when you open a request: `blocked` or `warn`. A version that skipped its cooldown shows no action. For details, visit [Recognize a skipped cooldown](#recognize-a-skipped-cooldown).                                                                                                                                                                                |
 | **Matched rules** | The rule that matched, displayed beside each version. For example, `malware-npm`, `cooldown-npm`, or `unmaintained-npm`.                                                                                                                                                                |
 
 When the registry cannot apply a policy, it records the request as blocked. Open the request to tell a policy block from a failure. A policy block displays a **Decision** panel that names the rule that fired. A failure displays a **Degraded** panel with the reason `package temporarily unavailable`. Snyk does not provide a column, filter, or count for degraded requests. Check the reason for any unexpected `403` error before assuming a policy block.
+
+## Recognize a skipped cooldown
+
+When a Cooldown policy skips vulnerability fixes, the registry records a download served before its cooldown ends as `served`. Open the request to see the version under **Intercepted versions** with the **Cooldown skipped** label, the cooldown rule, and the advisories the version fixes. Evo shows no action for the version and does not count it as a warning. For details, visit [Skip the cooldown for vulnerability fixes](manage-dependency-firewall-policies.md#skip-the-cooldown-for-vulnerability-fixes).
 
 ## Recognize an Unmaintained package block
 

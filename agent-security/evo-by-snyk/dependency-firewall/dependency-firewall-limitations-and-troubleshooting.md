@@ -84,6 +84,10 @@ Cooldown policies allow versions without a trusted publication date and record t
 
 For NuGet, the age starts when the version became installable on nuget.org: the later of its push and its appearance in the nuget.org catalog. If Snyk has no date for a version, Snyk allows the version and records its age as unknown, unless its registration `published` date already shows that it is too young.
 
+### Cooldown skips for vulnerability fixes
+
+A Cooldown policy that skips vulnerability fixes serves only the exact version an advisory names as its fix. A release published after the fix waits for the cooldown to end. For Go modules, only an advisory that names the module itself counts. An advisory that names a package inside the module does not, so the fix waits for the cooldown to end. For details, visit [Skip the cooldown for vulnerability fixes](manage-dependency-firewall-policies.md#skip-the-cooldown-for-vulnerability-fixes).
+
 ### PyPI file hosts
 
 PyPI downloads resolve against `files.pythonhosted.org`. Projects that use another file host return `404`.
@@ -113,6 +117,7 @@ If `latest` points to a blocked version, the proxy repoints it to the highest al
 | A prior build now fails for malware | Snyk identified the version as malicious. Replace the dependency. Waiting does not unblock it.                                                          |
 | Go `403 refused by the upstream`    | The public Go module mirror refused the module, for example as malicious. Replace the module. Go does not fall back to `direct` after a `403`.          |
 | A version is missing from the index | Policy filtered it. Review the package in **Install requests**.                                                                                         |
+| A security fix is still held by Cooldown | The skip serves only the exact version an advisory names, at or above the policy **Minimum severity**, on a **Block** cooldown. For details, visit [Skip the cooldown for vulnerability fixes](manage-dependency-firewall-policies.md#skip-the-cooldown-for-vulnerability-fixes). |
 | No install request appears          | Traffic is not reaching the proxy. Check the client registry configuration and caches.                                                                  |
 | Installs are never blocked          | Confirm policies are enabled and use **Block**, not **Warn**. Confirm that no exception list entry is placed above the blocking policy in the policy order. |
 | Publishing fails                    | The proxy does not support publishing. Use the public upstream registry.                                                                                |
