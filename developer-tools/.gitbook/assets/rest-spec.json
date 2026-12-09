@@ -28335,6 +28335,10 @@
             ],
             "description": "ID of Project associated with Component."
           },
+          "project_name": {
+            "description": "Name of Project associated with Component.",
+            "type": "string"
+          },
           "scan_type": {
             "allOf": [
               {
@@ -28350,6 +28354,10 @@
               }
             ],
             "description": "Class of Scanner used to discover Findings associated with this\nComponent."
+          },
+          "snapshot_url": {
+            "description": "Link to the relevant snapshot if one was created for an associated project.",
+            "type": "string"
           },
           "tool": {
             "allOf": [

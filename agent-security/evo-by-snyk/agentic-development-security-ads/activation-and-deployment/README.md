@@ -82,7 +82,7 @@ Linux has no package. On Linux, use the command-line install shown in **Settings
 
 Two versions are involved in an install:
 
-* The **installer version** is the version of the ADS installer itself. You choose it when you download the package.
+* The **installer version** is the version of the ADS installer itself. You choose it in **Settings**, under **Installer version**, which defaults to the latest version.
 * The **product versions** decide which build of each product the installer sets up. Under **Capabilities**, each product has a version selector that defaults to the latest published version. Machines and Agent Behavior Governance share one version. Snyk Studio is versioned separately. Its versions follow the Snyk CLI version numbers. To learn why, visit [Choose products](./#choose-products). In the version selector, the numbers move from 1.0.19 to 1.1308.4, the first CLI-based version. You pin a Studio version in the same way as any other product version. Machines that already have Studio from the standalone installer, or that pin a version at or below 1.0.19, keep working. When the installer updates one of these machines to a CLI-based version, it overwrites the Studio hooks, as in any Studio upgrade. You do not need to change an existing pin.
 
 Pin a product version when every machine in a rollout needs the same build. A pinned version does not change until you change it, and the installer applies it the next time it runs.
@@ -136,7 +136,7 @@ The Windows `.msi` does not accept this flag. To use a custom directory on Windo
 
 ### Scheduled scans
 
-Agent Supply Chain Security scans run every 24 hours by default on macOS and Windows. The installer registers a scheduled job on the machine, and that job runs the scan and exits. Your MDM tool does not need to run the installer again to trigger a scan. Scheduled scans are not supported on Linux.
+Agent Supply Chain Security scans run every 24 hours by default on macOS, Linux, and Windows. The installer registers a scheduled job on the machine, and that job runs the scan and exits. Your MDM tool does not need to run the installer again to trigger a scan.
 
 The first scan runs at install time rather than waiting for the job's first run. Running the installer again before the configured scan interval has elapsed does not trigger another scan or disturb the schedule, so you can safely run the installer on a frequent MDM policy.
 
@@ -144,13 +144,11 @@ The scheduled scan job runs the scan only. It does not fetch changes to your pro
 
 #### Change the schedule
 
-Your Tenant's configuration sets whether scans are scheduled and how often. To override it on a machine, add these flags when you run the installer:
+Your Tenant's configuration sets how often scans run. To override the interval on a machine, add this flag when you run the installer:
 
 | Flag                                | What it does                                                                                                                                          |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--start-interval-second <SECONDS>` | Sets the time between scheduled scans, in seconds. For example, `43200` scans every 12 hours. `0` uses the interval from your Tenant's configuration. |
-| `--scheduler launchd-agent`         | Registers the scheduled job. Despite its name, this value works on both macOS and Windows.                                                            |
-| `--scheduler none`                  | Registers no scheduled job. The machine scans only when the installer runs, so your MDM policy sets how often scans happen.                           |
 
 For example, to scan every 12 hours:
 

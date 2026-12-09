@@ -263,7 +263,6 @@ The `.pkg` only places the installer on the Mac. A post-install script completes
       --install-mode managed
       --tenant-id "$tenant_id"
       --push-key "$push_key"
-      --scheduler launchd-agent
       --start-interval-second 900
     )
     if [[ -n "$base_url" ]]; then

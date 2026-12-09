@@ -123,7 +123,7 @@ To remove a managed install, visit [Remove a managed install](./#remove-a-manage
 
 The command-line install is still supported. Use it when you are not ready to move to packages, when your tooling cannot use a downloaded package, or on Linux, where there is no package. The command downloads the installer, runs it with your credentials, and, on macOS and Linux, deletes it. It installs in user mode, so it does not need elevated privileges.
 
-Copy the command for your platform from **Settings**, which fills in your Tenant ID for you, or use the following commands.
+Copy the command for your platform from **Settings**, or use the following commands. The command in **Settings** fills in your Tenant ID and downloads the version you choose under **Installer version**. The following commands always download the latest installer.
 
 {% tabs %}
 {% tab title="macOS" %}
@@ -199,7 +199,9 @@ Look for a task named `io.snyk.ads.sync.<FIRST_8_TENANT_ID_CHARS>` followed by a
 
 ### Differences from the package install
 
-The command-line install always uses the latest published installer. It has no version selector, so you cannot pin a build this way. It also leaves nothing at a predictable path on macOS and Linux, which makes a later uninstall harder. Packages solve both problems, which is why they are the default.
+To pin the installer version for a command-line install, choose it under **Installer version** in **Settings** and copy the command shown there. The commands on this page always download the latest installer.
+
+The command-line install leaves nothing at a predictable path on macOS and Linux, which makes a later uninstall harder. A package keeps the installer at a fixed path, which is why packages are the default.
 
 ## If you log in outside the United States
 
@@ -215,7 +217,7 @@ Publish your changes in **Settings**. With the sync job, a change reaches the ma
 
 ## Upgrade the installer
 
-After a package install, install the newer package over the existing one, then run the installer again. After a command-line install, run the same command again. It always fetches the latest installer.
+After a package install, install the newer package over the existing one, then run the installer again. After a command-line install, run the command again. The commands on this page always fetch the latest installer. If you copied the command from **Settings**, choose the newer version under **Installer version** and copy the updated command.
 
 ## Remove ADS
 
