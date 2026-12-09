@@ -1,6 +1,6 @@
 ---
-last_reviewed: 2026-07-28T00:00:00.000Z
-last_reviewed_source: focused-edit
+last_reviewed: 2026-12-08
+last_reviewed_source: reviewed
 description: The snyk ignore command that ignores a specified issue
 ---
 
@@ -13,6 +13,8 @@ description: The snyk ignore command that ignores a specified issue
 `snyk ignore --id=<ISSUE_ID> [--expiry=] [--reason=] [--policy-path=<PATH_TO_POLICY_FILE>] [--path=<PATH_TO_RESOURCE>] [OPTIONS]`
 
 The `snyk ignore` command modifies the `.snyk` policy file to ignore a specified issue according to its Snyk ID for all occurrences, its expiry date, a reason, or according to paths in the filesystem for the policy, the issue, or both.
+
+`snyk ignore --id` writes a `.snyk` file in the project. `snyk ignore create` creates a managed ignore in Snyk for both Snyk Code and Snyk Open Source. Visit [`snyk ignore create`](ignore-create.md).
 
 **Note:** Ignoring issues or vulnerabilities using the `.snyk` file is not supported for Snyk Code. To ignore a Snyk Code finding from the command line, use the [`snyk ignore create`](ignore-create.md) command with Consistent Ignores for Snyk Code.
 

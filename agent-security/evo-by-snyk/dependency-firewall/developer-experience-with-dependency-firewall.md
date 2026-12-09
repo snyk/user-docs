@@ -214,7 +214,7 @@ Go does not fall back to `direct` after this response. Remove or replace the mod
 2. For a Cooldown block, use a previous release or wait for the cooldown. The version becomes installable automatically.
 3. For a Known malware block, remove the dependency or replace it. If it is transitive, update the direct dependency that requires it.
 4. For an Unmaintained package block, choose a maintained alternative or ask an administrator to review the age threshold or an exception list entry. Installing an older version of the same package does not avoid this policy.
-5. For urgent cooldown blocks, an administrator can shorten the cooldown, use warn mode, or add an exception list entry.
+5. For urgent cooldown blocks, an administrator can shorten the cooldown, use warn mode, or add an exception list entry. If the blocked version is the fix that a security advisory names, an administrator can let it skip the cooldown. For details, visit [Skip the cooldown for vulnerability fixes](manage-dependency-firewall-policies.md#skip-the-cooldown-for-vulnerability-fixes).
 
 {% hint style="warning" %}
 Escalate known-malware blocks. A typosquat can indicate a typo or generated package name. A compromised existing dependency can affect other projects and environments.

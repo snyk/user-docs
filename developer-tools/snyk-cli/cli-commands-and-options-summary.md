@@ -1,8 +1,8 @@
 ---
 nav_context: agnostic
 description: A summary of Snyk CLI commands and options
-last_reviewed: 2026-09-29
-last_reviewed_source: focused-edit
+last_reviewed: 2026-12-07
+last_reviewed_source: reviewed
 ---
 
 # CLI commands and options summary
@@ -95,7 +95,7 @@ Modify the `.snyk` policy to ignore stated issues.
 
 ### [`snyk ignore create`](commands/ignore-create.md)
 
-Create an ignore for a Snyk Code finding using Consistent Ignores for Snyk Code. This command is an Early Access feature.
+Create an ignore for a Snyk Code finding or a Snyk Open Source issue. This command is an Early Access feature.
 
 ### [`snyk log4shell`](commands/log4shell.md)
 
