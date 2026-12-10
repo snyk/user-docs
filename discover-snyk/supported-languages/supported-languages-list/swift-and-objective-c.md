@@ -84,7 +84,7 @@ For Objective-C, Snyk supports `.m` and `.mm` files, and implicitly supports `.h
 
 ## Swift and Objective-C for Snyk Open Source
 
-For Swift with Snyk Open Source, Snyk supports Swift versions from 3.0 up to 6.2.x.
+For Swift with Snyk Open Source, Snyk supports Swift versions from 3.0 up to 6.4.
 
 ### Supported package managers and registries
 

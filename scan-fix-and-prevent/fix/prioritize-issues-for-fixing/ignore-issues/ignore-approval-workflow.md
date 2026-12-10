@@ -11,7 +11,7 @@ last_reviewed_source: focused-edit
 Ignore Approval Workflow creates a layer of governance around risk acceptance within Snyk. You can perform the following:
 
 * Request ignores for specific findings from developer workflows (CLI, IDE, and API).
-* Approve or reject ignore requests before ignores are applied.
+* Approve or reject ignore requests, one at a time or in bulk, before ignores are applied.
 * Apply access controls and audit user actions.
 * Notify users about new ignore requests pending approval and changes in request status.
 
@@ -101,6 +101,23 @@ Snyk does not support assigning specific reviewers to ignore triage requests. An
 {% endhint %}
 
 The developer who submitted the request receives an email notification with the decision. The request is no longer pending, and new tests will reflect the decision: either a finding that needs to be fixed if the request was rejected, or an ignored finding that is not shown by default.
+
+### Approve or reject multiple ignore requests
+
+You can decide several pending ignore requests in one action instead of opening each request. Snyk applies the same decision and comment to every request you select. You need the reviewer permission, the same permission as for deciding a single request. No separate permission is required.
+
+1. Open the **Ignore requests** page for your Organization.
+2. Select the check box next to each pending request that you want to decide.
+3. Click **Manage selected**. The number in parentheses shows how many requests you selected. **Manage selected** is available only when every selected request is pending.
+4. Review the **Ignore type** and **Expiration**. When all selected requests have the same value in a field, Snyk shows that value. When the values differ, the field shows **Keep as requested**, which keeps the value of each request. To change a value for every request, select a new one. Snyk applies these values only when you approve the requests.
+5. Add a comment to explain the decision. A comment is required. Snyk adds the same comment to every selected request.
+6. Click **Approve** or **Reject**.
+
+{% hint style="info" %}
+You can approve or reject up to 50 requests at a time.
+{% endhint %}
+
+Each developer who submitted one of the selected requests receives an email notification with the decision.
 
 ### View pending ignore requests on the Issues page
 
