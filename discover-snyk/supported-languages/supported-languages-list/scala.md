@@ -74,7 +74,17 @@ For sbt, Snyk provides CLI support, SCM support, and license scanning.
 
 ### CLI support for Scala
 
-The [Snyk CLI](https://docs.snyk.io/developer-tools/snyk-cli/overview) uses the [`sbt-dependency-graph`](https://github.com/sbt/sbt-dependency-graph) plugin, which has been [included](https://www.scala-sbt.org/1.x/docs/Combined+Pages.html#sbt-dependency-graph+is+in-sourced) in `sbt` as a built-in plugin since `sbt` 1.4.
+How the [Snyk CLI](https://docs.snyk.io/developer-tools/snyk-cli/overview) reads your dependencies depends on your `sbt` version.
+
+#### sbt 2
+
+For `sbt` 2 projects, the Snyk CLI uses the built-in `dependencyTree` command. You do not need to install a plugin.
+
+`sbt` 2 requires Java 17 or later. Support for `sbt` 2 requires Snyk CLI version 1.1309.0 or later.
+
+#### sbt 0.13 and 1.x
+
+For `sbt` 0.13 and 1.x projects, the Snyk CLI uses the [`sbt-dependency-graph`](https://github.com/sbt/sbt-dependency-graph) plugin, which has been [included](https://www.scala-sbt.org/1.x/docs/Combined+Pages.html#sbt-dependency-graph+is+in-sourced) in `sbt` as a built-in plugin since `sbt` 1.4.
 
 However, the recommended method of calling the plugin in sbt 1.4+ is not compatible with Snyk. Use the legacy method, `addSbtPlugin()`, instead. Snyk recommends installing the `sbt-dependency-graph` as a [global plugin](https://www.scala-sbt.org/1.x/docs/Using-Plugins.html#Global+plugins) so you can use it in any `sbt` project.
 
@@ -82,7 +92,7 @@ To do this, add the plugin dependency to `~/.sbt/0.13/plugins/plugins.sbt` for `
 
 To add the plugin to a single Project only, update the `project/plugins.sbt` of your Project instead.
 
-Regardless of which `sbt` version you are using, you must use the following command in the relevant `plugins.sbt` file:
+For both `sbt` 0.13 and 1.x, you must use the following command in the relevant `plugins.sbt` file:
 
 `addSbtPlugin("net.virtual-void" % "sbt-dependency-graph" % "0.10.0-RC1")`
 
