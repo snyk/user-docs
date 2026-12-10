@@ -4,22 +4,22 @@ This matrix shows the compatible CLI version range for each IDE plugin version r
 
 | Release Date | IDE Plugin | Compatible CLIs |
 |--------------|------------|-----------------|
-| 2026-11-23 | JetBrains 2.23.1 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-10-20 | VSCode v2.33.1 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-10-20 | Eclipse v3.12.0 (v20261020.135436) | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-10-20 | Visual Studio 2.11.1 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-09-09 | Visual Studio 2.11.0 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-09-07 | VSCode v2.33.0 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-09-07 | Eclipse v3.11.0 (v20260907.143348) | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-09-07 | JetBrains 2.23.0 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-08-10 | Visual Studio 2.10.0 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-07-30 | VSCode v2.32.0 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-07-28 | JetBrains 2.22.4 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-07-28 | JetBrains 2.22.3 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-07-27 | JetBrains 2.22.2 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-07-14 | JetBrains 2.22.1 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-07-14 | JetBrains 2.22.0 | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
-| 2026-07-13 | Eclipse v3.10.0 (v20260713.165825) | v1.1306.0 - v1.1310.0-preview.ef816e5eadf247009bdf710e6ab0443c7d92045e |
+| 2026-11-23 | JetBrains 2.23.1 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-10-20 | VSCode v2.33.1 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-10-20 | Eclipse v3.12.0 (v20261020.135436) | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-10-20 | Visual Studio 2.11.1 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-09-09 | Visual Studio 2.11.0 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-09-07 | VSCode v2.33.0 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-09-07 | Eclipse v3.11.0 (v20260907.143348) | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-09-07 | JetBrains 2.23.0 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-08-10 | Visual Studio 2.10.0 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-07-30 | VSCode v2.32.0 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-07-28 | JetBrains 2.22.4 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-07-28 | JetBrains 2.22.3 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-07-27 | JetBrains 2.22.2 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-07-14 | JetBrains 2.22.1 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-07-14 | JetBrains 2.22.0 | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
+| 2026-07-13 | Eclipse v3.10.0 (v20260713.165825) | v1.1306.0 - v1.1310.0-preview.f26850dc7e59c2bc3dd864a865122116da9d8020 |
 | 2026-04-13 | JetBrains 2.21.0 | v1.1304.0 - v1.1305.2 |
 | 2026-04-13 | Visual Studio 2.9.0 | v1.1304.0 - v1.1305.2 |
 | 2026-04-13 | VSCode v2.31.0 | v1.1304.0 - v1.1305.2 |
@@ -34,8 +34,6 @@ This matrix shows the compatible CLI version range for each IDE plugin version r
 | 2026-01-19 | Visual Studio 2.7.0 | v1.1302.0 - v1.1302.1 |
 | 2026-01-19 | Eclipse v3.7.0 (v20260119.145629) | v1.1302.0 - v1.1302.1 |
 | 2026-01-19 | VSCode v2.28.0 | v1.1302.0 - v1.1302.1 |
-| 2025-12-09 | JetBrains 2.18.1 | v1.1301.2 |
-| 2025-12-09 | Visual Studio 2.6.0 | v1.1301.2 |
 
 ## Notes
 

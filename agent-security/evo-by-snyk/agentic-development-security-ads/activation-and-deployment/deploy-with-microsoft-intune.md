@@ -1,12 +1,14 @@
 ---
-description: >-
-  How to deploy Agentic Development Security to Windows and macOS devices with
-  Microsoft Intune
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-02T00:00:00.000Z
 last_reviewed_source: reviewed
+description: >-
+  How to deploy Agentic Development Security to Windows devices with Microsoft
+  Intune
 ---
 
 # Deploy with Microsoft Intune
+
+Deploy Agentic Development Security (ADS) to Windows devices with Microsoft Intune. In the standard install, the package delivers the installer only, and a remediation script then runs the installer with your Tenant credentials, which installs and configures the products you selected. In managed mode, the package installs and onboards in one step, and you deploy no script.
 
 Deploy Agentic Development Security (ADS) to Windows and macOS devices with Microsoft Intune. On Windows, Intune supports two methods. Assign each group of Windows devices to one method only. On macOS, use the [macOS managed install](deploy-with-microsoft-intune.md#macos-managed-install).
 
@@ -17,12 +19,12 @@ From installer 1.99.0, every method on this page also registers the sync job tha
 
 ## Choose a method
 
-| Feature                | User-level install                                                                    | Managed install                                                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Feature                | User-level install                                                                    | Managed install                                                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Products installed** | Machines, Agent Behavior Governance, and Snyk Studio, in the signed-in user's profile | Machines and Agent Behavior Governance for every local user, plus Snyk Studio managed hooks for Claude, Cursor, Gemini CLI, and Codex when the ADS installer is v1.91.0 or later |
-| **Applies to**         | The signed-in user                                                                    | Every user on the machine. The products are protected from removal.                                                                   |
-| **How you deploy**     | A line-of-business app and a remediation script                                       | A line-of-business app with command-line arguments, and no remediation script                                                         |
-| **Codex governance**   | Each developer must accept a prompt                                                   | No prompt                                                                                                                             |
+| **Applies to**         | The signed-in user                                                                    | Every user on the machine. The products are protected from removal.                                                                                                              |
+| **How you deploy**     | A line-of-business app and a remediation script                                       | A line-of-business app with command-line arguments, and no remediation script                                                                                                    |
+| **Codex governance**   | Each developer must accept a prompt                                                   | No prompt                                                                                                                                                                        |
 
 {% hint style="warning" %}
 **Codex in user mode requires each developer to accept a prompt**
@@ -33,6 +35,18 @@ The user-level install runs in user mode. After installation, Codex prompts each
 {% hint style="info" %}
 To grant Full Disk Access to Macs that Intune manages, visit [Grant Full Disk Access on macOS](grant-full-disk-access-on-macos.md). The profile applies to managed mode only.
 {% endhint %}
+
+## Choose a method
+
+Intune supports two deployment methods. Assign each group of devices to one method only.
+
+|                    | Standard install                                | Managed mode                                                                                  |
+| ------------------ | ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Products installed | The products you selected, including Studio     | Scan and Guard. Studio is not installed.                                                      |
+| Applies to         | The signed-in user                              | Every user on the machine, and protected from removal by the people using them                |
+| How you deploy     | A line-of-business app and a remediation script | A line-of-business app with command-line arguments. No remediation or other script is needed. |
+
+The steps below describe the standard install. For managed mode, visit [Managed mode](deploy-with-microsoft-intune.md#managed-mode).
 
 ## Prerequisites
 
@@ -195,6 +209,8 @@ Onboarding runs the next time each targeted device checks in: within an hour for
 
 If you are not ready to move to packages, the previous command-line install is still supported, and you can run it from your existing deployment script. For the command per platform, visit [Install from the command line](install-on-a-single-machine.md#install-from-the-command-line). The command-line install always takes the latest installer, so you cannot pin a version that way.
 
+The base URL mirrors the URL you use to log in to Evo. If you log in at `evo.snyk.io`, leave it out. Otherwise, use your region's base URL, as listed in [If you log in outside the United States](./#if-you-log-in-outside-the-united-states). In the standard install, set `$baseUrl` in the remediation script. In managed mode, add `BASEURL=<BASE_URL>` to the command-line arguments.
+
 ### Verify the user-level install
 
 After Intune reports the app and the remediation as succeeded, confirm the result:
@@ -217,7 +233,15 @@ If the Tenant was not onboarded, for example because the push key was wrong, Int
 
 Publish the change in **Settings** first. On a device with the sync job, each signed-in user's job applies a change at its next run (within 24 hours by default). The `Snyk ADS – onboard tenant` remediation also keeps configuration in sync and is the only way for a device that opted out. To apply a change sooner, click **Sync** on the device, or shorten the interval between remediation runs.
 
-Each run skips binaries that already match by checksum, so repeated runs are cheap.
+Each run skips binaries that already match by checksum, so repeated runs are cheap. For managed mode, visit [Apply a configuration change in managed mode](deploy-with-microsoft-intune.md#apply-a-configuration-change-in-managed-mode).
+
+Replace the `.msi` on the app and redeploy. Intune detects the new package by its product code and reinstalls it automatically. In the standard install, the remediation then runs the updated installer on its next schedule.
+
+Use managed mode when Scan and Guard should cover every local user on a device, including shared machines and machines where nobody has signed in yet. Studio is not installed in managed mode. To include Studio, use the standard install.
+
+Managed mode needs no script. Do not create a detection script or a remediation, and do not run the installer from PowerShell. To select managed mode, pass the credentials and the mode as command-line arguments on the line-of-business app. The `.msi` installs and onboards in one step:
+
+`/qn` keeps the `msiexec` run fully silent, with no interface and no prompts. If you log in outside the default US region, add `BASEURL=<BASE_URL>` before `/qn`. **App install context** must be **Device**. Assign the app to a dedicated device group, separate from any group that uses the standard install.
 
 To upgrade the installer, replace the `.msi` on the app and redeploy. Intune detects the new package by its product code and reinstalls it. The remediation then runs the updated installer on its next schedule.
 
@@ -325,3 +349,20 @@ Removing the app in Intune deletes only the installer. It does not run `uninstal
 Run `uninstall` on the devices first, while the installer is still there, and then remove the app.
 
 For the `uninstall` flags, visit [Remove an ADS product from a machine](./#remove-an-ads-product-from-a-machine).
+
+{% hint style="warning" %}
+**Always include `INSTALLMODE=managed`.** With **App install context** set to **Device**, Intune runs the `.msi` as SYSTEM, and the installer runs as whoever starts `msiexec`, which is SYSTEM as well. Managed mode needs that elevated run, and it places the products in machine-wide paths that the machine's users cannot change. If you leave `INSTALLMODE` out, the installer writes the products into SYSTEM's profile and the signed-in user is not onboarded. For a per-user install, leave the command-line arguments blank and use the standard install.
+{% endhint %}
+
+If the Tenant was not onboarded, for example because the push key was wrong, the install fails and Intune reports the whole app installation as failed. It does not report partial success.
+
+### Apply a configuration change in managed mode
+
+Once Intune installs the app on a device, it does not run the install command again on its own. Intune detects the app by the package's product code, which does not change when you change your Tenant's configuration. To apply a configuration change, publish it in **Settings**, then do one of the following:
+
+* In Intune, open the app's device install status, select the device, and use **Retry**.
+* Click **Sync** on the device. This is enough when the app was left in a non-compliant state, for example after a failed onboarding.
+
+Repeating the install is safe. The installer fetches your current published configuration each time and skips binaries that already match by checksum. To apply changes on a recurring schedule instead of on demand, automate periodic **Retry** actions, for example through the Microsoft Graph API.
+
+To confirm a managed mode deployment, visit [Verify an installation](verify-an-installation.md).
