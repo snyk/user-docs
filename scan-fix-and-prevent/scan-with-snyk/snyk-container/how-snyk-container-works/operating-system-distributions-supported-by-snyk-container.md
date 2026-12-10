@@ -25,6 +25,7 @@ This is the list of supported operating systems and distributions:
 
 ## [Alpine Linux](https://www.alpinelinux.org/)
 
+* Alpine Linux 3.25
 * Alpine Linux 3.24
 * Alpine Linux 3.23
 * Alpine Linux 3.22
