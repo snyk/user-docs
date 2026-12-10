@@ -1,8 +1,10 @@
 ---
-description: How Snyk Workspaces improve the accuracy and reliability of SCM integration results in large enterprises
 nav_context: agnostic
-last_reviewed: 2026-11-05
+last_reviewed: 2026-11-05T00:00:00.000Z
 last_reviewed_source: focused-edit
+description: >-
+  How Snyk Workspaces improve the accuracy and reliability of SCM integration
+  results in large enterprises
 ---
 
 # Workspaces
@@ -34,6 +36,15 @@ For more information on Snyk data processing and safeguards concerning Git repo 
 Repositories are cloned using HTTPS. SSH-based clones are unavailable.
 
 ## Manage Workspaces
+
+The Workspaces feature is managed through the **Integrations settings** page on the Group or Organization level. To do so, you must be a Snyk Group Admin or Snyk Organization Admin.\
+If your Group or Organization previously turned off Workspaces, it stays off until Snyk migrates your account.
+
+When Workspaces is enabled at the Group level, all Organizations within that Group have Workspaces enabled. This Group-level setting can be overridden by the individual Organization-level setting.
+
+{% hint style="warning" %}
+When a Group-level setting is overridden by an Organization-level setting, the Organization-level setting cannot be modified by any future changes made to the Group-level setting.
+{% endhint %}
 
 You manage Workspaces in the **Workspaces** section of the **Integration Settings** page, at the Group or Organization level. You must be a Snyk Group Admin or Snyk Organization Admin. To turn on Workspaces, click **Enable for group** or **Enable for organization**. After you turn on Workspaces, you cannot turn it off.
 
