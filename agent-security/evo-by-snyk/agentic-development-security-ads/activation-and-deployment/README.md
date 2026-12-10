@@ -1,10 +1,10 @@
 ---
 nav_context: classic
+last_reviewed: 2026-12-02T00:00:00.000Z
+last_reviewed_source: reviewed
 description: >-
   How to configure Agentic Development Security and install it on one machine or
   across your company
-last_reviewed: 2026-12-02
-last_reviewed_source: reviewed
 ---
 
 # Activation and deployment
@@ -18,6 +18,8 @@ The **Settings** page requires a Tenant role with full Evo access. A user restri
 ## Authenticate
 
 ADS uses push keys to bind installed agents to your Snyk Tenant, so each machine pushes data to your Tenant. You can create multiple push keys and keep them active simultaneously, for example one for each MDM tool or device fleet. To create and revoke push keys, visit [Manage push keys](./#manage-push-keys).
+
+ADS uses push keys to bind installed agents to your Snyk Tenant, so each machine's data lands in your Tenant. You can create several push keys and keep them active at the same time, for example one for each MDM tool or fleet. To create, describe, and revoke push keys, see [Manage push keys](./#manage-push-keys).
 
 ## Choose products
 
@@ -76,6 +78,8 @@ In **Settings**, under **Install on a local machine or your MDM tool of choice**
 
 In the same section, click **Manage push keys** to create or revoke a push key. The installer command and deployment parameters remain unchanged. Each machine authenticates with the push key specified in your deployment command. For details, visit [Manage push keys](./#manage-push-keys).
 
+In the same section, click **Manage push keys** to create or revoke a push key. The installer command and the way you deploy it do not change. Each machine authenticates with the push key in the command you deploy. For details, see [Manage push keys](./#manage-push-keys).
+
 Linux has no package. On Linux, use the command-line install shown in **Settings**.
 
 ### Choose a version
@@ -95,12 +99,12 @@ Scheduled scanning requires version 0.6.0 or later of Machines. Earlier versions
 
 The installer runs in one of two modes. If you do not pass `--install-mode`, the installer uses the mode set in your Tenant's configuration, and uses user mode when none is set.
 
-| Feature | User mode | Managed mode |
-| --- | --- | --- |
-| **Privileges** | No elevated privileges | Elevated privileges |
-| **Applies to** | The user who runs the installer | Every user on the machine |
-| **Removal protection** | No | Yes |
-| **Codex governance** | Each developer must accept a prompt | No prompt |
+| Feature                | User mode                           | Managed mode              |
+| ---------------------- | ----------------------------------- | ------------------------- |
+| **Privileges**         | No elevated privileges              | Elevated privileges       |
+| **Applies to**         | The user who runs the installer     | Every user on the machine |
+| **Removal protection** | No                                  | Yes                       |
+| **Codex governance**   | Each developer must accept a prompt | No prompt                 |
 
 **User mode** needs no elevated privileges, and the installer sets up the products for the user who runs it.
 
@@ -134,6 +138,20 @@ When you remove ADS later, pass the same directory to `uninstall`, as described 
 The Windows `.msi` does not accept this flag. To use a custom directory on Windows, run the installer executable directly.
 {% endhint %}
 
+### Install to a custom directory
+
+By default, the installer uses its standard install locations. To install to a different directory, add `--install-dir <DIRECTORY>` when you run the installer:
+
+```bash
+<PATH_TO_INSTALLER> --tenant-id <TENANT_ID> --push-key <PUSH_KEY> --install-dir <DIRECTORY>
+```
+
+When you remove ADS later, pass the same directory to `uninstall`, as described in [Find the installer](./#find-the-installer).
+
+{% hint style="info" %}
+The Windows `.msi` does not accept this flag. To use a custom directory on Windows, run the installer executable directly.
+{% endhint %}
+
 ### Scheduled scans
 
 Agent Supply Chain Security scans run every 24 hours by default on macOS, Linux, and Windows. The installer registers a scheduled job on the machine, and that job runs the scan and exits. Your MDM tool does not need to run the installer again to trigger a scan.
@@ -149,6 +167,8 @@ Your Tenant's configuration sets how often scans run. To override the interval o
 | Flag                                | What it does                                                                                                                                          |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--start-interval-second <SECONDS>` | Sets the time between scheduled scans, in seconds. For example, `43200` scans every 12 hours. `0` uses the interval from your Tenant's configuration. |
+| `--scheduler launchd-agent`         | Registers the scheduled job. Despite its name, this value works on both macOS and Windows.                                                            |
+| `--scheduler none`                  | Registers no scheduled job. The machine scans only when the installer runs, so your MDM policy sets how often scans happen.                           |
 
 For example, to scan every 12 hours:
 
@@ -168,15 +188,46 @@ When the installer runs, it sets up each selected product on the machine:
 * **Agent Behavior Governance** checks whether the supported agents have the required hooks configured. If they do not, it writes them with the push key, so subsequent agent activity is pushed to Evo and evaluated against your Tenant's policies.
 * **Trusted Output Assurance** checks whether the required configuration is in place: the Snyk CLI (which provides Studio and its MCP server), the Secure at inception hooks, and the package health check, fix commands, and skills. It adds anything missing, and downloads its own copy of the Snyk CLI version that matches the selected Studio version. It does not use a Snyk CLI that a developer installed. Subsequent agent activity runs through the Secure-at-inception loop. Each developer still authenticates the Snyk CLI and MCP server individually.
 
+## Manage push keys
+
+Push keys bind deployments to your Snyk Tenant. Create one or more push keys and add a description that says which MDM tool or fleet each key covers. You can keep several keys active at the same time.
+
+To open the push key page, go to **Settings**, and under **Install on a local machine or your MDM tool of choice** click **Manage push keys**. The **Authentication** page opens. The list shows each active key with its description, the start of the key, and the date it was created. Revoked keys do not appear in the list.
+
+### Create a push key
+
+1. On the **Authentication** page, click **Create push key**.
+2. Optional: enter a **Description**, for example the name of the MDM tool or fleet that will use the key.
+3. Confirm to create the key.
+4. Copy the push key. Evo shows the full key only once, right after you create it. Reloading the page does not show it again.
+
+### Revoke a push key
+
+On the **Authentication** page, find the key in the list and revoke it. Revoking one key does not affect your other push keys.
+
+### Rotate a push key
+
+To rotate a key without interrupting a fleet:
+
+1. Create a new push key.
+2. Deploy the installer with the new key through your MDM tool. Use the install command on the **Settings** page.
+3. After the fleet has moved to the new key, revoke the old key.
+
+{% hint style="info" %}
+Creating or revoking a key updates the registry immediately. A machine picks up a key only when you deploy the installer with that key through your MDM tool.
+
+Push keys are managed separately from the installer configuration. **Save & Publish** does not apply them.
+{% endhint %}
+
 ### Keep components up to date (sync job)
 
 From installer 1.99.0, installing also registers a sync job on the machine by default, in user mode and in managed mode. The sync job keeps the components up to date without an MDM push. Every 24 hours by default, it re-runs the installer, which applies the products, versions and configuration published in **Settings**. If a download or check of a component update fails, the machine keeps the version it already has.
 
 The sync job does not update the installer itself. New installer versions still reach devices through your MDM or a manual run. A machine gets the sync job only when it runs installer 1.99.0 or later, so update the installer through your MDM before you rely on the job.
 
-- To opt out, pass `--sync-job off` on every install run. On the Windows `.msi`, pass `SYNCJOB=off`. You can also pass `--install-config <ABSOLUTE_PATH>`, a JSON or YAML file whose keys are flag names, with `sync-job: "off"` in that file. Flags on the command line take precedence over the file. The path must be absolute. In a managed run, the installer checks the file's ownership and refuses a file that a non-admin user could replace. The opt-out is not saved on the device: a later run without it registers the job again. Pass `--sync-job` only to installer 1.99.0 or later, because earlier installers can fail a run that passes it.
-- To change how often the job runs on one device, pass `--sync-interval-second <SECONDS>` (or `SYNCINTERVALSECOND=<SECONDS>` for the `.msi`), with a value of at least 900 (15 minutes). Omit it, or pass `0`, to use the default interval of 24 hours.
-- Removing all products with `uninstall --all` removes the sync job.
+* To opt out, pass `--sync-job off` on every install run. On the Windows `.msi`, pass `SYNCJOB=off`. You can also pass `--install-config <ABSOLUTE_PATH>`, a JSON or YAML file whose keys are flag names, with `sync-job: "off"` in that file. Flags on the command line take precedence over the file. The path must be absolute. In a managed run, the installer checks the file's ownership and refuses a file that a non-admin user could replace. The opt-out is not saved on the device: a later run without it registers the job again. Pass `--sync-job` only to installer 1.99.0 or later, because earlier installers can fail a run that passes it.
+* To change how often the job runs on one device, pass `--sync-interval-second <SECONDS>` (or `SYNCINTERVALSECOND=<SECONDS>` for the `.msi`), with a value of at least 900 (15 minutes). Omit it, or pass `0`, to use the default interval of 24 hours.
+* Removing all products with `uninstall --all` removes the sync job.
 
 ## Manage push keys
 
@@ -214,7 +265,7 @@ Push keys are managed separately from the installer configuration. **Save & Publ
 Unselecting a product in ADS settings and running `uninstall` do different things.
 
 | What you want to do                                                | Use this                                |
-| ------------------------------------------------------------------ | ---------------------------------------- |
+| ------------------------------------------------------------------ | --------------------------------------- |
 | Stop a product from being rolled out to new machines in your fleet | Unselect it in ADS settings             |
 | Remove a product from a machine that already has it                | Run the installer's `uninstall` command |
 
