@@ -3649,3 +3649,19 @@ The upload revision cannot be consumed before it is sealed. Seal the revision or
 The repository URI is invalid. Provide a repository URL without query parameters, fragments, embedded credentials, or empty path segments.
 
 **HTTP Status:** [400](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400)
+
+### [SNYK-WS-9008](error-catalog.md#snyk-ws-9008)
+
+**Repository URI does not match integration**
+
+The repository URI does not match the integration base URL. Provide a repository URL hosted under the selected integration base URL, or select the proper integration for this repository.
+
+**HTTP Status:** [400](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400)
+
+### [SNYK-WS-9009](error-catalog.md#snyk-ws-9009)
+
+**Repository input is not supported by the selected integration**
+
+The selected integration does not support this operation using a repository URL. Provide an existing target ID or select an integration that supports repository URL input.
+
+**HTTP Status:** [400](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400)
