@@ -86,5 +86,4 @@ When you import a repository, Snyk scans every directory for a `pyproject.toml` 
 Snyk does not support the following dependencies:
 
 * Dev-dependency groups (PEP 735 `[dependency-groups]`)
-* Mixed Git, URL, and path sources in workspace members
 * Optional extras (`[project.optional-dependencies]`)
