@@ -19,8 +19,6 @@ The **Settings** page requires a Tenant role with full Evo access. A user restri
 
 ADS uses push keys to bind installed agents to your Snyk Tenant, so each machine pushes data to your Tenant. You can create multiple push keys and keep them active simultaneously, for example one for each MDM tool or device fleet. To create and revoke push keys, visit [Manage push keys](./#manage-push-keys).
 
-ADS uses push keys to bind installed agents to your Snyk Tenant, so each machine's data lands in your Tenant. You can create several push keys and keep them active at the same time, for example one for each MDM tool or fleet. To create, describe, and revoke push keys, see [Manage push keys](./#manage-push-keys).
-
 ## Choose products
 
 Under **Capabilities**, select the products to roll out:
@@ -77,8 +75,6 @@ After you install, confirm the result with [Verify an installation](verify-an-in
 In **Settings**, under **Install on a local machine or your MDM tool of choice**, choose your **Operating system** and **Architecture**, then click **Download ADS Installer**. You get a `.pkg` on macOS and an `.msi` on Windows. The command shown below the button is the one you run after installing, pointing at the installed binary.
 
 In the same section, click **Manage push keys** to create or revoke a push key. The installer command and deployment parameters remain unchanged. Each machine authenticates with the push key specified in your deployment command. For details, visit [Manage push keys](./#manage-push-keys).
-
-In the same section, click **Manage push keys** to create or revoke a push key. The installer command and the way you deploy it do not change. Each machine authenticates with the push key in the command you deploy. For details, see [Manage push keys](./#manage-push-keys).
 
 Linux has no package. On Linux, use the command-line install shown in **Settings**.
 
@@ -138,20 +134,6 @@ When you remove ADS later, pass the same directory to `uninstall`, as described 
 The Windows `.msi` does not accept this flag. To use a custom directory on Windows, run the installer executable directly.
 {% endhint %}
 
-### Install to a custom directory
-
-By default, the installer uses its standard install locations. To install to a different directory, add `--install-dir <DIRECTORY>` when you run the installer:
-
-```bash
-<PATH_TO_INSTALLER> --tenant-id <TENANT_ID> --push-key <PUSH_KEY> --install-dir <DIRECTORY>
-```
-
-When you remove ADS later, pass the same directory to `uninstall`, as described in [Find the installer](./#find-the-installer).
-
-{% hint style="info" %}
-The Windows `.msi` does not accept this flag. To use a custom directory on Windows, run the installer executable directly.
-{% endhint %}
-
 ### Scheduled scans
 
 Agent Supply Chain Security scans run every 24 hours by default on macOS, Linux, and Windows. The installer registers a scheduled job on the machine, and that job runs the scan and exits. Your MDM tool does not need to run the installer again to trigger a scan.
@@ -187,37 +169,6 @@ When the installer runs, it sets up each selected product on the machine:
 * **Agent Supply Chain Security** discovers the skills and MCP servers in the known directories, performs a risk assessment, and sends the results to the Evo Tenant associated with the push key.
 * **Agent Behavior Governance** checks whether the supported agents have the required hooks configured. If they do not, it writes them with the push key, so subsequent agent activity is pushed to Evo and evaluated against your Tenant's policies.
 * **Trusted Output Assurance** checks whether the required configuration is in place: the Snyk CLI (which provides Studio and its MCP server), the Secure at inception hooks, and the package health check, fix commands, and skills. It adds anything missing, and downloads its own copy of the Snyk CLI version that matches the selected Studio version. It does not use a Snyk CLI that a developer installed. Subsequent agent activity runs through the Secure-at-inception loop. Each developer still authenticates the Snyk CLI and MCP server individually.
-
-## Manage push keys
-
-Push keys bind deployments to your Snyk Tenant. Create one or more push keys and add a description that says which MDM tool or fleet each key covers. You can keep several keys active at the same time.
-
-To open the push key page, go to **Settings**, and under **Install on a local machine or your MDM tool of choice** click **Manage push keys**. The **Authentication** page opens. The list shows each active key with its description, the start of the key, and the date it was created. Revoked keys do not appear in the list.
-
-### Create a push key
-
-1. On the **Authentication** page, click **Create push key**.
-2. Optional: enter a **Description**, for example the name of the MDM tool or fleet that will use the key.
-3. Confirm to create the key.
-4. Copy the push key. Evo shows the full key only once, right after you create it. Reloading the page does not show it again.
-
-### Revoke a push key
-
-On the **Authentication** page, find the key in the list and revoke it. Revoking one key does not affect your other push keys.
-
-### Rotate a push key
-
-To rotate a key without interrupting a fleet:
-
-1. Create a new push key.
-2. Deploy the installer with the new key through your MDM tool. Use the install command on the **Settings** page.
-3. After the fleet has moved to the new key, revoke the old key.
-
-{% hint style="info" %}
-Creating or revoking a key updates the registry immediately. A machine picks up a key only when you deploy the installer with that key through your MDM tool.
-
-Push keys are managed separately from the installer configuration. **Save & Publish** does not apply them.
-{% endhint %}
 
 ### Keep components up to date (sync job)
 
