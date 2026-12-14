@@ -1,4 +1,0 @@
----
-title: Pilot guide - ToC
----
-
