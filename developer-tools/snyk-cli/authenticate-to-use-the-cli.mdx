@@ -1,0 +1,133 @@
+---
+title: "Authenticate to use the CLI"
+description: "How to authenticate the Snyk CLI after installation"
+nav_context: "agnostic"
+last_reviewed: "2026-05-15"
+last_reviewed_source: "bulk-sync"
+---
+
+Once you have [installed the Snyk CLI](/developer-tools/snyk-cli/install-the-snyk-cli) using your chosen tool or operating system (OS), you need to authenticate with your Snyk account.
+
+## Supported authentication methods
+
+Snyk supports the following authentication methods:
+
+* OAuth 2.0
+* Personal Access Token (PAT)
+* Snyk API token
+
+## Prerequisites
+
+If your Snyk account is hosted on a `SNYK-US-02`, `SNYK-EU-01,` or `SNYK-AU-01`  endpoint rather than the default `SNYK-US-01` endpoint, you need to configure the CLI environment before you authenticate with your Snyk account.
+
+To do this, run the environment config command:
+
+```bash Environment config command
+snyk config environment <ENVIRONMENT_NAME>
+```
+
+This example specifies the SNYK-EU-01 environment:
+
+```bash Example command with specified environment
+snyk config environment SNYK-EU-01
+```
+
+Once the environment has been configured, authenticate using your preferred method.
+
+## Authenticate locally
+
+<Info>
+
+This applies to: Homebrew, npm, Yarn, Scoop (Windows), and Direct binary downloads (standalone executables).
+
+</Info>
+
+<AccordionGroup>
+
+<Accordion title="OAuth 2.0 (browser based)">
+
+*   Run the following command:
+
+    ```bash
+    snyk auth
+    ```
+* A browser window will open on a Snyk address. Click **Authenticate**.
+* Return to your terminal. You should see the message `Your account has been authenticated`.
+
+For local service account testing, use the command:
+
+```bash
+ snyk auth --auth-type=oauth --client-id=<ID> --client-secret=<SECRET>
+```
+
+</Accordion>
+
+<Accordion title="Personal Access Token (PAT)">
+
+To authenticate in the terminal and save the profile locally, run the command:
+
+```bash
+snyk auth <YOUR_PAT>
+```
+
+</Accordion>
+
+<Accordion title="Snyk API token">
+
+Run the command:
+
+```bash
+snyk auth <YOUR_API_TOKEN>
+```
+
+</Accordion>
+
+<Accordion title="Configuration command">
+
+Add your PAT or API token to the Snyk CLI configuration using the `snyk config` command:
+
+```bash
+snyk config set api=<YOUR_PAT_OR_API_TOKEN>
+```
+
+</Accordion>
+
+<Accordion title="Environment variables">
+
+You can export local tokens to your local shell profile using the command:
+
+```bash
+export SNYK_TOKEN=<YOUR_PAT_OR_API_TOKEN>
+```
+
+Or run them for each command using:
+
+```bash
+SNYK_TOKEN=<TOKEN> snyk <COMMAND>
+```
+
+</Accordion>
+
+</AccordionGroup>
+
+## Authenticate in Docker
+
+Pass your chosen token into the container using Docker's environment flag during execution:
+
+```bash
+docker run -e SNYK_TOKEN=<YOUR_PAT_OR_API_TOKEN> ...
+```
+
+```bash
+docker run -e SNYK_OAUTH_TOKEN=<YOUR_OAUTH_TOKEN> ...
+```
+
+## Authenticate in a CI/CD or GitHub action {#authenticate-in-a-ci-cd-or-github-action}
+
+<Info>
+
+This applies to: general CI/CD Pipelines (Jenkins, GitLab, CircleCI, and so on) and GitHub Actions.
+
+</Info>
+
+Map your securely stored PAT or API token to the `SNYK_TOKEN` environment variable, or map your OAuth token to `SNYK_OAUTH_TOKEN`, directly within your pipeline configuration or GitHub Actions `env` block.

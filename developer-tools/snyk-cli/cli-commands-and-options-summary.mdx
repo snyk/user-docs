@@ -1,0 +1,484 @@
+---
+title: "CLI commands and options summary"
+description: "A summary of Snyk CLI commands and options"
+nav_context: "agnostic"
+last_reviewed: "2026-12-07"
+last_reviewed_source: "reviewed"
+---
+
+<Info>
+
+This page only summarizes the CLI commands and the options for each command. For details, use the links in this summary to open the help docs page for the command you are using. The help docs pages are the same as the help in the CLI.
+
+</Info>
+
+## Usage
+
+`snyk [COMMAND] [SUBCOMMAND] [OPTIONS] [PACKAGE] [CONTEXT-SPECIFIC-OPTIONS]`
+
+## Description
+
+The Snyk CLI is a build-time tool to find and fix known vulnerabilities in your projects. For a more detailed description of Snyk CLI and Snyk, see [Snyk CLI](/developer-tools/snyk-cli/overview). For an introduction on how to use the Snyk CLI, see [Getting started with the CLI](/developer-tools/snyk-cli/getting-started-with-the-snyk-cli).
+
+## Available CLI commands
+
+To learn more about each Snyk CLI command, use the `--help` option, for example, `snyk auth --help` or `snyk container --help`. Each command in this list is linked to the corresponding help page in these docs.
+
+**Note:** Lists of all the options for Snyk CLI commands are on this page. The options are explained in detail in the help for each command.
+
+### [`snyk auth`](/developer-tools/snyk-cli/commands/auth) {#snyk-auth}
+
+Authenticate Snyk CLI with a Snyk account.
+
+### [`snyk config`](/developer-tools/snyk-cli/commands/config) {#snyk-config}
+
+Manage Snyk CLI configuration.
+
+### [`snyk config environment`](/developer-tools/snyk-cli/commands/config-environment) {#snyk-config-environment}
+
+Use to set your environment for the region before you run the `snyk auth` command.
+
+### [`snyk test`](/developer-tools/snyk-cli/commands/test) {#snyk-test}
+
+Test a Project for open-source vulnerabilities and license issues.
+
+### [`snyk monitor`](/developer-tools/snyk-cli/commands/monitor) {#snyk-monitor}
+
+Snapshot and continuously monitor a project for open-source vulnerabilities and license issues.
+
+### [`snyk code`](/developer-tools/snyk-cli/commands/code) {#snyk-code}
+
+Print the name of the `snyk code` command with its help option: `snyk code test`
+
+### [`snyk code test`](/developer-tools/snyk-cli/commands/code-test) {#snyk-code-test}
+
+Test source code for any known security issues (Static Application Security Testing).
+
+### [`snyk secrets test`](/developer-tools/snyk-cli/commands/secrets-test) {#snyk-secrets-test}
+
+Scan source code for hardcoded secrets, such as API keys, passwords, and tokens.
+
+### [`snyk container`](/developer-tools/snyk-cli/commands/container) {#snyk-container}
+
+Print a list of the `snyk container` commands, `snyk container monitor` and `snyk container test`.
+
+### [`snyk container monitor`](/developer-tools/snyk-cli/commands/container-monitor) {#snyk-container-monitor}
+
+Capture the container image layers and dependencies and monitor for vulnerabilities on [snyk.io](https://snyk.io).
+
+### [`snyk container SBOM`](/developer-tools/snyk-cli/commands/container-sbom) {#snyk-container-sbom}
+
+Generate an SBOM for a container image
+
+### [`snyk container test`](/developer-tools/snyk-cli/commands/container-test) {#snyk-container-test}
+
+Test container images for any known vulnerabilities.
+
+### [`snyk iac`](/developer-tools/snyk-cli/commands/iac) {#snyk-iac}
+
+Print a list of the `snyk iac` commands: `snyk iac describe`, `snyk iac update-exclude-policy`, and `snyk iac test`.
+
+### [`snyk iac test`](/developer-tools/snyk-cli/commands/iac-test) {#snyk-iac-test}
+
+Test for any known security issue.
+
+### [`snyk iac describe`](/developer-tools/snyk-cli/commands/iac-describe) {#snyk-iac-describe}
+
+Detect, track, and alert on unmanaged resources.
+
+### [`snyk iac update-exclude-policy`](/developer-tools/snyk-cli/commands/iac-update-exclude-policy) {#snyk-iac-update-exclude-policy}
+
+Generate exclude policy rules to be used by `snyk iac describe`.
+
+### [`snyk ignore`](/developer-tools/snyk-cli/commands/ignore) {#snyk-ignore}
+
+Modify the `.snyk` policy to ignore stated issues.
+
+### [`snyk ignore create`](/developer-tools/snyk-cli/commands/ignore-create) {#snyk-ignore-create}
+
+Create an ignore for a Snyk Code finding or a Snyk Open Source issue. This command is an Early Access feature.
+
+### [`snyk log4shell`](/developer-tools/snyk-cli/commands/log4shell) {#snyk-log4shell}
+
+Find Log4Shell vulnerability.
+
+### [`snyk policy`](/developer-tools/snyk-cli/commands/policy) {#snyk-policy}
+
+Display the `.snyk` policy for a package.
+
+### [`snyk sbom`](/developer-tools/snyk-cli/commands/sbom) {#snyk-sbom}
+
+Generate an SBOM for a local software project in an ecosystem supported by Snyk.
+
+### [`snyk sbom test`](/developer-tools/snyk-cli/commands/sbom-test) {#snyk-sbom-test}
+
+Check an SBOM for vulnerabilities in open-source packages.
+
+### [`snyk aibom`](/developer-tools/snyk-cli/commands/aibom) {#snyk-aibom}
+
+Generates an AI-BOM for a local software project written in Python, Java, JavaScript, or Go, to help you understand what AI models, datasets, tools, and so on are used in that project.
+
+### [`snyk apps`](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis/create-a-snyk-app-using-the-snyk-cli) {#snyk-apps}
+
+Create a Snyk App using the Snyk CLI. For more information, see [Snyk Apps](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis).
+
+## Subcommands of CLI commands
+
+The following is a list of the sub-commands for Snyk CLI commands. Each sub-command is followed by the command(s) to which the sub-command applies. The commands are linked to their help docs. For details concerning each sub-command, see the help docs.
+
+`get <KEY>`: subcommand of [`config`](/developer-tools/snyk-cli/commands/config)
+
+`set <KEY>=<VALUE>`: subcommand of [`config`](/developer-tools/snyk-cli/commands/config)
+
+`unset <KEY>`: subcommand of [`config`](/developer-tools/snyk-cli/commands/config)
+
+`clear`: subcommand of [`config`](/developer-tools/snyk-cli/commands/config)
+
+`environment`: subcommand of [`config`](/developer-tools/snyk-cli/commands/config)
+
+`create`: subcommand of [`ignore`](/developer-tools/snyk-cli/commands/ignore)
+
+## Configure the Snyk CLI
+
+You can use environment variables to configure the Snyk CLI and also set variables to configure the Snyk CLI to connect with the Snyk API. See [Configure the Snyk CLI](/developer-tools/snyk-cli/configure-the-snyk-cli).
+
+## Debug
+
+See [Debugging the Snyk CLI](/developer-tools/snyk-cli/debugging-the-snyk-cli) for detailed information about the `--d` option.
+
+## Exit codes for CLI commands
+
+Exit codes for the `test` commands are all the same. See the exit codes in the following help docs:
+
+* [`snyk test` exit codes](/developer-tools/snyk-cli/commands/test#exit-codes)
+* [`snyk container test` exit codes](/developer-tools/snyk-cli/commands/container-test#exit-codes)
+* [`snyk iac test` exit codes](/developer-tools/snyk-cli/commands/iac-test#exit-codes)
+* [`snyk code test` exit codes](/developer-tools/snyk-cli/commands/code-test#exit-codes)
+* [`snyk secrets test` exit codes](/developer-tools/snyk-cli/commands/secrets-test#exit-codes)
+
+Additional CLI commands have exit codes as listed in the following help docs:
+
+* [`snyk monitor` exit codes](/developer-tools/snyk-cli/commands/monitor#exit-codes)
+* [`snyk container monitor` exit codes](/developer-tools/snyk-cli/commands/container-monitor#exit-codes)
+* [`snyk iac describe` exit codes](/developer-tools/snyk-cli/commands/iac-describe#exit-codes)
+* [`snyk iac update-exclude-policy` exit codes](/developer-tools/snyk-cli/commands/iac-update-exclude-policy#exit-codes)
+* [`snyk log4shell` exit codes](/developer-tools/snyk-cli/commands/log4shell#exit-codes)
+* [`snyk sbom` exit codes](/developer-tools/snyk-cli/commands/sbom#exit-codes)
+* [`snyk sbom test` exit codes](/developer-tools/snyk-cli/commands/sbom-test#exit-codes)
+* [`snyk container sbom` exit codes](/developer-tools/snyk-cli/commands/container-sbom#exit-codes)
+
+## Options for multiple commands
+
+Lists of the options for Snyk CLI commands follow. Each option is followed by the command(s) to which the option applies. The commands are linked to their help docs. For details concerning each option, see the [help docs](/developer-tools/snyk-cli/commands).
+
+`--all-projects`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--fail-fast`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--detection-depth=<DEPTH>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--exclude=<NAME>[,<NAME>]...>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--prune-repeated-subdependencies`, `-p`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--print-deps`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`container test`](/developer-tools/snyk-cli/commands/container-test)
+
+`--remote-repo-url=<URL>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`code test`](/developer-tools/snyk-cli/commands/code-test), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--dev`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--org=<ORG_ID>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`code test`](/developer-tools/snyk-cli/commands/code-test), [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe), [`sbom`](/developer-tools/snyk-cli/commands/sbom), [`container sbom`](/developer-tools/snyk-cli/commands/container-sbom), [`aibom`](/developer-tools/snyk-cli/commands/aibom), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--file=<FILE>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor),[`sbom test`](/developer-tools/snyk-cli/commands/sbom-test)
+
+`--file=<FILE_PATH>`: [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`sbom test`](/developer-tools/snyk-cli/commands/sbom-test)
+
+`--package-manager=<PACKAGE_MANAGER_NAME>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--unmanaged`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor). See also [Options for scanning using `--unmanaged`](/developer-tools/snyk-cli/cli-commands-and-options-summary#options-for-scanning-using-unmanaged) and the [`sbom`](/developer-tools/snyk-cli/commands/sbom) command help for another use of this option.
+
+`--ignore-policy`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--trust-policies`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--show-vulnerable-paths=<none|some|all>`: [`test`](/developer-tools/snyk-cli/commands/test)
+
+`--project-name=<PROJECT_NAME>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor)
+
+`--target-reference=<TARGET_REFERENCE>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--policy-path=<PATH_TO_POLICY_FILE>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe), [`ignore`](/developer-tools/snyk-cli/commands/ignore)
+
+`--json`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`code test`](/developer-tools/snyk-cli/commands/code-test), [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe), [`sbom test`](/developer-tools/snyk-cli/commands/sbom-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--json-file-output=<OUTPUT_FILE_PATH>`: [`test`](/developer-tools/snyk-cli/commands/test), [`code test`](/developer-tools/snyk-cli/commands/code-test), [`container test`](/developer-tools/snyk-cli/commands/container-test), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`sbom`](/developer-tools/snyk-cli/commands/sbom), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--sarif`: [`test`](/developer-tools/snyk-cli/commands/test), [`code test`](/developer-tools/snyk-cli/commands/code-test), [`container test`](/developer-tools/snyk-cli/commands/container-test), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--sarif-file-output=<OUTPUT_FILE_PATH>`: [`test`](/developer-tools/snyk-cli/commands/test), [`code test`](/developer-tools/snyk-cli/commands/code-test), [`container test`](/developer-tools/snyk-cli/commands/container-test), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--severity-threshold=<low|medium|high|critical>`: [`test`](/developer-tools/snyk-cli/commands/test), [`code test`](/developer-tools/snyk-cli/commands/code-test), [`container test`](/developer-tools/snyk-cli/commands/container-test), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`sbom test`](/developer-tools/snyk-cli/commands/sbom-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test), [`aibom test`](/developer-tools/snyk-cli/commands/aibom-test)
+
+`--fail-on=<all|upgradable|patchable>`: [`container test`](/developer-tools/snyk-cli/commands/container-test), [`test`](/developer-tools/snyk-cli/commands/test)
+
+`--project-environment=<ENVIRONMENT>[,<ENVIRONMENT>]...>`: [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--project-lifecycle=<LIFECYCLE>[,<LIFECYCLE>]...>`: [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--project-business-criticality=<BUSINESS_CRITICALITY>[,<BUSINESS_CRITICALITY>]...>`: [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--project-tags=<TAG>[,<TAG>]...>`: [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`iac test`](/developer-tools/snyk-cli/commands/iac-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--tags=<TAG>[,<TAG>]...>`: [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor)
+
+`--reachability=<true|false>`: [`test`](/developer-tools/snyk-cli/commands/test),[`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom test`](/developer-tools/snyk-cli/commands/sbom-test)
+
+`--source-dir`: [`test`](/developer-tools/snyk-cli/commands/test),[`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom test`](/developer-tools/snyk-cli/commands/sbom-test)
+
+`--reachability-filter=<reachable|no-info|not-applicable>`: [`test`](/developer-tools/snyk-cli/commands/test),[`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom test`](/developer-tools/snyk-cli/commands/sbom-test)
+
+`--html`: [`test`](/developer-tools/snyk-cli/commands/test), [`code test`](/developer-tools/snyk-cli/commands/code-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--html-file-output=<OUTPUT_FILE_PATH>`: [`test`](/developer-tools/snyk-cli/commands/test), [`code test`](/developer-tools/snyk-cli/commands/code-test), [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+## `snyk aibom` command options {#snyk-aibom-command-options}
+
+`--enriched`: [snyk aibom](/developer-tools/snyk-cli/commands/aibom), [snyk aibom test](/developer-tools/snyk-cli/commands/aibom-test)\
+`--html`\
+`--json-file-output`: [snyk aibom](/developer-tools/snyk-cli/commands/aibom), [snyk aibom test](/developer-tools/snyk-cli/commands/aibom-test)\
+`--severity-threshold=<low|medium|high|critical>`: [snyk aibom test](/developer-tools/snyk-cli/commands/aibom-test)
+
+## `snyk auth` command options {#snyk-auth-command-options}
+
+`--auth-type=<TYPE>`\
+`--client-secret=<SECRET>`\
+`--client-id=<ID>`: [`snyk auth`](/developer-tools/snyk-cli/commands/auth)
+
+## `snyk code test` command option {#snyk-code-test-command-option}
+
+`--include-ignores`: [`code test`](/developer-tools/snyk-cli/commands/code-test)
+
+`--report`: [`code test`](/developer-tools/snyk-cli/commands/code-test)
+
+`--target-name=<TARGET_NAME>`: [`code test`](/developer-tools/snyk-cli/commands/code-test)
+
+`--report`: [`code test`](/developer-tools/snyk-cli/commands/code-test)
+
+`--target-name=<TARGET_NAME>`: [`code test`](/developer-tools/snyk-cli/commands/code-test)
+
+## `snyk config environment` command option {#snyk-config-environment-command-option}
+
+`--no-check` [snyk config environment](/developer-tools/snyk-cli/commands/config-environment)
+
+## `snyk container` command options {#snyk-container-command-options}
+
+`--app-vulns`: [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor)
+
+`--exclude-app-vulns`: [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor), [`container sbom`](/developer-tools/snyk-cli/commands/container-sbom)
+
+`--nested-jars-depth`: [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor)
+
+`--exclude-base-image-vulns`: [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor)
+
+`--platform=<PLATFORM>`: [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor) ; [`container sbom`](/developer-tools/snyk-cli/commands/container-sbom)
+
+`--username=<CONTAINER_REGISTRY_USERNAME>`: [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor)
+
+`--password=<CONTAINER_REGISTRY_PASSWORD>`: [`container test`](/developer-tools/snyk-cli/commands/container-test), [`container monitor`](/developer-tools/snyk-cli/commands/container-monitor)
+
+## `snyk iac test` command options {#snyk-iac-test-command-options}
+
+`--scan=<TERRAFORM_PLAN_SCAN_MODE>`: [`iac test`](/developer-tools/snyk-cli/commands/iac-test)
+
+`--target-name=<TARGET_NAME>`: [`iac test`](/developer-tools/snyk-cli/commands/iac-test)
+
+`--rules=<PATH_TO_CUSTOM_RULES_BUNDLE>`: [`iac test`](/developer-tools/snyk-cli/commands/iac-test)
+
+`--var-file=<PATH_TO_VARIABLE_FILE>`: [`iac test`](/developer-tools/snyk-cli/commands/iac-test)
+
+`--report`: [`iac test`](/developer-tools/snyk-cli/commands/iac-test)
+
+## `snyk iac describe` command options {#snyk-iac-describe-command-options}
+
+`--from=<STATE>[,<STATE>...]`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--to=<PROVIDER+TYPE>`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--service=<SERVICE>[,<SERVICE]...>`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--quiet`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--filter`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--html`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--html-file-output=<OUTPUT_FILE_PATH>`: [`iac-describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--fetch-tfstate-headers`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--tfc-token`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--tfc-endpoint`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--tf-provider-version`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--strict`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--deep`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+`--tf-lockfile`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+-`-config-dir`: [`iac describe`](/developer-tools/snyk-cli/commands/iac-describe)
+
+## `snyk iac update-exclude-policy` command options {#snyk-iac-update-exclude-policy-command-options}
+
+`--exclude-changed`: [`iac update-exclude-policy`](/developer-tools/snyk-cli/commands/iac-update-exclude-policy)
+
+`--exclude-missing`: [`iac update-exclude-policy`](/developer-tools/snyk-cli/commands/iac-update-exclude-policy)
+
+`--exclude-unmanaged`: [`iac update-exclude-policy`](/developer-tools/snyk-cli/commands/iac-update-exclude-policy)
+
+## `snyk ignore` command options {#snyk-ignore-command-options}
+
+`--id=<ISSUE_ID>`: [`ignore`](/developer-tools/snyk-cli/commands/ignore)
+
+`--expiry=<EXPIRY>`: [`ignore`](/developer-tools/snyk-cli/commands/ignore)
+
+`--reason=<REASON>`: [`ignore`](/developer-tools/snyk-cli/commands/ignore)
+
+`--path=<PATH_TO_RESOURCE>`: [`ignore`](/developer-tools/snyk-cli/commands/ignore)
+
+## `snyk ignore create` command options {#snyk-ignore-create-command-options}
+
+`--finding-id=<FINDING_ID>`\
+`--ignore-type=<not-vulnerable|wont-fix|temporary-ignore>`\
+`--reason=<REASON>`\
+`--expiration=<YYYY-MM-DD|never>`\
+`--org=<ORG_ID>`\
+`--remote-repo-url=<URL>`: [`ignore create`](/developer-tools/snyk-cli/commands/ignore-create)
+
+## `snyk secrets test` command options {#snyk-secrets-test-command-options}
+
+`--include-ignores`: [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--report`: [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+`--target-name=<TARGET_NAME>`: [`secrets test`](/developer-tools/snyk-cli/commands/secrets-test)
+
+## `snyk sbom` and `snyk container sbom` command options {#snyk-sbom-and-snyk-container-sbom-command-options}
+
+`--format=<cyclonedx1.4+json|cyclonedx1.4+xml|cyclonedx1.5+json|cyclonedx1.5+xml|cyclonedx1.6+json|cyclonedx1.6+xml|spdx2.3+json>`: [`snyk sbom`](/developer-tools/snyk-cli/commands/sbom), [`snyk container sbom`](/developer-tools/snyk-cli/commands/container-sbom)
+
+`[--file=] or [--f=]`: [`snyk sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`[--name=<NAME>]`: [`snyk sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`[--version=<VERSION>]`: [`snyk sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`[<TARGET_DIRECTORY>]`: [`snyk sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`<IMAGE>`: [`snyk container sbom`](/developer-tools/snyk-cli/commands/container-sbom)
+
+## Option for Maven projects
+
+`--maven-aggregate-project`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--scan-unmanaged`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--scan-all-unmanaged`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+## Options for Gradle projects
+
+`--sub-project=<NAME>`, `--gradle-sub-project=<NAME>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--all-sub-projects`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--configuration-matching=<CONFIGURATION_REGEX>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--configuration-attributes=<ATTRIBUTE>[,<ATTRIBUTE>]...`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--init-script=<FILE`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+## Options for .Net and NuGet projects {#options-for-.net-and-nuget-projects}
+
+`--file=.sln`: [`test`](/developer-tools/snyk-cli/commands/test)
+
+`--file=<filename>.sln`: [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+-`-file=packages.config`: [`test`](/developer-tools/snyk-cli/commands/test), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--assets-project-name`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--packages-folder`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--project-name-prefix=<PREFIX_STRING>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--project-name-prefix=my-group/`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--dotnet-runtime-resolution`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--dotnet-target-framework`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+## Options for npm projects
+
+`--strict-out-of-sync=true|false`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+## Options for pnpm projects
+
+`--dev:` [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--all-projects`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--fail-on`: [`test`](/developer-tools/snyk-cli/commands/test)
+
+`--prune-repeated-subdependencies`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+## Options for Yarn projects
+
+`--strict-out-of-sync=true|false`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--yarn-workspaces`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+## Options for CocoaPods projects
+
+`--strict-out-of-sync=true|false`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+## Options for Python projects
+
+`--command=<COMMAND>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--skip-unresolved=true|false`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--File=<filename>`: [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--pakage-manager=<package manager>`: [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+## Options for Go projects
+
+The following options are not supported:
+
+`--fail-on=<all|upgradable|patchable>`: [`test`](/developer-tools/snyk-cli/commands/test)
+
+## Options for scanning using `--unmanaged`
+
+`--org=<ORG_ID>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--json`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--json-file-output=<OUTPUT_FILE_PATH>`: [`test`](/developer-tools/snyk-cli/commands/test)
+
+`--remote-repo-url=<URL>`: [`test`](/developer-tools/snyk-cli/commands/test)
+
+`--severity-threshold=<low|medium|high|critical>`: [`test`](/developer-tools/snyk-cli/commands/test)
+
+`--target-reference=<TARGET_REFERENCE>`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--max-depth`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor), [`sbom`](/developer-tools/snyk-cli/commands/sbom)
+
+`--print-dep-paths`: [`test`](/developer-tools/snyk-cli/commands/test), [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+`--project-name=c-project`: [`monitor`](/developer-tools/snyk-cli/commands/monitor)
+
+## `-- [<CONTEXT-SPECIFIC_OPTIONS>]` {#less-than-context-specific_options-greater-than}
+
+These options are used with the `snyk test` and `snyk monitor` commands. See the help docs for [`snyk test`](/developer-tools/snyk-cli/commands/test) and [`snyk monitor`](/developer-tools/snyk-cli/commands/monitor) for details.

@@ -1,0 +1,30 @@
+---
+title: "Configure Azure Function environment variables"
+description: "How to configure Azure Function environment variables for the Snyk to New Relic integration"
+nav_context: "classic"
+last_reviewed: "2026-08-03"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+For more information about configuration of Azure Function environment variables, see the Microsoft Azure Functions documentation article [Manage your function app](https://learn.microsoft.com/en-us/azure/azure-functions/functions-how-to-use-azure-function-app-settings?tabs=portal).
+
+Navigate to your Azure Function App Configuration and add the following new application settings:
+
+* **NEW\_RELIC\_SECURITY\_URL**: URL for the New Relic Security API, that is, https://security-api.newrelic.com/security/v1
+* **NEW\_RELIC\_LICENSE\_KEY**: New Relic License Key
+
+If you are using Azure DevOps Repos in your Snyk account, you may also want to configure the following application setting:
+
+* **AZURE\_DEVOPS\_ORG**: the name of your Azure DevOps organization
+
+If you want to use the optional parameters for troubleshooting in a separate New Relic event, configure the following application settings:
+
+* **NEW\_RELIC\_INSIGHTS\_URL**: URL for the New Relic account event API, that is, https://insights-collector.newrelic.com/v1/accounts/&#123;NR-ACCOUNT-ID&#125;/events
+
+<Frame caption="Azure Function Configuration"><img src="/images/developer-tools/azure-function-configuration.png" alt="Azure Function Configuration" /></Frame>
+
+Next [Copy the Azure Function URL](/developer-tools/snyk-api/using-specific-snyk-apis/webhooks-apis/guides-to-webhooks/how-to-use-snyk-webhooks-to-integrate-new-relic-with-snyk/copy-the-azure-function-url).
