@@ -1,0 +1,60 @@
+---
+title: "Snyk CI/CDs"
+description: "How to integrate Snyk into CI/CD pipelines, with the Snyk CLI recommended for flexibility"
+nav_context: "agnostic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+Snyk integrates with continuous integration and continuous delivery (CI/CD) pipelines so you can fail a build, or report on it, when a scan finds issues.
+
+<Info>
+
+Snyk recommends using the CLI for CI/CD integrations for the following reasons:
+
+* You have the flexibility to test in-progress features of the CLI by using the preview channel.
+* The CLI provides feature-rich stable releases at a regular cadence.
+* With the CLI, you have options to extend use cases as you deploy Snyk at scale
+
+For more information, see the [Snyk CLI repository](https://github.com/snyk/cli).
+
+</Info>
+
+<Info>
+
+**Snyk Secrets support**
+
+Snyk Secrets does not support CI/CD plugin integrations. For CI/CD-time secret scanning, use [Secrets scanning in the Snyk CLI](/developer-tools/snyk-cli/scan-and-maintain-projects-using-the-cli/snyk-cli-for-secrets/secrets-scanning-in-the-snyk-cli) directly in your pipeline.
+
+</Info>
+
+## Adopting a CI/CD integration {#adopting-a-ci-cd-integration}
+
+When you decide to use a CI/CD integration, you typically adopt the integration in stages, initially selecting a deployment method and the implementing strategies for the code you are scanning. For details, see [Snyk CI/CD Integration deployment and strategies](/developer-tools/integrations/snyk-ci-cd-integrations/snyk-ci-cd-integration-deployment-and-strategies).
+
+For detailed information, see the pages for the integration you are using:
+
+* [AWS CodePipeline integration with CodeBuild](/developer-tools/integrations/snyk-ci-cd-integrations/aws-codepipeline-integration-by-adding-a-snyk-scan-stage)
+* [Azure Pipelines integration](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration)
+* [Bitbucket Pipelines integration](/developer-tools/integrations/snyk-ci-cd-integrations/bitbucket-pipelines-integration-using-a-snyk-pipe/bitbucket-pipelines-integration-how-it-works)
+* [CircleCI integration](/developer-tools/integrations/snyk-ci-cd-integrations/circleci-integration-using-a-snyk-orb)
+* [GitHub Actions integration](/developer-tools/integrations/snyk-ci-cd-integrations/github-actions-for-snyk-setup-and-checking-for-vulnerabilities)
+* [Jenkins integration](/developer-tools/integrations/snyk-ci-cd-integrations/jenkins-plugin-integration-with-snyk)
+* [Maven integration](/developer-tools/integrations/snyk-ci-cd-integrations/github-actions-for-snyk-setup-and-checking-for-vulnerabilities/snyk-maven-action)
+* [TeamCity integration](/developer-tools/integrations/snyk-ci-cd-integrations/teamcity-jetbrains-integration-using-the-snyk-security-plugin)
+* [Terraform Cloud integration for IaC](/developer-tools/integrations/snyk-ci-cd-integrations/terraform-cloud-integration-for-snyk-iac-using-run-tasks/set-up-the-terraform-cloud-integration-for-iac)
+* [Terraform Enterprise integration for IaC](/developer-tools/integrations/snyk-ci-cd-integrations/terraform-enterprise-integration-for-snyk-iac)
+
+For integration with GitLab pipelines, see this [pipeline configuration](https://github.com/snyk-labs/snyk-cicd-integration-examples/blob/master/GitLabCICD/gitlab-npm.yml).
+
+For additional examples of binary and npm integrations for CI/CD, see [GitHub CI/CD examples](https://github.com/snyk-labs/snyk-cicd-integration-examples).
+
+## Support policy
+
+Snyk supports the latest 12 months of CI/CD plugin versions, ensuring functionality and performance. Older versions are considered End-of-Support (EOS) and will not receive bug fixes or troubleshooting.
+
+Snyk provides fixes only in new versions and cannot fix older versions. Customers must upgrade to benefit from improvements.
+
+This policy fosters innovation while optimizing resources.
+
+If you need help, submit a [request](https://support.snyk.io/) to Snyk Support.

@@ -14,7 +14,7 @@ If you are an internal Snyk contributor, such as a PM or SME, request docs with 
 2. The ship-it automation drafts the docs as a draft pull request in [`snyk/user-docs-internal`](https://github.com/snyk/user-docs-internal), the source repository for docs.snyk.io, and replies in the Slack thread with the link.
 3. Review the draft for technical accuracy, and resolve every review comment on the pull request. A technical writer does the final review and merges it.
 
-For a minor update, or if you prefer to write the draft by hand, open a pull request in `snyk/user-docs-internal` instead. Use a branch rather than a fork, to allow GitBook previews, and place pages under `docs/<section>/`. Then run `/ship-it` and add the pull request URL in the **Docs Draft** field.
+For a minor update, or if you prefer to write the draft by hand, open a pull request in `snyk/user-docs-internal` instead. Use a branch rather than a fork, and place public pages under `docs/` (not under `docs/closed-beta/`). Then run `/ship-it` and add the pull request URL in the **Docs Draft** field.
 
 For details on the process, go to the internal [writing user documentation](https://snyksec.atlassian.net/wiki/spaces/Docs/pages/1819541615/Writing+user+documentation) page.
 

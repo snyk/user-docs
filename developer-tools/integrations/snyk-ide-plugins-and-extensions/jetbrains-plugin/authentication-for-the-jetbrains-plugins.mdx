@@ -1,0 +1,113 @@
+---
+title: "Authentication for the JetBrains plugin"
+description: "How to authenticate the Snyk JetBrains plugin, including the supported protocols"
+nav_context: "classic"
+last_reviewed: "2026-10-16"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+import SnykRecommendsOauth20 from "/snippets/snyk-recommends-oauth-2-0.mdx";
+
+<NewNavigationBanner />
+
+## Authentication for the JetBrains plugin
+
+To scan your Projects, you must authenticate with Snyk.
+
+Snyk supports the following protocols for authentication:
+
+* OAuth 2.0 (Recommended)
+* Personal Access Token
+* Snyk API token (Legacy)
+
+<Warning>
+
+Before authenticating, ensure your region is properly set. For more details, see [IDEs URLs](/snyk-data-and-governance/regional-hosting-and-data-residency#ides-urls).
+
+</Warning>
+
+<Frame caption="Authentication methods available in the Snyk plugin in Jetbrains IDEs"><img src="/images/developer-tools/authentication-methods-available-snyk-plugin-jetbrains-ides.png" alt="Authentication methods available in the Snyk plugin in Jetbrains IDEs" /></Frame>
+
+### Steps to authenticate using the OAuth 2.0 protocol {#steps-to-authenticate-using-the-oauth-2.0-protocol}
+
+Follow the next steps to authenticate:
+
+1. After the extension is installed, click the Snyk icon in the navigation bar, then click **Trust project and scan**.
+
+<Frame caption="Snyk icon and connect and trust"><img src="/images/developer-tools/snyk-icon-connect-trust.png" alt="Snyk icon and connect and trust" /></Frame>
+
+2. A new browser window opens, requiring you to log in to your Snyk account.
+3. In the next prompt, the Snyk IDE plugin requests access to act on your behalf. Click **Grant app access**.
+4. When you have authenticated successfully, a confirmation message appears. Close the browser window and return to the IDE.
+
+The analysis starts automatically. The IDE reads and saves the authentication tokens on your local machine.
+
+<Info>
+
+OAuth 2.0 tokens are not static and cannot be copied from the Snyk account page.
+
+</Info>
+
+If you have problems, see [OAuth 2.0 authentication does not work](/developer-tools/integrations/snyk-ide-plugins-and-extensions/troubleshooting-ides/how-to-set-environment-variables-by-operating-system-os-for-ides-and-cli-1).
+
+### Steps to authenticate using your Personal Access Token
+
+<SnykRecommendsOauth20 />
+
+<Warning>
+
+The Personal Access Token (PAT) authentication is progressively rolled out to all Enterprise customers. To check if this feature is available for your Organization at this time, please reach out to your Snyk account team.
+
+</Warning>
+
+To authenticate using the Personal Access token, follow these steps:
+
+1. Navigate to **Settings** > **Tools** > **Snyk**.
+2.  Set the **Authentication Method** to **Use Personal Access Token**.
+
+    <Frame><img src="/images/developer-tools/authentication-methods-available-snyk-plugin-jetbrains-ides.png" alt="Authentication methods available in the JetBrains plugin settings" /></Frame>
+3. Click the **Connect IDE to Snyk** button.
+4. Create your **Personal Access Token**. For details, see the [Authentication for API](/developer-tools/snyk-api/authentication-for-api) page.
+5. Add the token in the **Token** field.
+6. Click **Apply and Close**.
+
+### Steps to authenticate using your Snyk API token
+
+<SnykRecommendsOauth20 />
+
+To authenticate, follow these steps:
+
+1. In the JetBrains plugin, navigate to **Settings** > **Tools** > **Snyk**.
+2.  Set the **Authentication Method** to **API token**.
+
+    <Frame><img src="/images/developer-tools/steps-authenticate-using-snyk-api-token-3.png" alt="Selecting the API token authentication method" /></Frame>
+3. Click the **Connect IDE to Snyk** button.
+4.  Click **Authenticate** in the web browser window that opens.
+
+    <Frame><img src="/images/developer-tools/steps-authenticate-using-snyk-api-token.png" alt="API token field populated after authentication" /></Frame>
+5. The API token is automatically updated in the **API Token field**.
+6. Click **Apply** or **OK**.
+
+The analysis starts automatically.
+
+<Info>
+
+Alternatively, copy the personal API token from your Snyk Web UI instance (default is [https://app.snyk.io](https://app.snyk.io/)). Paste the token in the **API Token** field. For details, see [Obtain and use your Snyk API token](/getting-started-guides/getting-started#obtain-and-use-your-snyk-api-token).
+
+</Info>
+
+### How to switch accounts
+
+To re-authenticate with a different account, follow these steps:
+
+1. In the JetBrains plugin, navigate to **Settings** > **Tools** > **Snyk**.
+2. Clear the value of the **Token** field.
+3. Click **Apply** or **OK**.
+4. When you have logged out, start authentication again from the beginning.
+
+### Requirements for Linux and Unix
+
+When authenticating with Snyk, users have the option to copy the authentication URL to their clipboard.
+
+For Linux and Unix users, this requires the `xclip` or `xsel` utility to be installed.

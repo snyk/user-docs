@@ -1,0 +1,63 @@
+---
+title: "Manage users in a Tenant"
+description: "How to manage members of a Snyk Tenant, available on Enterprise plans"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Manage users in a Tenant
+
+<Info>
+
+**Feature availability**
+
+Tenant functions are available only with Enterprise plans. For more information, see [plans and pricing](https://snyk.io/plans/).
+
+</Info>
+
+Select the name of your Tenant and the **Members** menu option to manage members:
+
+<Frame caption="Members page option in the Tenant menu"><img src="/images/platform-administration/tenant-nav-member.png" alt="Members page option in the Tenant menu" width="201" /></Frame>
+
+### View Tenant members
+
+<Frame caption="Tenant member management list with assigned roles"><img src="/images/platform-administration/tenant-member-list.png" alt="Tenant member management list with assigned roles" /></Frame>
+
+On the Tenant **Members** page, you can see all the users associated with your Tenant, their authentication type, and their Tenant role. The [pre-defined](/platform-administration/user-management/pre-defined-roles#role-types) Tenant roles are:
+
+* **Tenant Admin**: can access all Tenant products and settings. Reserved for Snyk Admins only.
+* **Tenant Viewer:** can see the list of all Tenant users, all the Groups, and all the Organizations of the Tenant.
+* **Tenant Viewer with Evo access**: a Tenant Viewer with full access to the Evo platform.
+* **Tenant Member**: the default role assigned to all users of the Tenant, with a minimal set of Tenant-level permissions.
+* **Tenant Member with Evo access**: a Tenant Member with full access to the Evo platform.
+
+Users with the Tenant Admin or Tenant Viewer roles can navigate the list of users by:
+
+* Reading through the pages of users
+* Searching by full name
+* Filtering the list by role
+
+### Change Tenant roles
+
+<Info>
+
+Only Tenant Admins can change the roles of Tenant users.
+
+</Info>
+
+You can promote a Tenant Member to a Tenant Viewer or Admin by selecting the role dropdown next to the user's name and choosing the appropriate option.
+
+### Delete Tenant Members
+
+<Info>
+
+Only Tenant Admins can delete Tenant users.
+
+</Info>
+
+To delete a member from the Tenant, click the trash icon next to the user.

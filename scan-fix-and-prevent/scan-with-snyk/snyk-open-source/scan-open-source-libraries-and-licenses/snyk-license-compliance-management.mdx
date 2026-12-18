@@ -1,0 +1,78 @@
+---
+title: "Snyk License Compliance Management"
+description: "How Snyk License Compliance Management governs open source license risk"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Snyk License Compliance Management
+
+<Info>
+
+**Feature availability**
+
+Snyk License Compliance Management is available only with Enterprise plans. For more information, see [plans and pricing](https://snyk.io/plans/).
+
+</Info>
+
+You can check compliance for open-source licenses in your code using Snyk License Compliance Management.
+
+The Snyk Default License Policy defines how Snyk identifies potential license issues in the open-source packages your Projects are using. This policy applies to all Organizations created in your Group.
+
+### Prerequisites for using Snyk License Compliance Management
+
+Before checking license compliance with Snyk License Compliance Management, ensure you:
+
+* Are part of a Snyk [paid plan](https://snyk.io/plans/).
+* Have integrated and imported your Projects. See [Getting started](/getting-started-guides/getting-started).
+
+### Define license policies
+
+To take effective action based on license issues, you need to define policies that specify these actions for each license type. Policies provide a way to capture different requirements within an Organization based on factors such as line of business. Work with your legal team to create policies tailored to your company.
+
+To open your Snyk Group License policy, navigate to the **Policies** menu option in your Group.
+
+#### Create policy rules
+
+Each policy contains rules detailing which licenses are acceptable and which are forbidden for use, together with a severity level that indicates how severe the license violation is.
+
+You can create and edit multiple license policies for Organizations. For details, see [Create a license policy and rules](/scan-fix-and-prevent/prevent/policies/license-policies/create-a-license-policy-and-rules).
+
+### View compliance issues
+
+Snyk’s [Git-based integrations ](/developer-tools/integrations/scm-integrations/organization-level-integrations)support license scanning as part of the regular workflow. During scanning, license issues appear as a filterable list in the **Issues** tab.
+
+<div style={{ textAlign: "left" }}><Frame caption="Issues overview with the &quot;License issues&quot; filter applied"><img src="/images/scan-fix-and-prevent/os-issues-overview-with-license-issues-filter.png" alt="Issues overview with the &#x22;License issues&#x22; filter applied" /></Frame></div>
+
+The example below shows a high-severity issue under the GPL-2.0 license, with accompanying instructions as defined in the license's policies.
+
+You can also view license issues using the Snyk CLI tool after running `snyk test`:
+
+<Frame caption="License issue overview in Snyk CLI"><img src="/images/scan-fix-and-prevent/image2-1.png" alt="License issue overview in Snyk CLI." /></Frame>
+
+#### View all license information
+
+You can view and share detailed lists of licenses being used by all Projects in your Organization and see a report that lists all the open-source components and licenses.
+
+#### View license dependencies
+
+Snyk shows license issues in both your direct and transitive dependencies in the **Dependencies** tab:
+
+<Frame caption="Dependencies overview within a dependency project"><img src="/images/scan-fix-and-prevent/project_dependencies_licenses.png" alt="Dependencies overview within a dependency project" /></Frame>
+
+Click the tree icon to view a full dependency tree. This shows the dependency that introduced the license issue:
+
+<div style={{ textAlign: "left" }}><Frame caption="Dependencies overview - tree view"><img src="/images/scan-fix-and-prevent/project_dependencies_dependency_tree.png" alt="Dependencies overview - tree view" /></Frame></div>
+
+### Resolve license issues
+
+You can now take action to resolve the license issues identified during the scan, to help you build and deploy your application without outstanding licensing issues.
+
+The actions you take depend on the license conditions and on your policies. For example, if a license violation has surfaced, this issue can be mitigated by either approaching your legal team or by replacing the dependency that added the violation.
+
+Alternatively, you may want to ignore the issue. For details, see [ignore issues](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/ignore-issues).

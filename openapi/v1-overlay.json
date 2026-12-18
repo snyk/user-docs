@@ -1,0 +1,257 @@
+{
+  "overlay": "1.1.0",
+  "info": {
+    "title": "Snyk v1 API docs adjustments",
+    "version": "1.0.0"
+  },
+  "actions": [
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'Snapshots')].tags",
+      "remove": true
+    },
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'Snapshots')]",
+      "update": {
+        "tags": [
+          "Snapshots (v1)"
+        ]
+      }
+    },
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'Ignores')].tags",
+      "remove": true
+    },
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'Ignores')]",
+      "update": {
+        "tags": [
+          "Ignores (v1)"
+        ]
+      }
+    },
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'Jira')].tags",
+      "remove": true
+    },
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'Jira')]",
+      "update": {
+        "tags": [
+          "Jira (v1)"
+        ]
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Users')].tags[0]",
+      "update": "Users (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Groups')].tags[0]",
+      "update": "Groups (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Organizations')].tags[0]",
+      "update": "Organizations (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Integrations')].tags[0]",
+      "update": "Integrations (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Import Projects')].tags[0]",
+      "update": "Import Projects (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Projects')].tags[0]",
+      "update": "Projects (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Dependencies')].tags[0]",
+      "update": "Dependencies (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Licenses')].tags[0]",
+      "update": "Licenses (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Entitlements')].tags[0]",
+      "update": "Entitlements (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Test')].tags[0]",
+      "update": "Test (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Monitor')].tags[0]",
+      "update": "Monitor (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Reporting API')].tags[0]",
+      "update": "Reporting API (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Webhooks')].tags[0]",
+      "update": "Webhooks (v1)"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Users (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Groups (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Organizations (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>\n\n<Info>\n\nCode Consistent Ignores, used in org-level policies, are only available in the REST API.\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Integrations (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Import Projects (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>\n\nYou can use this API to import projects into Snyk. Projects imported can be Git repositories, Docker images, containers, configuration files, and much more. See the [Projects and Targets documentation](/scan-fix-and-prevent/scan-with-snyk/snyk-projects#target) for more information. A typical import would start with requesting a target to be processed and then polling the Import Job API for more details on completion of an import and the resulting Snyk Projects."
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Projects (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>\n\n**Note:** For a list of Project types, see [Project type responses from the API](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-type-responses-from-the-api)."
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Dependencies (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>\n\nDependencies are packages or modules that your Projects depend on.\n\nThe rate limit is up to **150 requests per minute, per user**."
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Licenses (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>\n\n**Note:** When you import or update Projects, changes will be reflected in the endpoint results after a one-hour delay."
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Entitlements (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Test (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Monitor (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Reporting API (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>\n\n<Warning>\n\nThe endpoints in this category support only Snyk legacy reporting, not the latest release. They are not available in regions such as single-tenant or multi-tenant US02, EU, and AU; instead use the [Issues REST API](/developer-tools/snyk-api/reference/issues/get-issues-by-group-id).\n\n</Warning>\n\nUsing the Reporting API, you can find answers to questions like how many issues your Organization has, or how many tests have been conducted in a given time period.\n\nThe rate limit is up to **70 requests per minute, per user**. All requests above the limit will get a response with the status code `429 - Too many requests` until requests stop for the duration of the rate-limiting interval (one minute)."
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Webhooks (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>\n\n<Warning>\n\nThe Webhooks API is in beta. While the API is in beta, Snyk may change the API and the structure of webhook payloads at any time, without notice. During this beta, Webhooks are available only in the Snyk US-01, US-02, EU-01, and AU-01 regions.\n\n</Warning>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Snapshots (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Ignores (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Jira (v1)')]",
+      "update": {
+        "x-mint": {
+          "content": "<Info>\n\nThis document uses the v1 API, which will eventually be deprecated, as further Snyk developments are now focused on the REST API. For more details, see the [v1 API](/developer-tools/snyk-api/v1-api).\n\n</Info>"
+        }
+      }
+    },
+    {
+      "target": "$.paths['/test/npm'].post",
+      "update": {
+        "x-mint": {
+          "href": "/developer-tools/snyk-api/reference/test-v1/test-packagejson-package-lockjson-file"
+        }
+      }
+    },
+    {
+      "target": "$.paths['/test/golangdep'].post",
+      "update": {
+        "x-mint": {
+          "href": "/developer-tools/snyk-api/reference/test-v1/test-gopkgtoml-gopkglock-file"
+        }
+      }
+    },
+    {
+      "target": "$.paths['/test/yarn'].post",
+      "update": {
+        "x-mint": {
+          "href": "/developer-tools/snyk-api/reference/test-v1/test-packagejson-yarnlock-file"
+        }
+      }
+    },
+    {
+      "target": "$.paths['/test/composer'].post",
+      "update": {
+        "x-mint": {
+          "href": "/developer-tools/snyk-api/reference/test-v1/test-composerjson-composerlock-file"
+        }
+      }
+    }
+  ]
+}

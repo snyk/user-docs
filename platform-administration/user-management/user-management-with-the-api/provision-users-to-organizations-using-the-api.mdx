@@ -1,0 +1,123 @@
+---
+title: "Provision users to Organizations using the API"
+description: "How to provision SSO users to Snyk Organizations and grant permissions before they log in, using the API"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Provision users to Organizations using the API
+
+The Provision user endpoints allow you to organize and grant permissions to your single sign-on users before the users log in to the Snyk platform. The endpoints are [Provision a user to the organizaton](/developer-tools/snyk-api/reference/organizations-v1/provision-a-user-to-the-organization), [List pending user provisions](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to), and [Delete pending user provision](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to).
+
+Provisioned users do not need to accept invites. When provisioned users first log in to Snyk, they will have all their permissions. You can use the endpoint [Provision a user to the organization](/developer-tools/snyk-api/reference/organizations-v1/provision-a-user-to-the-organization) to add users to Organizations at scale before their first login.
+
+### Prerequisites for provisioning users using the API
+
+<Info>
+
+The API does not support using service accounts as the inviting user or provisioned user.
+
+</Info>
+
+* The user being provisioned must not already exist in the Snyk system.
+* The inviting user must call the API using a personal token.
+* The Snyk Group to which the Organizations belong should have [Single Sign On (SSO) configured](/platform-administration/user-management/single-sign-on-sso-for-authentication-to-snyk).
+* Both the inviting user and the provisioned user must log in using SSO.
+* The inviting user should have the permission `Provision Users` to invoke these calls. All Group and Org Admins, by default, have this permission.
+
+<Frame caption="Enable Provision Users permission"><img src="/images/platform-administration/enable-provision-users-permission.png" alt="Enable Provision Users permission" /></Frame>
+
+### How to use the Provision user API
+
+The following explains how to use the Provision user endpoints. For more information, see the API documentation for the endpoints: [Provision a user to the organizaton](/developer-tools/snyk-api/reference/organizations-v1/provision-a-user-to-the-organization), [List pending user provisions](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to), and [Delete pending user provision](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to).
+
+#### Provision a user to the Organization
+
+You can use the endpoint [Provision a user to the organizaton](/developer-tools/snyk-api/reference/organizations-v1/provision-a-user-to-the-organization) to provision a user to the specified Organization with a role. When a user first logs into Snyk, the user is automatically assigned the permissions as defined in the role.
+
+**`POST`** `https://api.snyk.io/v1/org/orgId/provision`
+
+**Request model:**
+
+`{`
+
+`"email": "test@example.com",`
+
+`"rolePublicId": "",`
+
+`"role": "ADMIN"`
+
+`}`
+
+**Response model:**
+
+`{`
+
+`"email": "test@example.com",`
+
+`"rolePublicId": "",`
+
+`"role": "ADMIN",`
+
+`"created": Date`
+
+`}`
+
+<Info>
+
+Enterprise plan users can define their own customized [member roles](/platform-administration/user-management/user-role-management) and can use the`rolePublicId` for assignment.\
+\
+You can use either `role` or `rolePublicId` but not both in the same call.
+
+</Info>
+
+#### List pending user provisions
+
+The endpont [List pending user provisions](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to) returns pending provisioned users in the response.
+
+**`GET`** `https://api.snyk.io/v1/org/orgId/provision`
+
+**Response model:**
+
+`[`
+
+`....`
+
+`{`
+
+`"email": "test@example.com",`
+
+`"rolePublicId": "",`
+
+`"role": "ADMIN",`
+
+`"created": Date`
+
+`},`
+
+`....`
+
+`]`
+
+#### Delete pending user provision
+
+Use the endpoint [Delete pending user provision](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to) to remove a pending provision request.
+
+**`DELETE`** `https://api.snyk.io/v1/org/orgId/provision`
+
+Query parameters
+
+* email (string) - The email of the user.
+
+**Response model:**
+
+`{`
+
+`"ok": true`
+
+`}`

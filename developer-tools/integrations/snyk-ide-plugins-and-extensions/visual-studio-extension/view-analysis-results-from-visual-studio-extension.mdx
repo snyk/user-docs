@@ -1,0 +1,67 @@
+---
+title: "View analysis results from Visual Studio extension"
+description: "How to view and filter Snyk vulnerabilities in the Visual Studio extension"
+nav_context: "classic"
+last_reviewed: "2026-08-04"
+last_reviewed_source: "focused-edit"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## View analysis results from Visual Studio extension
+
+### Issues display in the Visual Studio extension
+
+You can filter vulnerabilities by name or by severity.
+
+Filter by name by typing the name of the vulnerability in the search bar.
+
+<Frame caption="Filter by name"><img src="/images/developer-tools/readme_image_3_2_1.png" alt="Filter by name" /></Frame>
+
+Filter by severity by selecting one or more of the severities when you open the search bar filter.
+
+<Frame caption="Filter by severity"><img src="/images/developer-tools/readme_image_3_2_2.png" alt="Filter by severity" /></Frame>
+
+Users can configure the Snyk extension using the **Solution settings** in the **Options**.
+
+<Frame caption="Add the -d parameter in the Solution settings"><img src="/images/developer-tools/add-parameter-solution-settings.png" alt="Add the -d parameter in the Solution settings" /></Frame>
+
+### Net new Issues versus all issues
+
+For Projects using Git repositories or when you specify a reference folder, Snyk can filter the displayed issues to show only issues introduced in the working branch.
+
+This functionality reduces noise and allows you to focus only on current changes. This helps prevent issues early, thus unblocking your CI/CD pipeline and speeding up your deliveries.
+
+The logic uses your local Git repository or any folder to compare the current findings with those in a base branch or reference folder. Net new issues scanning (delta scanning) shows you the difference between the two branches or folders, highlighting only the new issues.
+
+In version 2.1.0 and later, you can choose **any folder** as your base for scanning.
+
+To apply the filter and only see the new issues, use the **total/new** toggle in the summary panel.
+
+<div style={{ textAlign: "center" }}><Frame caption="Toggle in summary panel to show the total number of issuesand the number of issues in the checked out branch or current folder"><img src="/images/developer-tools/toggle-summary-panel-show-total-number-issues-number-issues.png" alt="Toggle in summary panel to show the total number of issuesand the number of issues in the checked out branch or current folder" width="375" /></Frame></div>
+
+You can also enable net new issues feature in the [scan settings](/developer-tools/integrations/snyk-ide-plugins-and-extensions/visual-studio-extension/visual-studio-extension-configuration-environment-variables-and-proxy#scan-configuration) for the Visual Studio extension.
+
+For newly created feature branches, there will be no reported issues. That is an intended state that developers would aim for, as shown in the screen image that follows:
+
+<Frame caption="Successful state, no net new issiues found"><img src="/images/developer-tools/successful-state-net-new-issiues-found.png" alt="Successful state, no net new issiues found" width="481" /></Frame>
+
+### Changing the base branch
+
+The base branch is usually determined automatically for each Git repository.
+
+You can change the base branch or base folder by following these steps, as illustrated in the screen image that follows:
+
+1. Toggle the total/new filter in the summary panel
+2. Click on the top-level node in the Issues tree to change the branch or directory.
+3. Use the dropdown selection to choose any branch or reference folder.
+
+<Frame caption="Change the reference branch or reference directory for calculation of new new issues."><img src="/images/developer-tools/change-reference-branch-reference-directory-calculation-new.png" alt="Change the reference branch or reference directory for calculation of new new issues." /></Frame>
+
+<Info>
+
+To use Ignore Approval Workflow with Visual Studio, follow the steps in [View analysis results from Visual Studio Code extension](/developer-tools/integrations/snyk-ide-plugins-and-extensions/visual-studio-code-extension/view-analysis-results-from-visual-studio-code-extension).
+
+</Info>

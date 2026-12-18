@@ -1,0 +1,33 @@
+---
+title: "Universal Broker workflow diagrams"
+description: "Workflow diagrams showing the steps the snyk-broker-config tool automates for the Universal Broker"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Universal Broker workflow diagrams
+
+The following workflow diagrams illustrate the steps that are implemented in the `snyk broker config` tool when you use the commands to automate. The same workflows are implemented when you use the API.
+
+### Create a deployment workflow
+
+You start the workflow and choose to use an existing deployment or create a new one. The deployment is then created.
+
+<Frame caption="Use or create a new deployment"><img src="/images/platform-administration/create-deployment-workflow.png" alt="Use or create a new deployment" width="375" /></Frame>
+
+### Create connection workflow
+
+You start the workflow and select a deployment. You create a new connection for that deployment, selecting a connection type and entering the required parameters. You can use an existing or create a new credentials reference. The connection is then created.
+
+<Frame caption="Create a connection"><img src="/images/platform-administration/create-connecton-workflow.png" alt="Create a connection" width="563" /></Frame>
+
+### Integrate connection workflow
+
+You start the workflow and select a deployment. You select an existing connection to integrate with an Organization and enter the Org ID for that Organization. The connection is then integrated with the Organization by Org ID. The connection is ready.
+
+<Frame caption="Integrate a connection with an Organizaton"><img src="/images/platform-administration/integrate-connection-workflow.png" alt="Integrate a connection with an Organizaton" width="375" /></Frame>

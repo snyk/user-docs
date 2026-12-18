@@ -1,0 +1,17 @@
+---
+title: "OAuth2 API"
+description: "The Snyk OAuth2 API for Snyk Apps, compliant with RFC 6749"
+nav_context: "agnostic"
+last_reviewed: "2026-05-15"
+last_reviewed_source: "bulk-sync"
+---
+
+Snyk provides an OAuth2 API, primarily for use with [Snyk Apps](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis). It complies with RFC 6749.
+
+Most endpoints are served from the Snyk API subdomain (for example, https://api.snyk.io), with the one exception being `/oauth2/authorize` which is served on the main app subdomain (for example, https://app.snyk.io).
+
+* <span id="get-oauth2-authorize" />[Initiate the authorization code flow](/developer-tools/snyk-api/oauth2-api/get-oauth2-authorize) `GET /oauth2/authorize`
+
+* <span id="post-token" />[Request an access token](/developer-tools/snyk-api/oauth2-api/post-token) `POST /token`
+
+* <span id="post-revoke" />[Revoke refresh token](/developer-tools/snyk-api/oauth2-api/post-revoke) `POST /revoke`

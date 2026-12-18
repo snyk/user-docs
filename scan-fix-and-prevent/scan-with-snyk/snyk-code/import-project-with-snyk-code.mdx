@@ -1,0 +1,40 @@
+---
+title: "Import Project with Snyk Code"
+description: "How to import a Project to scan with Snyk Code"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Import Project with Snyk Code
+
+Imported Projects are organized under Target folders on the Projects page, named after the Git repository account and specific repository. See [Import a Project to scan and identify issues](/getting-started-guides/getting-started#import-a-project-to-scan-and-identify-issues).
+
+Configure the test frequency by navigating to **Code Analysis Project** > **Settings**. See [Snyk Code Analysis test frequency settings](/scan-fix-and-prevent/scan-with-snyk/snyk-projects#test-frequency-settings).
+
+To do a manual test on your repository, you can use the [Retest now option](/scan-fix-and-prevent/scan-with-snyk/snyk-code/manage-code-vulnerabilities#retesting-code-repository).
+
+### Re-import repository to Snyk
+
+If you want to test repositories already imported to Snyk before the [Snyk Code option was enabled](/scan-fix-and-prevent/scan-with-snyk/snyk-code/configure-snyk-code#enable-snyk-code-in-snyk-web-ui), you need to re-import them (see [Snyk Code conditions](/scan-fix-and-prevent/scan-with-snyk/snyk-code/configure-snyk-code#conditions)).
+
+1. Log in to the Snyk Web UI and select your [Group and Organization](/platform-administration/snyk-hierarchy/groups-and-organizations).
+2. Navigate to **Projects** > **Add projects**.
+3. In the **Enable Snyk Code** section, change the setting to **Enabled**.
+4. Select the Git repository containing the repositories you want to re-import.
+5. On the **Personal and Organization repositories** page, select the repositories you want to re-import to Snyk. Repositories that have already been imported are indicated with a checkmark.
+6. Select **Add selected repositories** to re-import the selected repositories.
+
+Your selected repositories are re-imported to Snyk. During the re-import process, Snyk Code analyzes these repositories, and a Code analysis Project is added to each repository, containing the results of the Snyk Code test.
+
+<Frame caption="Re-test repositories"><img src="/images/scan-fix-and-prevent/project-import-repository.png" alt="Re-test repositories." width="563" /></Frame>
+
+### What's next? {#whats-next}
+
+* [How importing repositories work](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/import-project-repository#how-importing-repositories-works)
+* [Exclude directories and files from the import process](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import)
+* [Remove imported repository](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/import-project-repository/remove-imported-repository-from-a-project)
