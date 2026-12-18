@@ -1,0 +1,76 @@
+---
+title: "Entra ID Enterprise application setup"
+description: "How to set up an Entra ID (formerly Azure AD) Enterprise Application and connect it to Snyk for SSO"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Entra ID Enterprise application setup
+
+This example shows setting up an Entra ID (formerly Azure AD) Enterprise Application and connecting this to Snyk to facilitate SSO. To configure your Azure Enterprise Application to use SSO with Snyk, first obtain an entity ID and a reply URL (Assertion Consumer Service URL) from Snyk.
+
+You need the Group Admin role on a Snyk Enterprise plan, self-serve SSO turned on for your Group, and permissions in Entra ID to create an Enterprise application. To turn on self-serve SSO, contact your Snyk account team or [Snyk Support](https://support.snyk.io). Self-serve SSO does not support [custom role mapping](/platform-administration/user-management/single-sign-on-sso-for-authentication-to-snyk/custom-mapping).
+
+1.  From the dropdown at the top left select **GROUP OVERVIEW** and then the cog icon (top right corner) to get to your group settings.
+
+    <Frame caption="Select group overview"><img src="/images/platform-administration/select-group-overview.png" alt="Select group overview" /></Frame>
+2.  Click on **SSO** and copy the values under **Entity ID** and **ACS URL** or leave the browser tab open for easy access.
+
+    <Frame caption="Group Settings: SSO"><img src="/images/platform-administration/group-settings-sso.png" alt="Group Settings: SSO" /></Frame>
+3.  Navigate to Azure and open Entra ID.
+
+    <Frame caption="Entra ID Default Directory"><img src="/images/platform-administration/entra-id-default-directory.png" alt="Entra ID Default Directory" /></Frame>
+4.  Click **Add** then **Enterprise application**.
+
+    <Frame caption="Add Enterprise application"><img src="/images/platform-administration/add-enterprise-application.png" alt="Add Enterprise application" /></Frame>
+5.  Choose **Create your own application**.
+
+    <Frame caption="Create your own application"><img src="/images/platform-administration/create-own-application.png" alt="Create your own application" /></Frame>
+6.  Name the application appropriately, for example, **Snyk-SSO**, making sure that **Integrate any other application you don't find in the gallery (Non-gallery)** is selected and then click **Create**.
+
+    <Frame caption="Application name and integration"><img src="/images/platform-administration/application-name-integration.png" alt="Application name and integration" /></Frame>
+7.  For the new app, select **Set up single sign on** and **Get started**.
+
+    <Frame caption="Set up single sign-on, Get started"><img src="/images/platform-administration/set-single-sign-get-started.png" alt="Set up single sign-on, Get started" /></Frame>
+8.  Select **SAML** as the SSO method.
+
+    <Frame caption="Select SAML"><img src="/images/platform-administration/select-saml.png" alt="Select SAML" /></Frame>
+9.  Click **Edit** under **Basic SAML configuration**.
+
+    <Frame caption="Edit basic SAML configuration"><img src="/images/platform-administration/edit-basic-saml-configuration.png" alt="Edit basic SAML configuration" /></Frame>
+10. Add the Identity (Entity ID) and reply URL (Assertion Consumer Service URL) you obtained from Snyk and click **Save**; then close the edit window.
+
+    <Frame caption="Entity ID and Assertion Consumer Service URL"><img src="/images/platform-administration/entity-id-assertion-consumer-service-url.png" alt="Entity ID and Assertion Consumer Service URL" /></Frame>
+11. Scroll to find the login URL needed to finish the configuration in Snyk. Copy it and paste it into the SSO settings in the Snyk portal.
+
+    <Frame caption="Login URL"><img src="/images/platform-administration/login-url.png" alt="Login URL" /></Frame>
+
+    <Frame caption="Sign in URL in Snyk portal"><img src="/images/platform-administration/sign-url-snyk-portal.png" alt="Sign in URL in Snyk portal" /></Frame>
+12. Return to Entra ID and click **Download** next to **Certificate (Base64)**.
+
+    <Frame caption="Download SAML Certificate (Base 64)"><img src="/images/platform-administration/download-saml-certificate-base-64.png" alt="Download SAML Certificate (Base 64)" /></Frame>
+13. Open the downloaded certificate in your preferred text editor, copy the text and paste it into the Snyk **X509 signing certificate** field, and add the relevant domains that are supported by this SSO connection.\
+    Finally, verify if an **IdP-initiated workflow** should be enabled and then click **Create Auth0 connection** if you are creating a completely new connection or **Save changes** if you are editing an existing connection.
+
+    <Frame caption="Enter certificate and domains supported, set connection"><img src="/images/platform-administration/enter-certificate-domains-supported-set-connection.png" alt="Enter certificate and domains supported, set connection" /></Frame>
+14. Decide how new users should be treated when signing in and choose the option you would like to use: **Group member**, **Org collaborator**, or **Org admin**. Finally, modify the **profile attributes** if your settings in Azure deviate from the default; then click **Save changes** and verify you can log in, either with the direct URL at the top of step 3 or by going to the [generic SSO login](https://app.snyk.io/login/sso).\
+    \
+    If you are not receiving profile values as expected, you may need to add email, name, and username as additional claims within Azure SSO settings and then map those accordingly in the Snyk SSO **Profile attributes** section.
+
+    <Frame caption="Azure claim settings"><img src="/images/platform-administration/claim1.png" alt="Azure claim settings" /></Frame>
+
+    <Frame caption="Profile attributes section"><img src="/images/platform-administration/profile-attributes-section.png" alt="Profile attributes section" /></Frame>
+
+The connection works when a user in your Entra ID directory logs in through the direct URL at the top of **Step 3** on the Snyk SSO settings page, or through the [generic SSO login](https://app.snyk.io/login/sso), the name and email address Snyk records for that user match the values Entra ID sends, and the user has the role you chose for new users.
+
+If you wish to add signature verification of the incoming Snyk request:
+
+1. Download the **Signing certificate** at step 1 of the Snyk SSO settings.
+2. Use the following openssl command to convert it to .cer-format `openssl x509 -outform DER -in snyk.pem -out snyk.cer`
+3. At the bottom of the **SAML Certificates** settings of your SSO app in Active Directory, click **Edit** next to **Verification certificates.**
+4. Check **Require verification certificates** and upload the certificate from the output of the above openssl command and click **Save**.

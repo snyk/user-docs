@@ -1,0 +1,42 @@
+---
+title: "Example: setting up custom mapping for Ping Identity"
+description: "Example of configuring Snyk custom mapping of roles for Ping Identity using legacy custom mapping"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Example: setting up custom mapping for Ping Identity
+
+This page explains how to configure the custom mapping of roles for Ping Identity using [Legacy custom mapping](/platform-administration/user-management/single-sign-on-sso-for-authentication-to-snyk/custom-mapping/legacy-custom-mapping).
+
+<Info>
+
+This guide assumes your Ping Identity application is configured and functional.
+
+</Info>
+
+<Info>
+
+Any step on the Snyk side in setting up the Enterprise application must be performed by your Snyk contact, as self-serve SSO does not accommodate custom mapping.
+
+</Info>
+
+1.  In your application configuration, select **Attribute mappings** and click the pencil to edit the attributes.
+
+    <Frame caption="Edit mapping attributes"><img src="/images/platform-administration/edit-attribue-mappings.png" alt="Edit mapping attributes" /></Frame>
+2.  Select **+Add** and enter the following attribute, then save the change,\
+    **roles**: `Group Names`\\
+
+    <Frame caption="Add roles array"><img src="/images/platform-administration/add-roles-array.png" alt="Add roles array" /></Frame>
+3.  In the left menu, select **Identities/Groups** and add the Snyk Groups needed following the syntax explained on the [Custom mapping](/platform-administration/user-management/single-sign-on-sso-for-authentication-to-snyk/custom-mapping) page.
+
+    <Frame caption="Adding an example Group"><img src="/images/platform-administration/adding-example-group.png" alt="Adding an example Group" /></Frame>
+4. If you do not select a **Population** at the bottom of the previous screen, assign the Group to the users who take part in the role assignment in Snyk. If you select a **Population**, all users in that population inherit the permissions of the assigned Snyk role.
+5. To finalize the process, ask your Snyk contact to validate that the SAML payload contains the role array and to turn on the custom mapping feature.
+
+Custom mapping is not active until Snyk turns it on for your Group. After Snyk confirms it is active, the mapping works when a user in a mapped Ping Identity group logs in and receives the Snyk role named in that group, at the scope and target the assertion names.

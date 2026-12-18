@@ -1,0 +1,60 @@
+---
+title: "Google Workspace setup"
+description: "How to set up a Google Workspace SAML application and connect it to Snyk for SSO"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Google Workspace setup
+
+This example shows setting up an Google Workspace SAML application and connecting it to Snyk to facilitate SSO.
+
+For details in addition to the information provided on this page, see [Set up your own custom SAML app](https://support.google.com/a/answer/6087519).
+
+You need the Group Admin role on a Snyk Enterprise plan, self-serve SSO turned on for your Group, and administrator access to the Google Workspace admin console. To turn on self-serve SSO, contact your Snyk account team or [Snyk Support](https://support.snyk.io). Self-serve SSO does not support [custom role mapping](/platform-administration/user-management/single-sign-on-sso-for-authentication-to-snyk/custom-mapping).
+
+Start by logging into the Google Workspace [admin area](https://admin.google.com).
+
+1.  Go to **Apps** and then click **Web and mobile apps**.
+
+    <Frame caption="Open Web and Mobile apps"><img src="/images/platform-administration/open-web-mobile-apps.png" alt="Open Web and Mobile apps" /></Frame>
+2.  Click on **Add app** and choose **Add custom SAML app**.
+
+    <Frame caption="Add new custom SAML app"><img src="/images/platform-administration/add-new-custom-saml-app.png" alt="Add new custom SAML app" /></Frame>
+3.  Name your application appropriately and click **Continue**.
+
+    <Frame caption="Name the SAML app"><img src="/images/platform-administration/name-saml-app.png" alt="Name the SAML app" /></Frame>
+4.  Download the certificate and open it in your preferred text editor.
+
+    <Frame caption="Download signing certificate"><img src="/images/platform-administration/download-signing-certificate-2.png" alt="Download signing certificate" /></Frame>
+5.  Navigate to the Snyk portal, login and from the drop down at the top left select **GROUP OVERVIEW** and then the cog wheel (top right corner) to get to your group settings.
+
+    <Frame caption="Open group view in Snyk"><img src="/images/platform-administration/select-group-overview.png" alt="Open group view in Snyk" /></Frame>
+6.  Click on **SSO**, scroll down to step 2, and paste the Google SSO URL from step 4 into **Sign in URL** and the certificate in your text editor into **X509 signing certificate**.\
+    Add the domain name(s) you are configuring this connection for in **Email domains and subdomains that need SSO access**.\
+    Verify if an **IdP-initiated workflow** should be enabled and then save your modifications
+
+    <Frame caption="Enter details from Google Workspace"><img src="/images/platform-administration/enter-details-google-workspace.png" alt="Enter details from Google Workspace" /></Frame>
+7.  Scroll up to step 1 and copy the **Entity ID** and **ACS URL**.
+
+    <Frame caption="Copy details from Snyk"><img src="/images/platform-administration/copy-details-snyk.png" alt="Copy details from Snyk" /></Frame>
+8.  Go back to the Google admin portal , click **Continue,** and paste those two values into their respective fields. Then tick **Signed response**.
+
+    <Frame caption="Enter details from Snyk in Google"><img src="/images/platform-administration/enter-details-snyk-google.png" alt="Enter details from Snyk in Google" /></Frame>
+9.  Click **Continue**, add an app attribute named email tied to the **Primary Email**, and save the configuration.
+
+    <Frame caption="Add email attribute"><img src="/images/platform-administration/add-email-attribute.png" alt="Add email attribute" /></Frame>
+10. Enable access to your app for your users by clicking **User Access**, tick **On for everyone**, and **Save**. Modify organizational access as needed.
+
+    <Frame caption="Enable SSO app for the organization"><img src="/images/platform-administration/enable-sso-app-organization.png" alt="Enable SSO app for the organization" /></Frame>
+11. Finalize the setup by going back to the Snyk portal and decide how new users should be processed when signing in. Choose the option you would like to use: **Group member**, **Org collaborator**, or **Org admin**.
+12. Then add the previously created **email** app attribute to both **Email** and **Username** and save the configuration. To populate the full name, configure a custom attribute in Google Workspace.
+
+    <Frame caption="Tie together attributes from Google to Snyk"><img src="/images/platform-administration/tie-together-attributes-google-snyk.png" alt="Tie together attributes from Google to Snyk" /></Frame>
+
+The connection works when a user in your Google Workspace directory logs in through the direct URL at the top of **Step 3** on the Snyk SSO settings page, or through the [generic SSO login](https://app.snyk.io/login/sso), and the email address and username Snyk records for that user match the values Google Workspace sends.

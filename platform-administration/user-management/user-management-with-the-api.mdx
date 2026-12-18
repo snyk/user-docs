@@ -1,0 +1,22 @@
+---
+title: "User management with the API"
+description: "How to manage Snyk users through the Snyk API, available on Enterprise plans"
+nav_context: "agnostic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+<Info>
+
+**Feature availability**
+
+The Snyk API is available only with Enterprise plans. For more information, see [plans and pricing](https://snyk.io/plans/).
+
+</Info>
+
+You can manage users through the Snyk Web UI and Snyk API. You can also [manage service accounts](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api) using the API.
+
+* You can use the [provisioning endpoints ](/platform-administration/user-management/user-management-with-the-api/provision-users-to-organizations-using-the-api)to organize and grant permissions under a specified role for SSO users before initial log-on.
+* You must use the API to [update member roles](/platform-administration/user-management/user-management-with-the-api/update-member-roles-using-the-api).
+* You can [remove users from Groups and Organizations](/platform-administration/user-management/user-management-with-the-api/remove-members-from-groups-and-orgs-using-the-api) programmatically using the member endpoints.
+* You can retrieve [audit logs](/platform-administration/user-management/user-management-with-the-api/retrieve-audit-logs-of-user-initiated-activity-by-api-for-an-org-or-group) for the past 90 days using the Group-level audit logs endpoint to monitor user activity.
