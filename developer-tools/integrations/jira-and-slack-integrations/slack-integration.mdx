@@ -1,0 +1,49 @@
+---
+title: "Slack integration"
+description: "How to set up the Snyk Slack integration, with the Slack App recommended"
+nav_context: "classic"
+last_reviewed: "2026-08-03"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+<Warning>
+
+Snyk recommends that all customers use the [Slack App](/developer-tools/integrations/jira-and-slack-integrations/slack-app), as the Slack integration is outdated.
+
+</Warning>
+
+You can set up Slack to receive Snyk’s alerts about new vulnerabilities that affect your Projects and new upgrades or patches that have become available.
+
+<Info>
+
+Vulnerabilities detected on initial import of projects are not sent to Slack immediately.
+
+</Info>
+
+## Slack notification types
+
+You can get the following alerts in Slack:
+
+A newly disclosed vulnerability:
+
+<Frame caption="Newly disclosed vulnerability notification"><img src="/images/developer-tools/newly-disclosed-vulnerability-notification.png" alt="Newly disclosed vulnerability notification" /></Frame>
+
+A new upgrade or patch is available for a vulnerability that you previously ignored or patched.
+
+## Set up the Slack integration
+
+To set up the integration, you must generate a Slack webhook. You can do this either through the [Incoming WebHooks app](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks) or by [creating your own Slack app](https://api.slack.com/incoming-webhooks).
+
+Once you have generated your Slack Webhook URL, go to your **Manage Organization** settings and enter the URL.
+
+<Frame caption="Enter URL of the Slack webhook"><img src="/images/developer-tools/enter-url-slack-webhook.png" alt="Enter URL of the Slack webhook" /></Frame>
+
+<Info>
+
+Only webhooks created with Slack Apps are supported; webhooks created with Slack Workflows are not supported.
+
+</Info>

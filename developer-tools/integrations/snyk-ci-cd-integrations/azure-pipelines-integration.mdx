@@ -1,0 +1,35 @@
+---
+title: "Azure Pipelines integration using the Snyk Security Scan task"
+description: "How to add security scanning to Azure Pipelines with the Snyk Security Scan task"
+nav_context: "agnostic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+Snyk enables security across the Microsoft Azure ecosystem, including Azure Pipelines, by automatically finding and fixing application and container vulnerabilities.
+
+The Snyk Security Scan task is available for all languages supported by Snyk and Azure DevOps.
+
+<Info>
+
+The Snyk Security Scan task supports Snyk Open Source, Snyk Container, and Snyk Code. If you plan to include other products in your pipeline, use the [Snyk CLI](/developer-tools/snyk-cli/overview).
+
+</Info>
+
+Ready-to-use tasks for Azure Pipelines can be inserted quickly and directly from the Azure interface, enabling you to customize and automate your pipelines with no extra coding. Among the tasks included is the Snyk task.
+
+You can include the Snyk task in your pipeline to test for security vulnerabilities and open-source license issues as part of your routine work. In this way, you can test and monitor your application dependencies and container images for security vulnerabilities. When the testing is done you can review and work with results directly from the Azure Pipelines output, as well as from the Snyk interface.
+
+For setup and use details, see the following pages:
+
+* [How the Snyk Security Scan task works](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/how-the-snyk-security-scan-task-works)
+* [Install the Snyk extension for your Azure pipelines](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/install-the-snyk-extension-for-your-azure-pipelines)
+* [Add the Snyk Security Task to your pipelines](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/add-the-snyk-security-task-to-your-pipelines)
+* [Snyk Security Scan task parameters and values](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/snyk-security-scan-task-parameters-and-values)
+* [Custom API endpoints](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/regional-api-endpoints)
+* [Example of a Snyk task to test a node.js (npm)-based application](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/example-of-a-snyk-task-to-test-a-node.js-npm-based-application)
+* [Simple example of a Snyk task to test an application](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/simple-example-of-a-snyk-task-to-test-an-application)
+* [Example of a Snyk task for a container image pipeline](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/example-of-a-snyk-task-for-a-container-image-pipeline)
+* [Simple example of a Snyk task to test a container image](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/simple-example-of-a-snyk-task-to-test-a-container-image)
+* [Example of a Snyk test to test application code](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/example-of-a-snyk-task-to-test-application-code)
+* [Simple example of a Snyk task to run code test](/developer-tools/integrations/snyk-ci-cd-integrations/azure-pipelines-integration/simple-example-of-a-snyk-task-to-run-a-code-test)
