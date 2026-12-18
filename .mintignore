@@ -1,0 +1,15 @@
+# .mintignore for the public Mintlify project (snyk/user-docs repo root).
+# Source: promote/public-root/.mintignore in snyk/user-docs-internal. The promotion
+# copies it to the user-docs root; edit it there, not in user-docs.
+#
+# Mintlify already ignores .git, .github, .claude, .agents, .idea, node_modules,
+# README.md, LICENSE.md, CHANGELOG.md, and CONTRIBUTING.md.
+
+# Repo files, not docs pages. Without this, AGENTS.md is published at /AGENTS, and
+# SECURITY.md (its <https://...> autolink is not valid MDX) fails the build.
+AGENTS.md
+SECURITY.md
+
+# Automation source and CI config. tools/ holds Go code and OpenAPI test fixtures.
+tools/
+.circleci/
