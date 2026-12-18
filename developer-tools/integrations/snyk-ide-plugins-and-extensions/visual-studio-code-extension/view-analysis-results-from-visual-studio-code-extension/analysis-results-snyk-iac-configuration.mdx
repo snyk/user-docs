@@ -1,0 +1,47 @@
+---
+title: "Analysis results: Snyk IaC configuration"
+description: "How to view Snyk IaC configuration results for Terraform, Kubernetes, and CloudFormation in VS Code"
+nav_context: "classic"
+last_reviewed: "2026-10-16"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Analysis results: Snyk IaC configuration
+
+Snyk IaC configuration analysis shows issues in your Terraform, Kubernetes, AWS CloudFormation, and Azure Resource Manager (ARM) code with every scan. Based on the Snyk CLI, the scan is fast and friendly for local development. The scan runs in the background and is enabled by default.
+
+### Snyk IaC configuration issues window
+
+The configuration issues window shows information about issues. By clicking on an issue, you can learn more about it:
+
+<Frame caption="Snyk IaC configuration issues window"><img src="/images/developer-tools/snyk-iac-configuration-issues-window.png" alt="Snyk IaC configuration issues window" /></Frame>
+
+The following information is shown:
+
+* Issue description
+* Issue impact
+* Issue path
+* Remediation details
+* Links to references
+
+In the **Problems** tab of the Visual Studio Code configuration issues screen, you can see all configuration issues found in your Project.
+
+<Frame caption="Problems tab"><img src="/images/developer-tools/problems-tab.png" alt="Problems tab" width="563" /></Frame>
+
+### Snyk IaC configuration editor window
+
+The issues are visible within the editor, with the detailed information available on hover.
+
+<Frame caption="Snyk IaC configuration issue"><img src="/images/developer-tools/snyk-iac-configuration-issue.png" alt="Snyk IaC configuration issue" width="563" /></Frame>
+
+Choose **Quick Fix** to open the details panel for an issue using Code Action.
+
+<Frame caption="Quick Fix"><img src="/images/developer-tools/quick-fix.png" alt="Quick Fix" width="563" /></Frame>
+
+The details panel shows the issue name with the **Description**, **Impact** statement, **Path** by which the issue was introduced, and suggested **Remediation**.
+
+<Frame caption="Details panel for a Snyk IaC configuration issue"><img src="/images/developer-tools/details-panel-snyk-iac-configuration-issue.png" alt="Details panel for a Snyk IaC configuration issue" width="375" /></Frame>

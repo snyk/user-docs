@@ -1,0 +1,56 @@
+---
+title: "IaC custom rules"
+description: "How to create custom rules for Snyk IaC"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## IaC custom rules
+
+<Info>
+
+**Feature availability**
+
+IaC custom rules are available only with Enterprise plans. For more information, see [plans and pricing](https://snyk.io/plans/).
+
+</Info>
+
+Snyk IaC includes a comprehensive list of security rules, covering AWS, Azure, GCP, and Kubernetes. These rules are based on security research, best practices, recognized standards, and benchmarks. They are actively maintained by Snyk’s security engineering team, and new rules are released on a regular basis.
+
+These rules are intended to meet most of your needs on your first scan, but you may need to enforce additional security rules for your system, such as tagging standards.
+
+### Creating additional Snyk IaC Custom Rules
+
+The IaC SDK helps security teams define their own rules, to be run by the [Snyk CLI](/developer-tools/snyk-cli/scan-and-maintain-projects-using-the-cli/snyk-cli-for-iac), providing feedback to developers.
+
+Using this SDK, you can add your own custom rules to Snyk IaC to run alongside the standard provided rules, giving comprehensive security feedback to your development teams in one place.
+
+This section provides initial instructions to help you use the Snyk Infrastructure as Code (IaC) SDK:
+
+* [Install the SDK](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/current-iac-custom-rules/install-the-sdk)
+* [Getting started with the SDK](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/current-iac-custom-rules/writing-rules-using-the-sdk)
+* [Use IaC custom rules with the Snyk CLI](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/current-iac-custom-rules/use-iac-custom-rules-with-cli)
+* [Integrating custom rules within a pipeline](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/current-iac-custom-rules/iac-custom-rules-within-a-pipeline)
+* [SDK reference](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/current-iac-custom-rules/sdk-reference)
+
+<Frame caption="End to end flow of writing your own custom rules, distributing them, and using them to scan files with the Snyk CLI"><img src="/images/scan-fix-and-prevent/end-end-flow-writing-own-custom-rules-distributing-them.png" alt="End to end flow of writing your own custom rules, distributing them, and using them to scan files with the Snyk CLI" /></Frame>
+
+### Snyk platform policies and Snyk IaC custom rules
+
+<Info>
+
+Summary:
+
+* Snyk platform policies: manage issues
+* Snyk IaC custom rules: generate issues
+
+</Info>
+
+The Snyk platform allows you to create your own [policies](/scan-fix-and-prevent/prevent/policies) to manage how you prioritize and triage the issues Snyk identifies during scanning. For example, you can define policies to change the priority of an issue from medium to high if it has specific attributes, or to bulk ignore issues if they meet certain criteria.
+
+The Snyk IaC custom rules functionality enables you to define your own rules for misconfiguration checks that you would like to enforce. The result of a custom rule failing on a configuration file is generating an issue.

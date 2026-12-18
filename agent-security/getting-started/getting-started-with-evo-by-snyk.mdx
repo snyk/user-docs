@@ -1,0 +1,55 @@
+---
+title: "Getting started with Evo by Snyk"
+description: "Tutorial for a Tenant Admin who is new to Evo by Snyk, from first login to the first assets in Inventory"
+last_reviewed: "2026-11-18"
+last_reviewed_source: "unknown"
+---
+
+In this tutorial, you log in to Evo, give your team access, connect your source code, and see your first assets in **Inventory**.
+
+<Info>
+
+You must be a Tenant Admin, and Evo must be enabled for your Snyk Tenant. To enable Evo, contact your Snyk account team.
+
+</Info>
+
+<Steps>
+
+<Step title="Log in to Evo">
+
+<span id="log-in-to-evo" />
+
+Navigate to the Evo URL for your region and log in with your existing Snyk authentication workflow. For the regional URLs, visit [Access and authentication](/agent-security/evo-by-snyk/access-and-authentication).
+
+</Step>
+
+<Step title="Give your team access">
+
+<span id="give-your-team-access" />
+
+Assign each user a Tenant role that matches the access they need. For the roles and what each one can do, visit [Roles and permissions](/agent-security/evo-by-snyk/roles-and-permissions).
+
+</Step>
+
+<Step title="Connect your source code">
+
+<span id="connect-your-source-code" />
+
+Import the repositories you want Evo to scan in one of these ways:
+
+* Use a source code management (SCM) integration in Snyk. For setup, visit [SCM integrations](/developer-tools/integrations/scm-integrations).
+* Upload an AI-BOM with the Snyk CLI: `snyk aibom --upload --repo` *`repository-url`*. For details, visit [AI-BOM](/developer-tools/snyk-cli/commands/aibom).
+
+Snyk scans the repositories you import within 24 hours. Scan status appears on the **Scans and jobs** page. For what Evo discovers in your code, visit [AI asset visibility](/agent-security/evo-by-snyk/ai-spm/ai-asset-visibility).
+
+</Step>
+
+<Step title="Review your assets in Inventory">
+
+<span id="review-your-assets-in-inventory" />
+
+Open **Inventory** to review the AI assets discovered across your environment and their assessed risk. To learn more, visit [Inventory](/agent-security/evo-by-snyk/platform-surfaces/inventory).
+
+</Step>
+
+</Steps>

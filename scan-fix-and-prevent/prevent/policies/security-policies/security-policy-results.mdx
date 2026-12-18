@@ -1,0 +1,35 @@
+---
+title: "Security policy results"
+description: "How Snyk security policy results apply to issues"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+A newly-assigned policy, or changes to a policy, apply when the Project is re-scanned. This is what Project collaborators see when an action is applied to a vulnerability:
+
+<table><tbody><tr><td>Change severity to…</td><td>The new severity, as well as the originally assigned severity</td></tr><tr><td>Ignore current and future instances</td><td>An ignored issue looking like a manual ignore but labeled <strong>ignored by Security Policy</strong>.</td></tr></tbody></table>
+
+Examples follow for an issue on a Project page that has been ignored by a security policy:
+
+<Frame caption="Issue ignored by security policy"><img src="/images/scan-fix-and-prevent/issue-ignored-security-policy.png" alt="Issue ignored by security policy" /></Frame>
+
+## **Custom and original severity in the CLI**
+
+<div style={{ textAlign: "left" }}><Frame caption="Custom and original severity in the CLI"><img src="/images/scan-fix-and-prevent/custom-original-severity-cli.png" alt="Custom and original severity in the CLI" /></Frame></div>
+
+## **Custom and original severity in Project page UI**
+
+<div style={{ textAlign: "left" }}><Frame caption="Custom and original severity in the Project Page UI"><img src="/images/scan-fix-and-prevent/unnamed-1.png" alt="Custom and original severity in the Project Page UI" /></Frame></div>
+
+## **Custom and original severity in Open Fix PR UI**
+
+<div style={{ textAlign: "left" }}><Frame caption="Custom and original severity in Open Fix PR UI"><img src="/images/scan-fix-and-prevent/unnamed-2.png" alt="Custom and original severity in Open Fix PR UI" /></Frame></div>
+
+## **Custom and original severity in reports**
+
+<div style={{ textAlign: "left" }}><Frame caption="Custom and original severity in reports"><img src="/images/scan-fix-and-prevent/custom-original-severity-reports.png" alt="Custom and original severity in Reports" /></Frame></div>

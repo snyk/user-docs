@@ -1,0 +1,87 @@
+{
+  "overlay": "1.1.0",
+  "info": {
+    "title": "Snyk REST API docs adjustments",
+    "version": "1.0.0"
+  },
+  "actions": [
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'Universal Broker')].tags",
+      "remove": true
+    },
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'Universal Broker')]",
+      "update": {
+        "tags": [
+          "Universal Broker"
+        ]
+      }
+    },
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'learn')].tags",
+      "remove": true
+    },
+    {
+      "target": "$.paths[*][?(@['x-snyk-documentation'].category == 'learn')]",
+      "update": {
+        "tags": [
+          "Learn"
+        ]
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'OpensourceSettings')].tags[0]",
+      "update": "OpenSourceSettings"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'AiBom')].tags[0]",
+      "update": "AIBOM"
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'OpenAPI')]",
+      "update": {
+        "x-excluded": true
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'Projects')]",
+      "update": {
+        "x-mint": {
+          "content": "**Note:** For a list of Project types, see [Project type responses from the API](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-type-responses-from-the-api)."
+        }
+      }
+    },
+    {
+      "target": "$.paths[*][?(@.tags[0] == 'SecretsRuleExtensions')]",
+      "update": {
+        "x-mint": {
+          "content": "When you create a Secrets rule extension, set `data.attributes.configuration.type` to `addition` or `suppression`:\n\n* `addition`: Snyk Secrets uses the regex pattern to detect matching secrets, in addition to built-in rules.\n* `suppression`: Snyk Secrets removes findings whose detected secret value matches the pattern.\n\nYou set the configuration type when you create the rule extension. Update requests do not include it, so you cannot change the type with a PATCH request. Only published rule extensions with an assignment apply to scans."
+        }
+      }
+    },
+    {
+      "target": "$.paths['/orgs/{org_id}/projects/{project_id}/sbom'].get",
+      "update": {
+        "x-mint": {
+          "href": "/developer-tools/snyk-api/reference/sbom/get-a-projects-sbom-document"
+        }
+      }
+    },
+    {
+      "target": "$.paths['/orgs/{org_id}/apps/installs/{install_id}/secrets'].post",
+      "update": {
+        "x-mint": {
+          "href": "/developer-tools/snyk-api/reference/apps/manage-client-secret-for-non-interactive-snyk-app-installations-1"
+        }
+      }
+    },
+    {
+      "target": "$.paths['/groups/{group_id}/apps/installs/{install_id}/secrets'].post",
+      "update": {
+        "x-mint": {
+          "href": "/developer-tools/snyk-api/reference/apps/manage-client-secret-for-non-interactive-snyk-app-installations"
+        }
+      }
+    }
+  ]
+}

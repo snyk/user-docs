@@ -1,0 +1,65 @@
+---
+title: "Azure DevOps for Snyk Essentials"
+description: "How to configure the Azure DevOps integration for Snyk Essentials at the Group level"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Azure DevOps for Snyk Essentials
+
+The Integrations page shows all active integrations, including data from your existing Snyk Organizations that is automatically synced and provides access to the Integration Hub.
+
+### Pulled entities {#azure-devops-pulled-entities}
+
+**Prerequisites**
+
+To configure a Group-level integration, you must be a Group Admin or have a custom role that includes the `Edit Snyk Essentials` permissions under the [Group-level permissions](/platform-administration/user-management/pre-defined-roles#group-level-permissions).
+
+Repository - the pulled entity retrieved by Snyk Essentials.
+
+### Integrate using Snyk Essentials {#azure-devops-integrate-using-snyk-apprisk}
+
+1. Profile name (`mandatory`): Input your integration profile name.
+2. Organizations (`mandatory`): Input the name of the relevant Azure DevOps Organization (one Organization per Azure profile).
+3. Access Token (`mandatory`): Create your Azure DevOps PAT from your Azure DevOps settings.
+   * Access Token (`mandatory`): Create and add your Access token by following the instructions from the [Generate a Personal access token from your Azure DevOps settings](/developer-tools/integrations/scm-integrations/group-level-integrations/azure-devops-for-snyk-essentials#generate-a-personal-access-token-from-your-azure-devops-settings) section.
+   * API URL (`mandatory`): The API URL, for example, [`https://dev.azure.com/`](https://dev.azure.com/). You can use a custom URL that is publicly accessible.
+4. Broker Token (`mandatory`): Create and add your Broker token if you use Snyk Broker.
+   * Generate your Broker token by following the instructions from the [Obtain your Broker token for Snyk Broker](/platform-administration/snyk-broker/classic-broker/prepare-snyk-broker-for-deployment/obtain-the-tokens-required-to-set-up-snyk-broker) page.
+   * Copy and paste the Broker token on the integration setup menu from the Integration Hub.
+5. Add Backstage Catalog (`optional`): If you want to add your Backstage catalog, follow the instructions from the [Backstage file for SCM Integrations](/developer-tools/integrations/scm-integrations/application-context-for-scm-integrations) page.
+
+<Warning>
+
+The following PAT token permissions requirements are for Snyk Essentials integrations. For SCM integration, see the [Azure Respositories (TFS) permissions requirements](/developer-tools/integrations/scm-integrations/user-permissions-and-access-scopes#azure-repositories-tfs-permission-requirements) on the Snyk SCM integrations pages.
+
+</Warning>
+
+### Generate a Personal access token from your Azure DevOps settings
+
+<Warning>
+
+The user account that owns the PAT needs `Basic` access level on the Azure organisation.
+
+</Warning>
+
+1. Open Azure DevOps and click the **Settings** menu for your profile.
+2. Click **Personal access tokens** and then **New token**.
+3. Select the following scopes:
+   * Permissions
+     * **Code** - read
+     * **Project and Team** - read
+     * **Analytics** - read
+     * **Member Entitlement Management** - read
+   * Organization - Select **All accessible organizations** or a specific organization.
+4. Set the expiration to 12 months.
+5. Copy the generated personal access token and share it through a secured vault.
+
+### API version {#azure-devops-api-version}
+
+You can use the[ Azure DevOps REST API v6](https://learn.microsoft.com/en-us/rest/api/azure/devops/core/?view=azure-devops-rest-6.0) repository to access information about the API.

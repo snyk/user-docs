@@ -1,0 +1,57 @@
+/* Snyk's fonts on docs.snyk.io (GitBook): Geist for text, Geist Mono for code. */
+@font-face { font-family: "Geist"; font-weight: 400; font-display: swap; src: url("/assets/fonts/geist-regular.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 600; font-display: swap; src: url("/assets/fonts/geist-semibold.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 700; font-display: swap; src: url("/assets/fonts/geist-bold.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 400; font-display: swap; src: url("/assets/fonts/geistmono-regular.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 600; font-display: swap; src: url("/assets/fonts/geistmono-semibold.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 700; font-display: swap; src: url("/assets/fonts/geistmono-bold.woff2") format("woff2"); }
+
+code, pre, kbd { font-family: "Geist Mono", ui-monospace, monospace; }
+
+/* GitBook's <mark> colors (the script writes mark-<color> and mark-bg-<color>). */
+.mark-purple { color: #7c3aed; }
+.mark-red { color: #dc2626; }
+.mark-green { color: #16a34a; }
+.mark-orange { color: #ea580c; }
+.mark-blue { color: #2563eb; }
+.mark-yellow { color: #ca8a04; }
+.dark .mark-purple { color: #a78bfa; }
+.dark .mark-red { color: #f87171; }
+.dark .mark-green { color: #4ade80; }
+.dark .mark-orange { color: #fb923c; }
+.dark .mark-blue { color: #60a5fa; }
+.dark .mark-yellow { color: #facc15; }
+mark.mark-bg-orange { background-color: #fed7aa; color: inherit; }
+.dark mark.mark-bg-orange { background-color: #7c2d12; }
+
+/* Mintlify gives table cells a 150px minimum width; GitBook's tables fit their content. */
+.mdx-content table td, .mdx-content table th { min-width: 0; }
+.mdx-content table td { overflow-wrap: anywhere; }
+
+/* Code blocks with GitBook annotations are plain <pre> (tooltips inside): styled like Mintlify's code blocks. */
+.mdx-content pre.annotated-code { background: #ffffff; color: #1f2937; border: 1px solid rgba(11, 12, 14, 0.08); border-radius: 1rem; padding: 0.875rem 1rem; font-size: 0.875rem; overflow-x: auto; }
+.dark .mdx-content pre.annotated-code { background: #0b0c0e; color: #e5e7eb; border-color: rgba(255, 255, 255, 0.1); }
+
+/* Callout colours: the same as GitBook's hints on docs.snyk.io (brand colours, A14/A19).
+   GitBook hint -> Mintlify callout: info -> Info and Note, warning -> Warning,
+   danger -> Danger, success -> Check and Tip. Values read from docs.snyk.io on 7 Dec 2026. */
+.callout[data-callout-type="info"], .callout[data-callout-type="note"] { background-color: rgb(246 246 255); border-color: rgb(215 212 252); }
+.callout[data-callout-type="warning"] { background-color: rgb(255 244 239); border-color: rgb(246 207 192); }
+.callout[data-callout-type="danger"] { background-color: rgb(255 242 255); border-color: rgb(240 200 254); }
+.callout[data-callout-type="check"], .callout[data-callout-type="tip"] { background-color: rgb(241 250 248); border-color: rgb(197 223 220); }
+.callout[data-callout-type="info"] [data-component-part="callout-icon"] svg, .callout[data-callout-type="note"] [data-component-part="callout-icon"] svg { color: rgb(68 28 153); }
+.callout[data-callout-type="warning"] [data-component-part="callout-icon"] svg { color: rgb(192 76 10); }
+.callout[data-callout-type="danger"] [data-component-part="callout-icon"] svg { color: rgb(200 45 243); }
+.callout[data-callout-type="check"] [data-component-part="callout-icon"] svg, .callout[data-callout-type="tip"] [data-component-part="callout-icon"] svg { color: rgb(22 137 130); }
+.dark .callout[data-callout-type="info"], .dark .callout[data-callout-type="note"] { background-color: rgb(46 42 50); border-color: rgb(76 60 88); }
+.dark .callout[data-callout-type="warning"] { background-color: rgb(50 42 37); border-color: rgb(87 61 44); }
+.dark .callout[data-callout-type="danger"] { background-color: rgb(51 41 43); border-color: rgb(89 57 63); }
+.dark .callout[data-callout-type="check"], .dark .callout[data-callout-type="tip"] { background-color: rgb(38 46 43); border-color: rgb(45 74 66); }
+.dark .callout[data-callout-type="info"] [data-component-part="callout-icon"] svg, .dark .callout[data-callout-type="note"] [data-component-part="callout-icon"] svg { color: rgb(196 129 243); }
+.dark .callout[data-callout-type="warning"] [data-component-part="callout-icon"] svg { color: rgb(249 144 72); }
+.dark .callout[data-callout-type="danger"] [data-component-part="callout-icon"] svg { color: rgb(249 122 153); }
+.dark .callout[data-callout-type="check"] [data-component-part="callout-icon"] svg, .dark .callout[data-callout-type="tip"] [data-component-part="callout-icon"] svg { color: rgb(75 214 181); }
+
+/* Footer copyright line, added by snyk-site.js (docs.json has no footer text field). */
+.snyk-footer-copyright { font-size: 0.875rem; line-height: 1.25rem; color: rgb(3 7 18 / 0.5); text-align: center; }
+.dark .snyk-footer-copyright { color: rgb(255 255 255 / 0.5); }

@@ -1,0 +1,35 @@
+---
+title: "Scan and fix security issues in your CloudFormation files"
+description: "How to scan and fix security issues in CloudFormation files with Snyk IaC"
+nav_context: "classic"
+last_reviewed: "2026-08-03"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+Snyk scans CloudFormation code for misconfigurations and security issues. After configuration files are scanned, Snyk reports on any misconfigurations based on the settings that administrators implement and makes recommendations for fixes accordingly.
+
+## **Prerequisites for scanning and fixing issues in CloudFormation files**
+
+* An administrator integrates the Organization with a preferred Git repository and enables the detection of configuration files as described in [Configure your integration to find security issues in your CloudFormation files](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/scan-your-iac-source-code/scan-cloudformation-files/configure-your-integration-to-find-security-issues-in-your-cloudformation-files-current-iac).
+* The Snyk account and CloudFormation files are in `JSON` and `YAML` formats.
+
+## Scan and fix configuration files
+
+* Log in to the account and navigate to the relevant Group and Organization.
+* If you imported your repositories for testing before the infrastructure as code feature was enabled by your administrator, from the Add project screen, re-import that repository in order to detect the CloudFormation code:
+
+<Frame caption="Add project screen"><img src="/images/scan-fix-and-prevent/add-project-screen.png" alt="Add project screen" /></Frame>
+
+Every time a repository is scanned, every CloudFormation file is imported as a separate Project, grouped together per repository, similar to the example shown.
+
+If you re-imported the repository in order to import the CloudFormation files, then Snyk imports and re-tests the already imported application manifest files, displaying the test time as "now".
+
+<Frame caption="List of CloudFormation Projects"><img src="/images/scan-fix-and-prevent/list-cloudformation-projects.png" alt="List of CloudFormation Projects" /></Frame>
+
+* Click a Project link to view the scan results and details for the CloudFormation code:
+
+<Frame caption="CloudFormation Project detail"><img src="/images/scan-fix-and-prevent/cloudformation-project-detail.png" alt="CloudFormation Project detail" /></Frame>

@@ -1,0 +1,121 @@
+---
+title: "Authentication for Visual Studio Code extension"
+description: "How to authenticate the Snyk Visual Studio Code extension, including the supported protocols"
+nav_context: "classic"
+last_reviewed: "2026-10-16"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+import SnykRecommendsOauth20 from "/snippets/snyk-recommends-oauth-2-0.mdx";
+
+<NewNavigationBanner />
+
+## Authentication for Visual Studio Code extension
+
+To scan your Projects, you must authenticate with Snyk.
+
+Snyk supports the following protocols for authentication:
+
+* OAuth 2.0 (Recommended)
+* Personal Access Token
+* Snyk API token (Legacy)
+
+For all authentication methods, Snyk uses the [Secret Storage API](https://code.visualstudio.com/api/references/vscode-api#SecretStorage) to store the token securely. This storage uses the keychain of the system to manage the token.
+
+<Warning>
+
+Before authenticating, ensure you have set your region properly. For details, see [IDEs URLs](/snyk-data-and-governance/regional-hosting-and-data-residency#ides-urls).
+
+</Warning>
+
+### Steps to authenticate using the OAuth 2.0 protocol {#steps-to-authenticate-using-the-oauth-2.0-protocol}
+
+Follow these steps to authenticate:
+
+1.  After the extension is installed, click the **Snyk Icon** in the navigation bar, then click **Connect & Trust Workspace**:
+
+    <Frame caption="Connect and trust workspace"><img src="/images/developer-tools/scr-20240821-qmuv.png" alt="Connect and trust workspace" width="359" /></Frame>
+2. A new browser window opens, requiring you to log in to your Snyk account.
+3. In the next prompt, the Snyk IDE extension requests access to act on your behalf. Click **Grant app access**.
+4. When you have authenticated successfully, a confirmation message appears. Close the browser window and return to the IDE.
+5. The IDE reads and saves the authentication on your local machine. Close the browser window and return to the IDE.
+
+The analysis starts automatically. The IDE reads and saves the authentication on your local machine.
+
+<Info>
+
+OAuth 2.0 tokens are not static and cannot be copied from the Snyk account page.
+
+</Info>
+
+If you have problems, see [OAuth 2.0 authentication does not work](/developer-tools/integrations/snyk-ide-plugins-and-extensions/troubleshooting-ides/how-to-set-environment-variables-by-operating-system-os-for-ides-and-cli-1).
+
+### Steps to authenticate using your Personal Access Token
+
+<SnykRecommendsOauth20 />
+
+<Warning>
+
+The Personal Access Token (PAT) authentication is progressively rolled out to all Enterprise customers. To check if this feature is available for your Organization at this time, please reach out to your Snyk account team.
+
+</Warning>
+
+When using this feature, ensure you generate and use a Personal Access Token (PAT). This feature is not compatible with Service Account tokens, and using them may result in unexpected behavior or errors.
+
+<Info>
+
+Whenever you use this feature in your IDE, ensure to also retrieve the PAT details from the Snyk Web UI. Contact Snyk Support to enable the PAT feature within your Snyk Web UI Organization.
+
+</Info>
+
+To authenticate using the Personal Access token, follow these steps:
+
+1.  Click the **Snyk Icon** in the navigation bar, then click the **Settings** icon, find **Authentication Method**, and change it to **Personal Access Token**.
+
+    <Frame><img src="/images/developer-tools/image-329.png" alt="Authenticating the Visual Studio Code extension with a Personal Access Token" /></Frame>
+2. Create your **Personal Access** **Token**. For details, see the [Authentication for API](/developer-tools/snyk-api/authentication-for-api) page.
+3.  Run the `Snyk: Set Token` command and paste the token in the text field.
+
+    <Frame><img src="/images/developer-tools/image-324.png" alt="Personal Access Token entered in the extension settings" /></Frame>
+
+### Steps to authenticate using your Snyk API token
+
+<SnykRecommendsOauth20 />
+
+Follow these steps to authenticate:
+
+1. After the extension is installed, click the **Snyk Icon** in the navigation bar, then click the **Settings** icon, find **Authentication Method**, and change it to **Token authentication**:
+
+<Frame caption="Change authentication method"><img src="/images/developer-tools/scr-20240821-tarb.png" alt="Change authentication method" /></Frame>
+
+2. Press **Connect & Trust Workspace**.
+3.  Click **Authenticate** in the web browser window that opens.
+
+    <Frame><img src="/images/developer-tools/steps-authenticate-using-snyk-api-token.png" alt="Authenticating the Visual Studio Code extension with a Snyk API token" /></Frame>
+
+The analysis starts automatically.
+
+<Info>
+
+Alternatively, run the `Snyk: Set Token` command and paste the token in the text field.
+
+</Info>
+
+<Frame caption="Set token manually"><img src="/images/developer-tools/set-token-manually.png" alt="Set token manually" /></Frame>
+
+### How to switch accounts
+
+To re-authenticate with a different account, follow these steps:
+
+1. Run the provided `Snyk: Log Out` command.
+
+<Frame caption="Snyk: Log out"><img src="/images/developer-tools/logging-out-command.png" alt="Snyk: Log out" /></Frame>
+
+2. When you have logged out, start authentication again from the beginning.
+
+### Requirements for Linux and Unix
+
+When authenticating with Snyk, users have the option to copy the authentication URL to their clipboard.
+
+For Linux and Unix users, this requires the `xclip` or `xsel` utility to be installed.

@@ -1,0 +1,939 @@
+---
+title: "API endpoints index and tips"
+description: "Index of Snyk API endpoints with tips, including how to find your Organization ID"
+nav_context: "agnostic"
+last_reviewed: "2026-07-14"
+last_reviewed_source: "focused-edit"
+---
+
+<Info>
+
+**How to find your `org_id`**\
+Log in to Snyk, navigate to your **Organization**, and then to your **Settings** > **General**. The **Organization ID** is on the General settings page, and you can copy it.
+
+</Info>
+
+This index and notes section of the documentation provides, in addition to this index, [solutions for specific use cases](/developer-tools/snyk-api/api-endpoints-index-and-tips/solutions-for-specific-use-cases), [scenarios for using Snyk APIs](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api), and pages with detailed information about using Snyk API endpoints:
+
+* [Organization and Group identification for Projects using the API](/developer-tools/snyk-api/api-endpoints-index-and-tips/organization-and-group-identification-for-projects-using-the-api)
+* [Project issue paths V1 API endpoints](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-issue-paths-api-endpoints)
+* [Project type responses from the API](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-type-responses-from-the-api)
+
+See also the following sections on specific APIs:
+
+* [How to use Snyk Apps APIs](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis)
+* [How to use Snyk SBOM and List issues APIs](/developer-tools/snyk-api/using-specific-snyk-apis/sbom-apis)
+* [How to use Snyk webhooks APIs](/developer-tools/snyk-api/using-specific-snyk-apis/webhooks-apis)
+
+For additional information, see the [API support articles](https://support.snyk.io/s/topic/0TOPU00000BgWMv4AN/snyk-api).
+
+This index includes the categories and names of REST GA and beta and V1 API endpoints, with the URL in the reference docs for each endpoint, and links to related information where available. REST is the default, and GA is the status unless beta is noted. V1 API is specified where applicable. This index is a work in progress; additional information is being added continually.
+
+## AccessRequests (beta)
+
+### [Get access requests](https://apidocs.snyk.io/?beta=\&version=2024-10-15#get-/self/access_requests)
+
+## Apps
+
+**More information:** [Snyk Apps](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis)
+
+### [Get a list of apps that act on your behalf](/developer-tools/snyk-api/reference/apps/get-a-list-of-snyk-apps-that-can-act-on-your-behalf)
+
+### [Revoke an app](/developer-tools/snyk-api/reference/apps/revoke-a-snyk-app-by-app-id)
+
+### [Get a list of active OAuth sessions for the app](/developer-tools/snyk-api/reference/apps/get-a-list-of-active-oauth-sessions-by-app-id)
+
+### [Revoke an active user app session](/developer-tools/snyk-api/reference/apps/revoke-the-snyk-app-session-of-an-active-user)
+
+### [Get a list of apps installed for a user](/developer-tools/snyk-api/reference/apps/get-a-list-of-snyk-apps-installed-for-a-user)
+
+### [Revoke access for an app by install ID](/developer-tools/snyk-api/reference/apps/revoke-a-snyk-app-by-install-id)
+
+**Replaces:** DEPRECATED Revoke app bot authorization
+
+### DEPRECATED [Create a new app for an organization](/developer-tools/snyk-api/reference/apps/create-a-new-app-for-an-organization)
+
+**Replaced by:** Create a new Snyk App for an organization
+
+**More information:** [Create a Snyk App using the Snyk API](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis/create-a-snyk-app-using-the-snyk-api)
+
+### [Get a list of apps created by an organization](/developer-tools/snyk-api/reference/apps/get-a-list-of-snyk-apps-installed-for-a-group)
+
+**Replaces:** DEPRECATED Get a list of apps created by an organization
+
+**More information:** [Manage App details](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis/manage-app-details)
+
+### DEPRECATED [Update app attributes that are name, redirect URIs, and access token time to live](/developer-tools/snyk-api/reference/apps/update-app-attributes-that-are-name-redirect-uris-and-access-token-time-to-live)
+
+**Replaced by:** Update app creation attributes such as name, redirect URIs, and access token time to live using the App ID
+
+### DEPRECATED [Get an app by client id](/developer-tools/snyk-api/reference/apps/get-a-list-of-snyk-apps-installed-for-a-group)
+
+**Replaced by:** Get a Snyk App by its App ID
+
+### DEPRECATED [Delete an app](/developer-tools/snyk-api/reference/apps/get-a-list-of-snyk-apps-installed-for-a-group)
+
+**Replaced by:** Delete a Snyk App by its App ID
+
+### DEPRECATED [Manage client secrets for an app](/developer-tools/snyk-api/reference/apps/manage-client-secrets-for-an-app)
+
+**Replaced by:** Manage client secret for non-interactive Snyk App installations
+
+### [Install a Snyk App to this organization](/developer-tools/snyk-api/reference/apps/install-a-snyk-app-for-an-organization)
+
+### [Get a list of apps installed for an organization](/developer-tools/snyk-api/reference/apps/get-a-list-of-snyk-apps-installed-for-a-group)
+
+**Replaces:** DEPRECATED Get a list of app bots authorized to an organization
+
+**More information:** [Slack app (Jira integration)](/developer-tools/integrations/jira-and-slack-integrations/slack-app) (Find the Slack App Bot ID)
+
+### [Revoke app authorization for a Snyk organization](/developer-tools/snyk-api/reference/apps/revoke-app-authorization-for-a-snyk-organization-with-install-id)
+
+**See also:** Revoke app authorization for a Snyk Group with install ID
+
+### [Manage client secret for non-interactive Snyk App installations](/developer-tools/snyk-api/reference/apps/manage-client-secret-for-non-interactive-snyk-app-installations-1)
+
+**More information:** [Manage App details](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis/manage-app-details)
+
+### [Create a new Snyk App for an organization](/developer-tools/snyk-api/reference/apps/create-a-new-snyk-app-for-an-organization)
+
+**Replaces:** DEPRECATED Create a new app for an organization
+
+**More information:** [Create a Snyk App using the Snyk API](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis/create-a-snyk-app-using-the-snyk-api)
+
+### DEPRECATED [Get a list of apps created by an organization](/developer-tools/snyk-api/reference/apps/get-a-list-of-snyk-apps-installed-for-a-group)
+
+**Replaced by:** Get a list of apps created by an organization
+
+### [Update app creation attributes such as name, redirect URIs, and access token time to live using the App ID](/developer-tools/snyk-api/reference/apps/update-app-creation-attributes-such-as-name-redirect-uris-and-access-token-time-to-live-using-the-app-id) {#update-app-creation-attributes-such-as-name-redirect-uris-and-access-token-time-to-live-using-the-ap}
+
+**Replaces:** DEPRECATED Update App attributes that are name, redirect URIs, and access token time to live
+
+**More information:** [Manage App details](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis/manage-app-details)
+
+### [Get a Snyk APP by its App ID](/developer-tools/snyk-api/reference/apps/update-app-creation-attributes-such-as-name-redirect-uris-and-access-token-time-to-live-using-the-app-id)
+
+**Replaces:** DEPRECATED Get an app by client id
+
+### [Delete an app by its App ID](/developer-tools/snyk-api/reference/apps/get-a-list-of-snyk-apps-installed-for-a-group)
+
+**Replaces:** DEPRECATED Delete an app
+
+**More information:** [Manage App details](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis/manage-app-details)
+
+### [Manage client secret for the Snyk App](/developer-tools/snyk-api/reference/apps/manage-client-secret-for-a-snyk-app)
+
+**More information:** [Manage App details](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis/manage-app-details)
+
+### DEPRECATED [Get a list of app bots authorized to an organization](/developer-tools/snyk-api/reference/apps/get-a-list-of-app-bots-authorized-to-an-organization)
+
+**Replaced by:** [Get a list of apps installed for an organization](https://apidocs.snyk.io/?#get-/orgs/-org_id-/apps/installs)
+
+**More information:** [Slack app](/developer-tools/integrations/jira-and-slack-integrations/slack-app) (for Jira integration)
+
+### DEPRECATED [Revoke app bot authorization](/developer-tools/snyk-api/reference/apps/revoke-app-bot-authorization)
+
+**Replaced by:** Revoke app authorization for a Snyk Group with install ID
+
+**See also:** [Revoke access for an app by install](https://apidocs.snyk.io/?#delete-/self/apps/installs/-install_id-)
+
+### [Install a Snyk App to this group](/developer-tools/snyk-api/reference/apps/install-a-snyk-app-for-a-group)
+
+### [Get a list of apps installed for a group](/developer-tools/snyk-api/reference/apps/get-a-list-of-snyk-apps-installed-for-a-group)
+
+### [Revoke app authorization for a Snyk Group with install ID](/developer-tools/snyk-api/reference/apps/revoke-app-authorization-for-a-snyk-group-with-install-id)
+
+### [Manage client secret for non-interactive Snyk App installations](/developer-tools/snyk-api/reference/apps/manage-client-secret-for-non-interactive-snyk-app-installations) {#manage-client-secret-for-non-interactive-snyk-app-installations-1}
+
+**Replaces:** DEPRECATED Manage client secrets for an app
+
+## Audit Logs
+
+**More information**: [Retrieve audit logs of user-initiated activity by API for an Org or Group](/platform-administration/user-management/user-management-with-the-api/retrieve-audit-logs-of-user-initiated-activity-by-api-for-an-org-or-group);\
+[AWS CloudTrail Lake](/developer-tools/integrations/event-forwarding/aws-cloudtrail-lake)
+
+### [Search Organization audit logs](/developer-tools/snyk-api/reference/audit-logs/search-organization-audit-logs)
+
+**More information:** [Retrieve audit logs of user-initiated activity by API for an Org or Group](/platform-administration/user-management/user-management-with-the-api/retrieve-audit-logs-of-user-initiated-activity-by-api-for-an-org-or-group), [AWS CloudTrail Lake](/developer-tools/integrations/event-forwarding/aws-cloudtrail-lake)
+
+### [Search Group audit logs](/developer-tools/snyk-api/reference/audit-logs/search-group-audit-logs)
+
+**More information:** [Filter through your audit logs more efficiently with the new GA REST version of the audit logs API](https://updates.snyk.io/filter-through-your-audit-logs-more-efficiently-with-the-new-ga-rest-version-of-the-audit-logs-api-and-api-access-is-now-opt-in-291850) (product update); [Retrieve audit logs of user-initiated activity by API for an Org or Group](/platform-administration/user-management/user-management-with-the-api/retrieve-audit-logs-of-user-initiated-activity-by-api-for-an-org-or-group)
+
+## Audit logs (v1)
+
+### Group level audit logs
+
+Use [Search Group audit logs](/developer-tools/snyk-api/reference/audit-logs/search-group-audit-logs)
+
+### Organization level audit logs
+
+Use [Search Organization audit logs](/developer-tools/snyk-api/reference/audit-logs/search-organization-audit-logs)
+
+## Cloud (beta)
+
+### [List Environments](https://apidocs.snyk.io/?beta=\&version=2024-10-15#get-/orgs/-org_id-/cloud/environments)
+
+### [Create New Environment](https://apidocs.snyk.io/?beta=\&version=2024-10-15#post-/orgs/-org_id-/cloud/environments)
+
+### [Delete Environment](https://apidocs.snyk.io/?beta=\&version=2024-10-15#delete-/orgs/-org_id-/cloud/environments/-environment_id-)
+
+### [Update Environment](https://apidocs.snyk.io/?beta=\&version=2024-10-15#patch-/orgs/-org_id-/cloud/environments/-environment_id-)
+
+### [Generate Cloud Provider Permissions](https://apidocs.snyk.io/?beta=\&version=2024-10-15#post-/orgs/-org_id-/cloud/permissions)
+
+### [List Resources](https://apidocs.snyk.io/?beta=\&version=2024-10-15#get-/orgs/-org_id-/cloud/resources)
+
+[Snyk IaC](/scan-fix-and-prevent/scan-with-snyk/snyk-iac) (Use: View an inventory of IaC and cloud resources generated from your IaC files)
+
+### [List Scans](https://apidocs.snyk.io/?beta=\&version=2024-10-15#get-/orgs/-org_id-/cloud/scans)
+
+### [Create Scan](https://apidocs.snyk.io/?beta=\&version=2024-10-15#post-/orgs/-org_id-/cloud/scans)
+
+### [Get scan](https://apidocs.snyk.io/?beta=\&version=2024-10-15#get-/orgs/-org_id-/cloud/scans/-scan_id-)
+
+## Collection
+
+The View Project History permission is needed to use this API.
+
+**More information:** [Project collections groupings](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/project-collections-groupings)
+
+### [Create a collection](/developer-tools/snyk-api/reference/collection/create-a-collection)
+
+### [Get collections](/developer-tools/snyk-api/reference/collection/get-collections)
+
+### [Edit a collection](/developer-tools/snyk-api/reference/collection/edit-a-collection)
+
+### [Get a collection](/developer-tools/snyk-api/reference/collection/get-collections)
+
+### [Delete a collection](/developer-tools/snyk-api/reference/collection/get-collections)
+
+### [Add projects to a collection](/developer-tools/snyk-api/reference/collection/add-projects-to-a-collection)
+
+### [Get projects from the specified collection](/developer-tools/snyk-api/reference/collection/get-collections)
+
+### [Remove projects from a collection](/developer-tools/snyk-api/reference/collection/get-collections)
+
+## ContainerImage
+
+### [List instances of container image](/developer-tools/snyk-api/reference/containerimage/list-instances-of-container-image)
+
+### [Get instance of container image](/developer-tools/snyk-api/reference/containerimage/get-instance-of-container-image)
+
+### [List instances of image target references for a container image](/developer-tools/snyk-api/reference/containerimage/list-instances-of-image-target-references-for-a-container-image)
+
+## Custom Base Images
+
+**More information:** [Use Custom Base Image Recommendations](/scan-fix-and-prevent/scan-with-snyk/snyk-container/use-snyk-container/use-custom-base-image-recommendations)
+
+### [Create a Custom Base Image from an existing container project](/developer-tools/snyk-api/reference/custom-base-images/create-a-custom-base-image-from-an-existing-container-project)
+
+**More information:** [Use Custom Base Image Recommendations](/scan-fix-and-prevent/scan-with-snyk/snyk-container/use-snyk-container/use-custom-base-image-recommendations), section [Mark the created Project as a custom base image](/scan-fix-and-prevent/scan-with-snyk/snyk-container/use-snyk-container/use-custom-base-image-recommendations#mark-the-created-project-as-a-custom-base-image);\
+[Versioning schema for custom base images](/scan-fix-and-prevent/scan-with-snyk/snyk-container/use-snyk-container/use-custom-base-image-recommendations/versioning-schema-for-custom-base-images)
+
+### [Get a custom base image collection](/developer-tools/snyk-api/reference/custom-base-images/get-a-custom-base-image-collection)
+
+### [Update a custom base image](/developer-tools/snyk-api/reference/custom-base-images/update-a-custom-base-image)
+
+### [Get a custom base image](/developer-tools/snyk-api/reference/custom-base-images/get-a-custom-base-image-collection)
+
+### [Delete a custom base image](/developer-tools/snyk-api/reference/custom-base-images/get-a-custom-base-image-collection)
+
+## Dependencies (v1)
+
+### [List all dependencies](/developer-tools/snyk-api/reference/dependencies-v1/list-all-dependencies)
+
+## Entitlements (v1)
+
+### [List all entitlements](/developer-tools/snyk-api/reference/entitlements-v1/list-all-entitlements)
+
+### [Get an organization's entitlement value](/developer-tools/snyk-api/reference/entitlements-v1/get-an-organizations-entitlement-value) {#get-an-organizations-entitlement-value}
+
+## Groups (beta)
+
+### [Get all groups](https://apidocs.snyk.io/?version=2024-10-15#get-/groups)
+
+### [Get a group](https://apidocs.snyk.io/?version=2024-10-15#get-/groups/-group_id-)
+
+**More information:** [Organization and Group identification for Projects using the API](/developer-tools/snyk-api/api-endpoints-index-and-tips/organization-and-group-identification-for-projects-using-the-api)
+
+### [Get all SSO connections for a group](https://apidocs.snyk.io/?version=2024-10-15#get-/groups/-group_id-/sso_connections)
+
+### [Get all users using a given SSO connection](https://apidocs.snyk.io/?version=2024-10-15#get-/groups/-group_id-/sso_connections/-sso_id-/users)
+
+### [Delete a user from a Group SSO connection](https://apidocs.snyk.io/?version=2024-10-15#delete-/groups/-group_id-/sso_connections/-sso_id-/users/-user_id-)
+
+**More information:** [Remove members from Groups and Orgs using the API](/platform-administration/user-management/user-management-with-the-api/remove-members-from-groups-and-orgs-using-the-api); [Retrieve audit logs of user-initiated activity by API for an Org or Group](/platform-administration/user-management/user-management-with-the-api/retrieve-audit-logs-of-user-initiated-activity-by-api-for-an-org-or-group)
+
+## Groups (v1)
+
+### [List all tags in a group](/developer-tools/snyk-api/reference/groups-v1/list-all-tags-in-a-group)
+
+**More information**: [Project tags](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/project-tags)
+
+### [Delete tag from group](/developer-tools/snyk-api/reference/groups-v1/delete-tag-from-group)
+
+**More information:** [Project tags](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/project-tags)
+
+### [Update group settings](/developer-tools/snyk-api/reference/groups-v1/update-group-settings)
+
+### [View group settings](/developer-tools/snyk-api/reference/groups-v1/view-group-settings)
+
+### [List all roles in a group](/developer-tools/snyk-api/reference/groups-v1/list-all-roles-in-a-group)
+
+**More information:** [Update member roles using the API](/platform-administration/user-management/user-management-with-the-api/update-member-roles-using-the-api);\
+[Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [List all organizations in a group](/developer-tools/snyk-api/reference/groups-v1/list-all-organizations-in-a-group)
+
+**More information:** [Org and group identification for Projects](/developer-tools/snyk-api/api-endpoints-index-and-tips/organization-and-group-identification-for-projects-using-the-api);\
+[Legacy custom mapping](/platform-administration/user-management/single-sign-on-sso-for-authentication-to-snyk/custom-mapping/legacy-custom-mapping);\
+[api-import Creating import targets data for import](/developer-tools/snyk-apps/tool-snyk-api-import/creating-import-targets-data-for-import-command);\
+[Scenario: Retrieve a Project snapshot for every Project in a given Group](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#retrieve-a-project-snapshot-for-every-project-in-a-given-group);\
+[Scenario: Find all Projects affected by a vulnerability](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#find-all-projects-affected-by-a-vulnerability)
+
+### [Add a member to an organization within a group](/developer-tools/snyk-api/reference/groups-v1/add-a-member-to-an-organization-within-a-group)
+
+### [List all members in a group](/developer-tools/snyk-api/reference/groups-v1/list-all-members-in-a-group)
+
+**More information:** [Remove members from Groups and Orgs using the API](/platform-administration/user-management/user-management-with-the-api/remove-members-from-groups-and-orgs-using-the-api);\
+[Scenario: Assign all users in a given list to all the Organizations a company has (all Organizations in a Group)](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#assign-all-users-in-a-given-list-to-all-the-organizations-a-company-has-all-organizations-in-a-group)
+
+## Groups
+
+### [Get a list of org memberships of a group user](/developer-tools/snyk-api/reference/groups/get-list-of-org-memberships-of-a-group-user)
+
+### [Create a group membership for a user with role](/developer-tools/snyk-api/reference/groups/create-a-group-membership-for-a-user-with-role)
+
+### [Get all memberships of the group](/developer-tools/snyk-api/reference/groups/get-all-groups-early-access)
+
+### [Update a role from a group membership](/developer-tools/snyk-api/reference/groups/update-a-role-from-a-group-membership)
+
+### [Delete a membership from a group](/developer-tools/snyk-api/reference/groups/get-all-groups-early-access)
+
+## IacSettings
+
+### [Update the Infrastructure as Code Settings for an org](/developer-tools/snyk-api/reference/groups-v1/add-a-member-to-an-organization-within-a-group)
+
+**More information:** [Use a remote IaC custom rules bundle](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/current-iac-custom-rules/use-iac-custom-rules-with-cli/use-a-remote-iac-custom-rules-bundle)
+
+### [Get the Infrastructure as Code Settings for an org](/developer-tools/snyk-api/reference/iacsettings/get-the-infrastructure-as-code-settings-for-a-group)
+
+### [Update the Infrastructure as Code Settings for a group](/developer-tools/snyk-api/reference/iacsettings/update-the-infrastructure-as-code-settings-for-a-group)
+
+**More information:** [Use a remote IaC custom rules bundle](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/current-iac-custom-rules/use-iac-custom-rules-with-cli/use-a-remote-iac-custom-rules-bundle), [IaC custom rules within a pipeline](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/current-iac-custom-rules/iac-custom-rules-within-a-pipeline);[Use a remote IaC custom rules bundle](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/current-iac-custom-rules/use-iac-custom-rules-with-cli/use-a-remote-iac-custom-rules-bundle)
+
+### [Get the Infrastructure as Code Settings for a group](/developer-tools/snyk-api/reference/iacsettings/get-the-infrastructure-as-code-settings-for-a-group)
+
+## Ignores (v1)
+
+**More information:** [Snyk test and snyk monitor in CI/CD integration](/developer-tools/integrations/snyk-ci-cd-integrations/snyk-ci-cd-integration-deployment-and-strategies/snyk-test-and-snyk-monitor-in-ci-cd-integration)
+
+### [List all ignores](/developer-tools/snyk-api/reference/ignores-v1/list-all-ignores)
+
+### [Replace ignores](/developer-tools/snyk-api/reference/ignores-v1/replace-ignores)
+
+### [Add ignore](/developer-tools/snyk-api/reference/ignores-v1/list-all-ignores)
+
+### [Retrieve ignore](/developer-tools/snyk-api/reference/ignores-v1/list-all-ignores)
+
+**More information:** [Scenario: List all issues including Snyk Code issues in all the Projects in an Organization](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#list-all-issues-including-snyk-code-issues-in-all-the-projects-in-an-organization)
+
+### [Delete ignores](/developer-tools/snyk-api/reference/ignores-v1/list-all-ignores)
+
+## Import Projects (v1)
+
+Projects can be Git repositories, Docker images, containers, configuration files, and much more. For more information, see [Snyk Projects](/scan-fix-and-prevent/scan-with-snyk/snyk-projects); the page includes the [Targets definition](/scan-fix-and-prevent/scan-with-snyk/snyk-projects#target).
+
+A typical import starts with using the endpoint [Import targets](/developer-tools/snyk-api/reference/import-projects-v1/import-targets) to request a target to be processed. Then, use the endpoint [Get import job details](/developer-tools/snyk-api/reference/import-projects-v1/get-import-job-details) to poll the Import Job AP I for further details on completion and resulting Snyk Projects.
+
+### [Import targets](/developer-tools/snyk-api/reference/import-projects-v1/import-targets) and [Get import job details](/developer-tools/snyk-api/reference/import-projects-v1/get-import-job-details)
+
+Note that the `target.owner` is case-sensitive.
+
+For information on when and how you can use Import targets, see [Gain visibility by importing repositories](/implementation-guides/enterprise-implementation-guide/phase-3-gain-visibility) in the Enterprise implementation guide.
+
+If a call to the Import targets endpoint fails, use [Get import job detail](/developer-tools/snyk-api/reference/import-projects-v1/get-import-job-details)s to help determine why. There are two types of failures:
+
+* The repository was rejected for processing, that is, HTTP status code 201 was not returned. This happens if there is an issue Snyk can see quickly for example:
+  * The repository does not exist.
+  * The repository is unreachable by Snyk because the token is invalid or does not have sufficient permissions; there is no default branch.
+* The repository was accepted for processing, that is, the user got back HTTP status code 201 and a url to poll, but no projects were detected or some failed. This may occur because:
+  * There are no Snyk-supported manifests in this repository.
+  * The repository is archived and the Snyk API calls to fetch files fail.
+  * The individual project or manifest had issues during processing. In this case Snyk returns success: false with a message in the log.
+
+The poll results return a message per manifest processed, either `success: true` or `success: false.`
+
+**More information:** [api-import Creating import targets data for import](/developer-tools/snyk-apps/tool-snyk-api-import/creating-import-targets-data-for-import-command);\
+[api-import Kicking off an import](/developer-tools/snyk-apps/tool-snyk-api-import/kicking-off-an-import)
+
+**More information Import targets:**\
+[Configure integrations](/implementation-guides/team-implementation-guide/phase-2-configure-your-organization/configure-integrations) (Enterprise implementation guide, Phase 2);\
+[Import Projects](/implementation-guides/team-implementation-guide/phase-3-gain-visibility/import-projects) (Enterprise implementation guide, Phase 3);\
+[Tool: snyk-api-import](/developer-tools/snyk-apps/tool-snyk-api-import)\
+[api-import Creating import targets data for import](/developer-tools/snyk-apps/tool-snyk-api-import/creating-import-targets-data-for-import-command)\
+[api-import Kicking off an import](/developer-tools/snyk-apps/tool-snyk-api-import/kicking-off-an-import)\
+[Scenario:: Identify and import new repositories only](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#identify-and-import-new-repositories-only)\
+[Scenario: Detect and import new Projects in a repository into a target](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#detect-new-projects-files-in-repositories-and-import-them-into-a-target-in-snyk-on-a-regular-basis)\
+[Scenario: Detect new Projects (files) in repositories and import them into a Target in Snyk on a regular basis](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#detect-new-projects-files-in-repositories-and-import-them-into-a-target-in-snyk-on-a-regular-basis)\
+[Import fresh container images](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#import-fresh-container-images)\
+[Manage code vulnerabilities ](/scan-fix-and-prevent/scan-with-snyk/snyk-code/manage-code-vulnerabilities)(Use: Automate importing multiple repositories)
+
+**More information Get import job details:** [Scenario: Import fresh container images](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#import-fresh-container-images);\
+[Tool: snyk-api-import](/developer-tools/snyk-apps/tool-snyk-api-import)\
+[api-import Creating import targets data for import](/developer-tools/snyk-apps/tool-snyk-api-import/creating-import-targets-data-for-import-command)\
+[api-import Kicking off an import](/developer-tools/snyk-apps/tool-snyk-api-import/kicking-off-an-import)
+
+## Integrations (v1)
+
+### [Add new integration](/developer-tools/snyk-api/reference/integrations-v1/add-new-integration)
+
+**More information:** [Scenario: Rotate or change your Broker token for any reason](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#rotate-or-change-your-broker-token-for-any-reason)
+
+### [List](/developer-tools/snyk-api/reference/integrations-v1/list)
+
+**More information:** [Scenario: For a specific event or time, disable all interactions (pull requests, tests) from Snyk to the code base (source control management)](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#for-a-specific-event-or-time-disable-all-interactions-pull-requests-tests-from-snyk-to-the-code-base);\
+[api-import Creating import targets data for import](/developer-tools/snyk-apps/tool-snyk-api-import/creating-import-targets-data-for-import-command);
+
+### [Get existing integration by type](/developer-tools/snyk-api/reference/integrations-v1/get-existing-integration-by-type)
+
+### [Update existing integration](/developer-tools/snyk-api/reference/integrations-v1/update-existing-integration)
+
+**More information:** [Obtain the required tokens for setup](/platform-administration/snyk-broker/classic-broker/prepare-snyk-broker-for-deployment/obtain-the-tokens-required-to-set-up-snyk-broker);\
+[Scenario: For a specific event or time, disable all interactions (pull requests, tests) from Snyk to the code base (source control management](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#for-a-specific-event-or-time-disable-all-interactions-pull-requests-tests-from-snyk-to-the-code-base); [Examples for the Update existing integration endpoint](/developer-tools/snyk-api/api-endpoints-index-and-tips/examples-for-the-update-existing-integration-endpoint)
+
+### [Update](/developer-tools/snyk-api/reference/integrations-v1/update-integration-settings)
+
+### [Retrieve](/developer-tools/snyk-api/reference/integrations-v1/list)
+
+### [Clone an integration (with settings and credentials)](/developer-tools/snyk-api/reference/integrations-v1/clone-an-integration-with-settings-and-credentials)
+
+**More information:** [Prepare Snyk Broker for deployment](/platform-administration/snyk-broker/classic-broker/prepare-snyk-broker-for-deployment);\
+[Obtain the required tokens for setup](/platform-administration/snyk-broker/classic-broker/prepare-snyk-broker-for-deployment/obtain-the-tokens-required-to-set-up-snyk-broker);\
+Scenario: [Create multiple new Organizations that all have the same settings in a given Group](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#create-multiple-new-organizations-that-all-have-the-same-settings-in-a-given-group)
+
+### [Delete credentials](/developer-tools/snyk-api/reference/integrations-v1/delete-credentials)
+
+### [Switch between broker tokens](/developer-tools/snyk-api/reference/integrations-v1/switch-between-broker-tokens)
+
+### [Provision new broker token](/developer-tools/snyk-api/reference/integrations-v1/provision-new-broker-token)
+
+**More information:** [Obtain the required tokens for setup](/platform-administration/snyk-broker/classic-broker/prepare-snyk-broker-for-deployment/obtain-the-tokens-required-to-set-up-snyk-broker)
+
+## Invites
+
+See also [Invite users](/developer-tools/snyk-api/reference/organizations-v1/invite-users).
+
+### [Invite a user to an organization](/developer-tools/snyk-api/reference/invites/invite-a-user-to-an-organization)
+
+### [List pending user invitation to an organization](/developer-tools/snyk-api/reference/invites/list-pending-user-invitations-to-an-organization)
+
+### [Cancel a pending user invitations to an organization](/developer-tools/snyk-api/reference/invites/cancel-a-pending-user-invitations-to-an-organization)
+
+## Issues
+
+### [List issues for a package](/developer-tools/snyk-api/reference/issues/list-issues-for-a-package)
+
+**More information:** [Dart and Flutter](/supported-languages/supported-languages-list/dart-and-flutter);\
+[Rust](/supported-languages/supported-languages-list/rust):\
+[Guidance for Snyk for C++ page, Alternate testing options section](/supported-languages/supported-languages-list/c-c++#cli-options);\
+[Guidance for Java and Kotlin](/supported-languages/supported-languages-list/java-and-kotlin);\
+[Guidance for JavaScript and Node.js](/supported-languages/supported-languages-list/javascript#unmanaged-javascript);\
+[List issues for a package page](/developer-tools/snyk-api/using-specific-snyk-apis/issues-list-issues-for-a-package)
+
+### [List issues for a given set of packages](/developer-tools/snyk-api/reference/issues/list-issues-for-a-given-set-of-packages-currently-not-available-to-all-customers) (not available to all customers)
+
+### [Get issues by org ID](/developer-tools/snyk-api/reference/issues/get-issues-by-org-id)
+
+As of April, 2025, you can retrieve Snyk Code issues using this endpoint. It has the primary file path and primary region in the `source_location` data in `representations` in `coordinates` for an issue.
+
+**More information:** [Scenario: Bulk ignore issues](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#bulk-ignore-issues);\
+[List all issues including Snyk Code issues in all the Projects in an Organization](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#list-all-issues-including-snyk-code-issues-in-all-the-projects-in-an-organization)
+
+### [Get an issue](/developer-tools/snyk-api/reference/issues/get-an-issue-1) (for an Organization)
+
+### [Get issues by group ID](/developer-tools/snyk-api/reference/issues/get-an-issue-1)
+
+**Note:** Remedies are not included in the response.
+
+As of April, 2025, you can retrieve Snyk Code issues using this endpoint. It has the primary file path and primary region in the `source_location` data in `representations` in `coordinates` for an issue.
+
+Additional information: [Reachability](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/reachability-analysis)
+
+### [Get an issue](/developer-tools/snyk-api/reference/issues/get-an-issue) (for a Group)
+
+## Jira (v1)
+
+### [List all jira issues](/developer-tools/snyk-api/reference/jira-v1/list-all-jira-issues)
+
+**More information:** [Jira integration](/developer-tools/integrations/jira-and-slack-integrations/jira-integration); [Snyk test and snyk monitor in CI/CD integration](/developer-tools/integrations/snyk-ci-cd-integrations/snyk-ci-cd-integration-deployment-and-strategies/snyk-test-and-snyk-monitor-in-ci-cd-integration)
+
+### [Create jira issue](/developer-tools/snyk-api/reference/jira-v1/list-all-jira-issues)
+
+**More information:** [Jira integration](/developer-tools/integrations/jira-and-slack-integrations/jira-integration);\
+[Snyk test and snyk monitor in CI/CD integration](/developer-tools/integrations/snyk-ci-cd-integrations/snyk-ci-cd-integration-deployment-and-strategies/snyk-test-and-snyk-monitor-in-ci-cd-integration)
+
+## Licenses (v1)
+
+### [List all licenses](/developer-tools/snyk-api/reference/licenses-v1/list-all-licenses)
+
+## Monitor (v1)
+
+### [Monitor Dep Graph](/developer-tools/snyk-api/reference/monitor-v1/monitor-dep-graph)
+
+**More information:** [Dep Graph API (Bazel)](/supported-languages/supported-languages-list/bazel#dep-graph-api)
+
+## Organizations (v1)
+
+**More information:** [Webhook events and payloads](/developer-tools/snyk-api/using-specific-snyk-apis/webhooks-apis/webhooks)
+
+### [List all the organizations a user belongs to](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to)
+
+**More information:** [Organization and Group identification for Projects using the API](/developer-tools/snyk-api/api-endpoints-index-and-tips/organization-and-group-identification-for-projects-using-the-api);\
+[Scenario: Rotate or change your Broker token for any reason](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#rotate-or-change-your-broker-token-for-any-reason)
+
+### [Create a new organization](/developer-tools/snyk-api/reference/organizations-v1/create-a-new-organization)
+
+**More information:** [Create a template Organization](/implementation-guides/enterprise-implementation-guide/create-a-template-organization)\
+[api-import: Creating organizations in Snyk](/developer-tools/snyk-apps/tool-snyk-api-import/creating-organizations-in-snyk);\
+[Scenario: Create multiple new Organizations that all have the same settings in a given Group](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#create-multiple-new-organizations-that-all-have-the-same-settings-in-a-given-group)
+
+### [Remove organization](/developer-tools/snyk-api/reference/organizations-v1/remove-organization)
+
+### [Update organization settings](/developer-tools/snyk-api/reference/organizations-v1/update-organization-settings)
+
+The only editable attribute of Update organization settings is `requestAccess`.
+
+**More information:** [Scenario: Create multiple new Organizations that all have the same settings in a given Group](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#create-multiple-new-organizations-that-all-have-the-same-settings-in-a-given-group)
+
+### [View organization settings](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to)
+
+**More information:** [Scenario: Create multiple new Organizations that all have the same settings in a given Group](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#create-multiple-new-organizations-that-all-have-the-same-settings-in-a-given-group)
+
+### [Provision a user to the organization](/developer-tools/snyk-api/reference/organizations-v1/provision-a-user-to-the-organization)
+
+**More information:** [Provision users to Organizations using the AP](/platform-administration/user-management/user-management-with-the-api/provision-users-to-organizations-using-the-api):\
+[Scenario: Add users to organizations at scale ahead of the first login](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#add-users-to-organizations-at-scale-ahead-of-the-first-login)
+
+### [List pending user provisions](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to)
+
+**More information:** [Provision users to Organizations using the API](/platform-administration/user-management/user-management-with-the-api/provision-users-to-organizations-using-the-api)
+
+### [Delete pending user provision](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to)
+
+**More information:** [Provision users to Organizations using the API](/platform-administration/user-management/user-management-with-the-api/provision-users-to-organizations-using-the-api)
+
+### [Set notification settings](/developer-tools/snyk-api/reference/organizations-v1/set-notification-settings)
+
+**More information:** [api-import Creating import targets data for import](/developer-tools/snyk-apps/tool-snyk-api-import/creating-import-targets-data-for-import-command);\
+[Tool: snyk-api-import](/developer-tools/snyk-apps/tool-snyk-api-import);
+
+### [Get organization notification settings](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to)
+
+### [List members](/developer-tools/snyk-api/reference/organizations-v1/list-members)
+
+**More information:** [Update member roles using the API](/platform-administration/user-management/user-management-with-the-api/update-member-roles-using-the-api); [Remove members from Groups and Orgs using the API](/platform-administration/user-management/user-management-with-the-api/remove-members-from-groups-and-orgs-using-the-api)
+
+### [Update a member in the organization](/developer-tools/snyk-api/reference/organizations-v1/update-a-member-in-the-organization)
+
+**More information:** [User role management](/platform-administration/user-management/user-role-management)
+
+### [Remove a member from the organization](/developer-tools/snyk-api/reference/organizations-v1/list-all-the-organizations-a-user-belongs-to)
+
+**More information:** [Remove members from Groups and Orgs using the API](/platform-administration/user-management/user-management-with-the-api/remove-members-from-groups-and-orgs-using-the-api);\
+[User role management](/platform-administration/user-management/user-role-management)
+
+### [Update a member's role in the organization](/developer-tools/snyk-api/reference/organizations-v1/update-a-members-role-in-the-organization) {#update-a-members-role-in-the-organization}
+
+**More information:** [User role management](/platform-administration/user-management/user-role-management); [Update member roles using the API](/platform-administration/user-management/user-management-with-the-api/update-member-roles-using-the-api)
+
+### [Invite users](/developer-tools/snyk-api/reference/organizations-v1/invite-users)
+
+**More information:** [Update member roles using the API](/platform-administration/user-management/user-management-with-the-api/update-member-roles-using-the-api);\
+[Scenario: Assign all users in a given list to all the Organizations a company has (all Organizations in a Group)](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#assign-all-users-in-a-given-list-to-all-the-organizations-a-company-has-all-organizations-in-a-group)
+
+## Orgs (GA and beta)
+
+### [List accessible organizations](/developer-tools/snyk-api/reference/orgs/list-accessible-organizations)
+
+**More information:** [Prerequisites for Snyk Apps](/developer-tools/snyk-api/using-specific-snyk-apis/snyk-apps-apis/prerequisites-for-snyk-apps);\
+[Organization and Group identification for Projects using the API](/developer-tools/snyk-api/api-endpoints-index-and-tips/organization-and-group-identification-for-projects-using-the-api)
+
+### [Update organization](/developer-tools/snyk-api/reference/orgs/update-organization)
+
+### [Create a org membership for a user with role](/developer-tools/snyk-api/reference/orgs/create-a-org-membership-for-a-user-with-role)
+
+### [Get all memberships of the org](/developer-tools/snyk-api/reference/orgs/list-all-organizations-in-group)
+
+### [Update a org membership for user with role](/developer-tools/snyk-api/reference/orgs/update-a-org-membership-for-a-user-with-role)
+
+### [List all organizations in a group](/developer-tools/snyk-api/reference/orgs/list-all-organizations-in-group) {#list-all-organizations-in-a-group-1}
+
+### [Get an ORG](https://apidocs.snyk.io/?version=2024-10-15#get-/orgs/-org_id-) (beta)
+
+**More information:** [Org and group identification for Projects](/developer-tools/snyk-api/api-endpoints-index-and-tips/organization-and-group-identification-for-projects-using-the-api)
+
+## Projects (v1)
+
+**More information:** [Project type responses from API](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-type-responses-from-the-api);\
+[Webhook events and payloads](/developer-tools/snyk-api/using-specific-snyk-apis/webhooks-apis/webhooks)
+
+### [Update a project](/developer-tools/snyk-api/reference/projects-v1/update-a-project)
+
+### [Retrieve a single project](/developer-tools/snyk-api/reference/projects-v1/retrieve-a-single-project)
+
+**More information:** [Project type responses from the API](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-type-responses-from-the-api)
+
+### [Delete a project](/developer-tools/snyk-api/reference/projects-v1/retrieve-a-single-project)
+
+More information: [Project type responses from the API](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-type-responses-from-the-api); [Scenario: Import fresh container images](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#import-fresh-container-images)
+
+### [Add a tag to a project](/developer-tools/snyk-api/reference/projects-v1/add-a-tag-to-a-project)
+
+**More information:** [Project tags](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/project-tags); [Set up Insights: Associating Snyk Open Source, Code, and Container Projects](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/set-up-insights/set-up-insights-associating-snyk-open-source-code-and-container-projects);\
+[Scenario: Rotate or change your Broker token for any reason](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#rotate-or-change-your-broker-token-for-any-reason)
+
+### [Remove a tag from a project](/developer-tools/snyk-api/reference/projects-v1/remove-a-tag-from-a-project)
+
+**More information:** [Project tags](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/project-tags)
+
+### [Update project settings](/developer-tools/snyk-api/reference/projects-v1/update-project-settings)
+
+### [List project settings](/developer-tools/snyk-api/reference/projects-v1/retrieve-a-single-project)
+
+### [Delete project settings](/developer-tools/snyk-api/reference/projects-v1/retrieve-a-single-project)
+
+### [Move project to a different organization](/developer-tools/snyk-api/reference/projects-v1/move-project-to-a-different-organization)
+
+**More informatiion:** [Scenario: Move projects from one organization to another](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#move-projects-from-one-organization-to-another)
+
+### [List all project issue paths](/developer-tools/snyk-api/reference/projects-v1/list-all-project-issue-paths)
+
+**More information:** [Project issue paths API endpoints](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-issue-paths-api-endpoints)
+
+### [Get Project dependency graph](/developer-tools/snyk-api/reference/projects-v1/get-project-dependency-graph)
+
+### [Deactivate](/developer-tools/snyk-api/reference/projects-v1/deactivate-a-project) (a project)
+
+### [Applying (project) attributes](/developer-tools/snyk-api/reference/projects-v1/applying-attributes)
+
+By using the API endpoint Applying attributes, you can set attributes for Snyk Projects including business criticality, lifecycle stage, and environment once the project has been created . To do so:
+
+* Import the project using the API endpoint [Import targets](/developer-tools/snyk-api/reference/import-projects-v1/import-targets).
+* Get the status API ID from [Import targets](/developer-tools/snyk-api/reference/import-projects-v1/import-targets).
+* Poll using the endpoint [Import job details](/developer-tools/snyk-api/reference/import-projects-v1/get-import-job-details) until all imports have completed.
+* Parse the project IDs from the `projectURL` field.
+* Use the endpoint [Applying attributes](/developer-tools/snyk-api/reference/projects-v1/applying-attributes) to set the project attributes.
+
+**More information:** [Project attributes](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/project-attributes)
+
+### [List all Aggregated (Project) issues](/developer-tools/snyk-api/reference/projects-v1/list-all-aggregated-issues)
+
+The Snyk V1 API endpoint [List all aggregated issues](/developer-tools/snyk-api/reference/projects-v1/list-all-aggregated-issues) returns an array of `ignoreReasons` for each vulnerability. This happens because ignores implemented using the CLI and API are path-based and thus potentially could have different `ignoreReasons` for different paths. Because List all aggregated issues returns only one issue for all paths, the entire set of reasons is returned. Snyk groups issues together by their identifier, so one response for the List all aggregated issues endpoint could correspond to the same issue across multiple paths. Thus the `ignoredReason` is across all issues that are aggregated and applies to that single grouped issue.
+
+**More information:** [Scenario: List all issues including Snyk Code issues in all the Projects in an Organization](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#list-all-issues-including-snyk-code-issues-in-all-the-projects-in-an-organization)
+
+### [Activate](/developer-tools/snyk-api/reference/projects-v1/activate-a-project) (a project)
+
+## Projects
+
+### [List all Projects for an Org with the given Org ID](/developer-tools/snyk-api/reference/projects/list-all-projects-for-an-org-with-the-given-org-id)
+
+The query-string parameter for types is optional. The endpoint does not enforce specific project types and will return `no matching projects` if you enter a string that does not match a requested project type. See [Project type responses from the AP](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-type-responses-from-the-api)I for a list of project types.
+
+**More information:** [Slack app (for Jira integration)](/developer-tools/integrations/jira-and-slack-integrations/slack-app) (Use: Find your Project ID);\
+[Snyk Projects](/scan-fix-and-prevent/scan-with-snyk/snyk-projects);\
+[Project information](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/project-information);\
+[Project attributes](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/project-attributes);\
+[Scenario: Find all Projects affected by a vulnerability](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#find-all-projects-affected-by-a-vulnerability);\
+[Scenario: List all issues including Snyk Code issues in all the Projects in an Organization](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#list-all-issues-including-snyk-code-issues-in-all-the-projects-in-an-organization);\
+[Scenario: Bulk ignore issues](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#bulk-ignore-issues);\
+[Scenario: Tag all Projects in Snyk](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#tag-all-projects-in-snyk);\
+[Scenario: Import fresh container images](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#import-fresh-container-images);\
+[Scenario: Detect and import new Projects in a repository into a target](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#detect-new-projects-files-in-repositories-and-import-them-into-a-target-in-snyk-on-a-regular-basis)
+
+### [Updates project by project ID](/developer-tools/snyk-api/reference/projects/updates-project-by-project-id)
+
+**More information:** [View and edit Project settings](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/view-and-edit-project-settings);\
+[Start scanning](/getting-started-guides/start-scanning) (Use: Set test frequency)
+
+### [Get project by project ID](/developer-tools/snyk-api/reference/projects/list-all-projects-for-an-org-with-the-given-org-id)
+
+### [Delete project by project ID](/developer-tools/snyk-api/reference/projects/list-all-projects-for-an-org-with-the-given-org-id)
+
+## Pull request templates
+
+### [Create or update pull request template for group](/developer-tools/snyk-api/reference/pull-request-templates/create-or-update-pull-request-template-for-group)
+
+**More information:** [Create and manage a custom PR template using the API](/scan-fix-and-prevent/fix/snyk-pull-or-merge-requests/customize-pr-templates/apply-a-custom-pr-template#create-and-manage-a-custom-pr-template-using-the-api)
+
+### [Get pull request template for group](/developer-tools/snyk-api/reference/pull-request-templates/get-pull-request-template-for-group)
+
+### [Delete pull request template for group](/developer-tools/snyk-api/reference/pull-request-templates/get-pull-request-template-for-group)
+
+## Reporting API (v1)
+
+The V1 Reporting endpoints support only Snyk legacy reporting, not the latest release. Thus, these endpoints are not available in single-tenant implementations or in the multi-tenant regions US-02, EU, and AU. In those regions, use the [Issues](/developer-tools/snyk-api/reference/issues/get-issues-by-group-id) REST API.
+
+The V1 Reporting API underlies Snyk legacy reporting. Using the V1 Reporting API, you can find answers to questions like how many issues your Organization has, or how many tests have been conducted in a given time period.
+
+The rate limit is up to 70 requests per minute, per user. For all requests above the limit, the response will have the status code `429: Too many requests`, until requests stop for the duration of the rate-limiting interval (one minute). For more information see [Rate limiting for V1 API](/developer-tools/snyk-api/v1-api#rate-limiting).
+
+**More information:** [Dependencies and licenses](/scan-fix-and-prevent/prevent/dependencies-and-licenses)
+
+### [Get list of issues](/developer-tools/snyk-api/reference/reporting-api-v1/get-list-of-issues)
+
+See notes for [Get list of latest issues](/developer-tools/snyk-api/api-endpoints-index-and-tips#get-list-of-latest-issues).
+
+### [Get list of latest issues](/developer-tools/snyk-api/reference/reporting-api-v1/get-list-of-latest-issues)
+
+To list all Projects that have a vulnerability linked to a CVE, use the capability to filter on strings with the reporting endpoints [Get list of latest issues](/developer-tools/snyk-api/reference/reporting-api-v1/get-list-of-latest-issues) and [Get List of issues](/developer-tools/snyk-api/reference/reporting-api-v1/get-list-of-issues). Filter by the identifier attribute.
+
+To get a list of issues that have been fixed, use the endpoint [Get list of latest issues](/developer-tools/snyk-api/reference/reporting-api-v1/get-list-of-latest-issues) and filter by `“isFixed”: true` in the request body. This endpoint also provides a [list of all IaC issues](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/view-snyk-iac-issue-reports#api-access-to-iac-issues).
+
+**More information:** [Priority score](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/priority-score);\
+[View Snyk IaC issue reports](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/view-snyk-iac-issue-reports);\
+[Scenario: Retrieve a Project snapshot for every Project in a given Group](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#retrieve-a-project-snapshot-for-every-project-in-a-given-group);\
+[Scenario: Bulk ignore issues](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#bulk-ignore-issues)**More information:** [Find all Projects affected by a vulnerability](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#find-all-projects-affected-by-a-vulnerability)
+
+### [Get test counts](/developer-tools/snyk-api/reference/reporting-api-v1/get-test-counts)
+
+### [Get project counts](/developer-tools/snyk-api/reference/reporting-api-v1/get-project-counts)
+
+### [Get latest project counts](/developer-tools/snyk-api/reference/reporting-api-v1/get-latest-project-counts)
+
+### [Get issue counts](/developer-tools/snyk-api/reference/reporting-api-v1/get-issue-counts)
+
+### [Get latest issue counts](/developer-tools/snyk-api/reference/reporting-api-v1/get-latest-issue-counts)
+
+## SBOM (GA and beta)
+
+**More information:** [Rust](/supported-languages/supported-languages-list/rust); [SBOM test endpoints](/developer-tools/snyk-api/using-specific-snyk-apis/sbom-apis/rest-api-endpoint-test-an-sbom-document-for-vulnerabilities)
+
+### [Get a project’s SBOM document](/developer-tools/snyk-api/reference/sbom/get-a-projects-sbom-document) {#get-a-projects-sbom-document}
+
+**More information:** [Get a project’s SBOM document](/developer-tools/snyk-api/using-specific-snyk-apis/sbom-apis/rest-api-get-a-projects-sbom-document)
+
+### [Create an SBOM test run](https://apidocs.snyk.io/?version=2024-10-15#post-/orgs/-org_id-/sbom_tests) (beta)
+
+**More information:** [Test an SBOM document for vulnerabilities](/developer-tools/snyk-api/using-specific-snyk-apis/sbom-apis/rest-api-endpoint-test-an-sbom-document-for-vulnerabilities)
+
+### [Gets an SBOM test run status](https://apidocs.snyk.io/?version=2024-10-15#get-/orgs/-org_id-/sbom_tests/-job_id-) (beta)
+
+### [Gets an SBOM test run result](https://apidocs.snyk.io/?version=2024-10-15#get-/orgs/-org_id-/sbom_tests/-job_id-/results) (beta)
+
+**More information:** [Test an SBOM document for vulnerabilities](/developer-tools/snyk-api/using-specific-snyk-apis/sbom-apis/rest-api-endpoint-test-an-sbom-document-for-vulnerabilities)
+
+## SastSettings
+
+### [Enable/Disable the Snyk Code settings for an org](/developer-tools/snyk-api/reference/sastsettings/enabledisable-the-snyk-code-settings-for-an-org) {#enable-disable-the-snyk-code-settings-for-an-org}
+
+**More information:** [Enable Snyk Code](/implementation-guides/enterprise-implementation-guide/create-a-template-organization/connect-your-development-tools#enable-snyk-code)
+
+### [Retrieves the SAST settings for an org](/developer-tools/snyk-api/reference/sastsettings/retrieves-the-sast-settings-for-an-org)
+
+## ServiceAccounts
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api); [Choose a service account type to use with Snyk APIs](/platform-administration/service-accounts/choose-a-service-account-type-to-use-with-snyk-apis)
+
+### [Create a service account for an organization](/developer-tools/snyk-api/reference/serviceaccounts/create-a-service-account-for-an-organization)
+
+**More information:** [Service accounts using OAuth 2.0](/platform-administration/service-accounts/service-accounts-using-oauth-2.0);\
+[Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Get a list of organization service accounts](/developer-tools/snyk-api/reference/serviceaccounts/get-a-list-of-group-service-accounts)
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Update an organization service account](/developer-tools/snyk-api/reference/serviceaccounts/update-an-organization-service-account)
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Get an organization service account](/developer-tools/snyk-api/reference/serviceaccounts/get-a-list-of-group-service-accounts)
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Delete a service account in an organization](/developer-tools/snyk-api/reference/serviceaccounts/get-a-list-of-group-service-accounts)
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Manage an organization service account’s client secret](/developer-tools/snyk-api/reference/serviceaccounts/manage-an-organization-service-accounts-client-secret) {#manage-an-organization-service-accounts-client-secret}
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Create a service account for a group](/developer-tools/snyk-api/reference/serviceaccounts/create-a-service-account-for-a-group)
+
+**More information:** [Service accounts using OAuth 2.0](/platform-administration/service-accounts/service-accounts-using-oauth-2.0);\
+[Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Get a list of group service accounts](/developer-tools/snyk-api/reference/serviceaccounts/get-a-list-of-group-service-accounts)
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Update a group service account](/developer-tools/snyk-api/reference/serviceaccounts/update-a-group-service-account)
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Get a group service account](/developer-tools/snyk-api/reference/serviceaccounts/get-a-list-of-group-service-accounts)
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Delete a group service account](/developer-tools/snyk-api/reference/serviceaccounts/update-a-group-service-account)
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+### [Manage a group service account’s client secret](/developer-tools/snyk-api/reference/serviceaccounts/manage-a-group-service-accounts-client-secret) {#manage-a-group-service-accounts-client-secret}
+
+**More information:** [Manage service accounts using the Snyk API](/platform-administration/service-accounts/manage-service-accounts-using-the-snyk-api)
+
+## SlackSettings
+
+**More information:** [Slack app (for Jira integration)](/developer-tools/integrations/jira-and-slack-integrations/slack-app)
+
+### [Create new Slack notification default settings](/developer-tools/snyk-api/reference/slacksettings/create-new-slack-notification-default-settings)
+
+### [Get Slack integration default notification settings](/developer-tools/snyk-api/reference/slacksettings/get-slack-integration-default-notification-settings)
+
+### [Remove the given Slack App integration](/developer-tools/snyk-api/reference/slacksettings/get-slack-integration-default-notification-settings)
+
+### [Slack notification settings override for projects](/developer-tools/snyk-api/reference/slacksettings/slack-notification-settings-overrides-for-projects)
+
+**More information:** [Slack app (JIra integration)](/developer-tools/integrations/jira-and-slack-integrations/slack-app) (Use: List all Slack notification customizations for a project);\
+[api-import Creating orgnizations in Snyk](/developer-tools/snyk-apps/tool-snyk-api-import/creating-organizations-in-snyk);\\
+
+### [Create a new Slack settings override for a given project](/developer-tools/snyk-api/reference/slacksettings/create-a-new-slack-settings-override-for-a-given-project)
+
+**More information:** [Slack app(for Jira integration)](/developer-tools/integrations/jira-and-slack-integrations/slack-app) (Use: Create a Slack notification customization for a Project)
+
+### [Update Slack notification settings for a project](/developer-tools/snyk-api/reference/slacksettings/get-slack-integration-default-notification-settings)
+
+**More information:** [Slack app (Jira integration)](/developer-tools/integrations/jira-and-slack-integrations/slack-app) (Use: Update a Slack notification customization for a Project)
+
+### [Remove Slack settings override for a project](/developer-tools/snyk-api/reference/slacksettings/get-slack-integration-default-notification-settings)
+
+**More information:** [Slack app (for Jira integration)](/developer-tools/integrations/jira-and-slack-integrations/slack-app) (Use: Delete a Slack notification customization for a Project)
+
+## Slack
+
+### [Get a list of Slack channels](/developer-tools/snyk-api/reference/slack/get-a-list-of-slack-channels)
+
+### [Get Slack Channel name by Slack Channel ID](/developer-tools/snyk-api/reference/slack/get-slack-channel-name-by-slack-channel-id)
+
+## Snapshots (v1)
+
+### [List all project snapshots](/developer-tools/snyk-api/reference/snapshots-v1/list-all-project-snapshots)
+
+### [List all project snapshot issue paths](/developer-tools/snyk-api/reference/snapshots-v1/list-all-project-snapshot-issue-paths)
+
+**More information:** [Project issue paths API endpoints](/developer-tools/snyk-api/api-endpoints-index-and-tips/project-issue-paths-api-endpoints)
+
+### [List all project snapshot aggregated issues](/developer-tools/snyk-api/reference/snapshots-v1/list-all-project-snapshot-aggregated-issues)
+
+## Targets
+
+### [Get targets by org ID](/developer-tools/snyk-api/reference/targets/get-targets-by-org-id)
+
+**More information:** [Target definition on the Snyk Projects page](/scan-fix-and-prevent/scan-with-snyk/snyk-projects#target);\
+[Scenario: Identify and import new repositories only](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#detect-new-projects-files-in-repositories-and-import-them-into-a-target-in-snyk-on-a-regular-basis);\
+[Scenario: Detect new Projects (files) in repositories and import them into a Target in Snyk on a regular basis](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#identify-and-import-new-repositories-only)
+
+### [Get target by target ID](/developer-tools/snyk-api/reference/targets/get-target-by-target-id)
+
+This endpoint retrieves a list of Snyk Targets, which is used if you want to delete Targets by target ID.
+
+### [Delete target by target ID](/developer-tools/snyk-api/reference/targets/get-targets-by-org-id)
+
+This endpoint deletes the specified Targets and also deletes all the Projects in those Targets automatically.
+
+## Test (v1)
+
+**More information:** [Guidance for Java and Kotlin](/supported-languages/supported-languages-list/java-and-kotlin);\
+[Start scanning](/getting-started-guides/start-scanning);\
+[Scan open-source libraries and licenses](/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/scan-open-source-libraries-and-licenses)
+
+### [Test package.json & yarn-lock file](/developer-tools/snyk-api/reference/test-v1/test-packagejson-yarnlock-file) {#test-package.json-and-yarn-lock-file}
+
+### [Test sbt file](/developer-tools/snyk-api/reference/test-v1/test-sbt-file)
+
+### [sbt\_Test for issues in a public package by group id, artifact id and version](/developer-tools/snyk-api/reference/test-v1/sbt_test-for-issues-in-a-public-package-by-group-id-artifact-id-and-version)
+
+### [Test gemfile.lock file](/developer-tools/snyk-api/reference/test-v1/test-gemfilelock-file) {#test-gemfile.lock-file}
+
+### [Test for issues in a public gem by name and version](/developer-tools/snyk-api/reference/test-v1/test-for-issues-in-a-public-gem-by-name-and-version)
+
+### [Test requirements.txt file](/developer-tools/snyk-api/reference/test-v1/test-requirementstxt-file) (pip) {#test-requirements.txt-file-pip}
+
+### [Pip\_Test for issues in a public (pip) package by name and version](/developer-tools/snyk-api/reference/test-v1/pip_test-for-issues-in-a-public-package-by-name-and-version)
+
+### [Test package.json & package-lock.json file](/developer-tools/snyk-api/reference/test-v1/test-packagejson-package-lockjson-file) {#test-package.json-and-package-lock.json-file}
+
+### [Test for issues in a public package by name and version](/developer-tools/snyk-api/reference/test-v1/test-for-issues-in-a-public-package-by-name-and-version) (npm)
+
+**More information:** [Guidance for JavaScript and Node.js](/supported-languages/supported-languages-list/javascript#unmanaged-javascript)
+
+### [Test maven file](/developer-tools/snyk-api/reference/test-v1/test-maven-file)
+
+### [Test for issues in a public package by group id, artifact id and version](/developer-tools/snyk-api/reference/test-v1/test-for-issues-in-a-public-package-by-group-id-artifact-id-and-version) (Maven)
+
+**More information:** [Guidance for Java and Kotlin](/supported-languages/supported-languages-list/java-and-kotlin)
+
+### [Test gradle file](/developer-tools/snyk-api/reference/test-v1/test-gradle-file)
+
+### [Test for issues in a public package by group, name and version](/developer-tools/snyk-api/reference/test-v1/test-for-issues-in-a-public-package-by-group-name-and-version) (Gradle)
+
+### [Test vendor.json file](/developer-tools/snyk-api/reference/test-v1/test-vendorjson-file) {#test-vendor.json-file}
+
+### [Test Gopkg.toml & Gopkg.lock File](/developer-tools/snyk-api/reference/test-v1/test-gopkgtoml-gopkglock-file) {#test-gopkg.toml-and-gopkg.lock-file}
+
+### [Test Dep Graph](/developer-tools/snyk-api/reference/test-v1/test-dep-graph)
+
+**More information:** [Dep Graph API](/supported-languages/supported-languages-list/bazel#dep-graph-api) (Bazel);\
+[Unmanaged JavaScript](/supported-languages/supported-languages-list/javascript#unmanaged-javascript);\
+[Start scanning](/getting-started-guides/start-scanning)
+
+### [Test composer.json & composer.lock file](/developer-tools/snyk-api/reference/test-v1/test-composerjson-composerlock-file) {#test-composer.json-and-composer.lock-file}
+
+## Users (v1)
+
+### [Get user details](/developer-tools/snyk-api/reference/users-v1/get-user-details)
+
+### [Get My Details](/developer-tools/snyk-api/reference/users-v1/get-my-details)
+
+### [Modify organization notification settings](/developer-tools/snyk-api/reference/users-v1/modify-organization-notification-settings)
+
+### [Get organization notification settings](/developer-tools/snyk-api/reference/users-v1/get-user-details) {#get-organization-notification-settings-1}
+
+### [Modify project notification settings](/developer-tools/snyk-api/reference/users-v1/modify-project-notification-settings)
+
+### [Get project notification settings](/developer-tools/snyk-api/reference/users-v1/get-user-details)
+
+## Users
+
+### [My User Details](/developer-tools/snyk-api/reference/users/update-a-users-role-in-a-group-early-access)
+
+### [Update a user’s role in a group](https://apidocs.snyk.io/?version=2024-10-15#patch-/groups/-group_id-/users/-id-) (beta) {#update-a-users-role-in-a-group-beta}
+
+Note: Use this endpoint to remove users from a group.
+
+**More information:** [Remove members from Groups and Orgs using the API](/platform-administration/user-management/user-management-with-the-api/remove-members-from-groups-and-orgs-using-the-api)
+
+### [Get user by ID](https://apidocs.snyk.io/?version=2024-10-15#get-/orgs/-org_id-/users/-id-) (beta)
+
+## Webhooks (v1)
+
+### [Create a webhook](/developer-tools/snyk-api/reference/webhooks-v1/create-a-webhook)
+
+**More information:** [Scenario: For a specific event or time, disable all interactions (pull requests, tests) from Snyk to the code base (source control management)](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#for-a-specific-event-or-time-disable-all-interactions-pull-requests-tests-from-snyk-to-the-code-base)
+
+### [List webhooks](/developer-tools/snyk-api/reference/webhooks-v1/list-webhooks)
+
+**More information:**
+
+### [Retrieve a webhook](/developer-tools/snyk-api/reference/webhooks-v1/retrieve-a-webhook)
+
+### [Delete a webhook](/developer-tools/snyk-api/reference/webhooks-v1/list-webhooks)
+
+**More information:** [Scenario: For a specific event or time, disable all interactions (pull requests, tests) from Snyk to the code base (source control management](/developer-tools/snyk-api/api-endpoints-index-and-tips/scenarios-for-using-the-snyk-api#for-a-specific-event-or-time-disable-all-interactions-pull-requests-tests-from-snyk-to-the-code-base)
+
+### [Ping a webhook](/developer-tools/snyk-api/reference/webhooks-v1/ping-a-webhook)

@@ -1,0 +1,108 @@
+---
+title: "Manage users in a Group"
+description: "How to manage members of a Snyk Group, available on Enterprise plans"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Manage users in a Group
+
+<Info>
+
+**Feature availability**
+
+Groups are available only for Enterprise plans. For more information, see [plans and pricing](https://snyk.io/plans/).
+
+</Info>
+
+Managing Group members requires the **Group Admin** role. Being a Group Member does not grant the rights to change Group membership.
+
+Select the **Group** where you want to manage users and the **Members** menu option to manage your Group members.
+
+As a Group Admin you can do the following:
+
+* [View Group and Organization members](/platform-administration/snyk-hierarchy/groups/manage-users-in-a-group#view-group-and-organization-members)
+* [View individual members](/platform-administration/snyk-hierarchy/groups/manage-users-in-a-group#view-individual-members)
+* [Promote a Group member to a Group admin](/platform-administration/snyk-hierarchy/groups/manage-users-in-a-group#promote-a-group-member-to-a-group-admin)
+* [Delete Group members](/platform-administration/snyk-hierarchy/groups/manage-users-in-a-group#delete-group-members)
+* [Filter and sort views](/platform-administration/snyk-hierarchy/groups/manage-users-in-a-group#filter-and-sort-views-of-group-members)
+
+<Warning>
+
+You cannot add external users directly to Groups; you must first add them to an Organization, and then to a Group. For more information, see [Manage users in Organizations](/platform-administration/snyk-hierarchy/organizations/manage-users-in-organizations) for details.
+
+</Warning>
+
+### View Group and Organization members
+
+On the Group members page, you can see all the members associated with your Group, their roles and authentication type, the number of Organizations they are members of, and the date they joined.
+
+There are two standard roles available at the Group level, **Group Member** and **Group Admin**.
+
+<Info>
+
+Group Admins have all Snyk permissions; see [Pre-defined user roles](/platform-administration/user-management/pre-defined-roles). However, being a Group Member does not directly grant the user any rights. To have rights, users must be added as Organization members or promoted to Group Admin.
+
+</Info>
+
+<Frame caption="View Group members"><img src="/images/platform-administration/members-view-group-users.png" alt="View Group members" /></Frame>
+
+### View individual members
+
+Click the line for each member to view the Group member details for that member.
+
+If the user is a **Group Member**, you can see the user's role in each Organization where that user is a member. You can also see when the user was added and the user's authentication method.
+
+A Group Member can have different roles in different Organizations. You can filter by role. You can also remove a user from a Group or Organization by using the available delete buttons.
+
+<Frame caption="Group member details"><img src="/images/platform-administration/group-member-details.png" alt="Group member details" /></Frame>
+
+Users with the Group Admin role have access to all Organizations in that Group, with the same access level as the Organization Admin role in these Organizations. You cannot change the role of a Group admin in a specific Organization, or delete a Group admin from one or more Organizations. However, you can remove a Group Admin from the Group using the **Remove from group** option
+
+### Promote a Group Member to a Group Admin
+
+You can promote a Group Member to a Group Admin by selecting the **role** dropdown next to the user's name and choosing the Group Admin role.
+
+<Frame caption="Promote to Group Admin"><img src="/images/platform-administration/group-member-change-role.png" alt="Promote to Group Admin" /></Frame>
+
+<Warning>
+
+If the user you want to promote to Group Admin is not already a part of your Group, you must first add that user as a member of at least one Organization; see [Add Members](/platform-administration/snyk-hierarchy/organizations/manage-users-in-organizations#add-users) on the Manage users in Organizations page. The user then appears on the Group members page with the role of Group Member. You can then promote the user to Group Admin.
+
+</Warning>
+
+### Delete Group members
+
+To delete a member from the Group:
+
+1. Click the trash icon next to the user.
+2. Click **Delete member** from the Group you are managing.
+
+Snyk removes the user from the Group and from every Organization in the Group, so they lose access to the Group, its Organizations, and their Projects. The user no longer appears on the Group members page.
+
+<Info>
+
+To delete a Group membership using the API, set `cascade=true`. Without it, the request fails with a `409` error while the user is still a member of an Organization in the Group.
+
+</Info>
+
+### Filter and sort views of Group members
+
+#### Filter views
+
+On the Group members page, click the filter icon to expand the filter sidebar so you can filter the members displayed by role or authentication method:
+
+<Frame caption="Filter by role or authentication method"><img src="/images/platform-administration/group-member-filters.png" alt="Filter by role or authentication method" /></Frame>
+
+#### Sort views
+
+You can sort by name, authentication method, role, and date joined.
+
+You can sort user views by clicking on the column heading:
+
+<Frame caption="Group members column headings"><img src="/images/platform-administration/group-members-column-sort.png" alt="Group members column headings" /></Frame>

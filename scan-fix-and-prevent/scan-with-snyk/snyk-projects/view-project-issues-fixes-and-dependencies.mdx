@@ -1,0 +1,66 @@
+---
+title: "View Project issues, fixes, and dependencies"
+description: "How to view Project issues, fixes, and dependencies"
+nav_context: "classic"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## View Project issues, fixes, and dependencies
+
+The following Project information is available on the Snyk Web UI:
+
+* [Issues](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/view-project-issues-fixes-and-dependencies#view-issues): the number of vulnerabilities and Open Source license issues
+* [Fixes](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/view-project-issues-fixes-and-dependencies#view-fixes): fix advice
+* [Dependencies](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/view-project-issues-fixes-and-dependencies#view-dependencies): for Open Source, the total number of direct and transitive (nested) dependencies
+
+### View issues
+
+The Project details page displays Issue cards on the **Issues** tab. The information provided includes vulnerabilities and Open Source license issues.
+
+<Frame caption="Project details Issues tab and filters in environments with Fix advice available"><img src="/images/scan-fix-and-prevent/os-fix-vulns-issues-in-project.png" alt="Project details Issues tab and filters" /></Frame>
+
+Use the filters in the panel to the left to narrow the search for issues. Select the checkboxes to filter issues by **Issue type**, **Severity**, **Fixability**, **Exploit Maturity**, and **Status**. You can also edit the **Priority Score** slider to change the range displayed; the default is 0 to 1000.
+
+Issue details are shown on issue cards in the main area, sorted by priority score. See [Issue card information](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/issue-card-information) for more details.
+
+<Info>
+
+Snyk provides features to fix issues identified during scanning. See [Fix your vulnerabilities](/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/manage-vulnerabilities/fix-your-vulnerabilities) for more details.
+
+</Info>
+
+### View dependency details
+
+Scroll to a dependency and the listed issues to view details, including the max and individual [risk scores](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/risk-score) (or [priority score](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/priority-score)).
+
+The Severity icon in front of the dependency title shows the maximum severity associated with the dependency. In this example, there are listed issues with medium or high severity, so the maximum severity for the dependency is high.
+
+The score associated with the dependency title is the maximum of all listed issues under that dependency. This will show as either [Risk Score](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/risk-score) if you are opted-in to the Early Access feature, or [Priority Score](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/priority-score).
+
+<div style={{ textAlign: "left" }}><Frame caption="View dependency details"><img src="/images/scan-fix-and-prevent/pr-checks-fix-dependencies-issue.png" alt="View issue details" /></Frame></div>
+
+* Click **Learn about this type of vulnerability** for [Snyk Learn](/developer-education-with-snyk-learn/snyk-learn) training.
+* Click **Show more detail** to view detailed information about the vulnerability from the [Snyk Vulnerability database](https://snyk.io/product/vulnerability-database/):
+
+<div style={{ textAlign: "left" }}><Frame caption="More information from the Snyk Vulnerability Database"><img src="/images/scan-fix-and-prevent/projects-vuln-db-info.png" alt="More information from the Snyk Vulnerability Database" /></Frame></div>
+
+### View fixes
+
+Snyk knowledge of the transitive dependencies in your Project makes it possible for Snyk to provide additional fix advice on the **Fixes** tab:
+
+<div style={{ textAlign: "center" }}><Frame caption="Project details Fixes tab"><img src="/images/scan-fix-and-prevent/project-details-fixes-tab.png" alt="Issue details Fixes tab" /></Frame></div>
+
+See [Fix your vulnerabilities](/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/manage-vulnerabilities/fix-your-vulnerabilities) for details.
+
+### View dependencies in Snyk Open Source
+
+Snyk uses the package manager for your application to build the dependency tree and display it in the **Dependencies** tab of the Project issues detail page for Open Source. This tab shows which components introduce a vulnerability, indicating how the dependency was introduced to the application.
+
+An example follows:
+
+<div style={{ textAlign: "left" }}><Frame caption="Issues detail page dependencies tab"><img src="/images/scan-fix-and-prevent/issues-detail-page-dependencies-tab.png" alt="Issues detail page dependencies tab" /></Frame></div>
