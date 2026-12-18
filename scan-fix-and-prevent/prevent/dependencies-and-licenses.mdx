@@ -1,0 +1,31 @@
+---
+title: "Dependencies and licenses"
+nav_context: "new"
+last_reviewed: "2026-10-09"
+last_reviewed_source: "bulk-sync"
+---
+
+<Info>
+
+**Note that this option** (viewing dependencies and licenses as a report across multiple projects in an organization/group) **is not available for Free and Team plan users.** Users of the Free plan can view a list of dependencies **per** [**project**](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/view-project-issues-fixes-and-dependencies#view-dependency-details) only, and Team plan users will also see license information in that same view.
+
+</Info>
+
+You can [view dependencies](/scan-fix-and-prevent/prevent/dependencies-and-licenses/view-dependencies) and [license information](/scan-fix-and-prevent/prevent/dependencies-and-licenses/view-licenses) for all Projects in your Group or Organization using the **Dependencies** option in your Group or Organization menu. <br />
+
+<Info>
+
+When you import or re-test a Project, changes are reflected on the **Dependencies** UI after a ten-second delay.
+
+</Info>
+
+For both dependencies and licenses, you can filter by Project or other filter criteria:
+
+* From the **Projects** dropdown, select specific Projects.
+* From the **Filters** dropdown, check the applicable boxes to filter by [Severity level](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/severity-levels) or Project type.
+
+<Info>
+
+Results from the Dockerfile Project type are filtered out by default in the filter criteria as they can result in duplication of results from scans of the images resulting from building the Dockerfiles. To match results from [Reporting API](/developer-tools/snyk-api/reference/reporting-api-v1/get-list-of-latest-issues) calls, either filter out Dockerfiles from the API results or turn on Dockerfiles in the Project type column of the filter.
+
+</Info>
