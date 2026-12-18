@@ -135,7 +135,7 @@ When scanning through an SCM integration, the methodology varies based on your P
 * Modern Projects (SDK-style): For modern `.csproj` formats, the scanner uses the .NET SDK directly to resolve dependencies, resulting in higher accuracy. The scanner can also scan any Project that the `dotnet` SDK can restore, including Projects that use `Directory.Build.props` files, `global.json`, or Central Package Management (`Directory.Packages.props`).
 * Legacy Projects (non-SDK style): For Projects that rely on `packages.config`, `project.json`, or XML-style `*.csproj`, `*.vbproj`, or `*.fsproj` files, the scanner uses static analysis to approximate the dependency graph based on standard NuGet algorithms.
 
-To improve accuracy, migrate to the [Universal Broker](/platform-administration/snyk-broker/universal-broker) and [enable](/platform-administration/snyk-broker/universal-broker/basic-steps-to-install-and-configure-universal-broker#enabling-the-universal-broker-for-enhanced-sca-scanning) it for Open Source Scanning.
+To improve accuracy, migrate to the [Universal Broker](/platform-administration/snyk-broker/universal-broker) and [enable](/platform-administration/snyk-broker/universal-broker/basic-steps-to-install-and-configure-universal-broker#integrate-your-connection-with-an-organization-that-uses-universal-broker) it for Open Source Scanning.
 
 ### .NET framework package pruning
 
