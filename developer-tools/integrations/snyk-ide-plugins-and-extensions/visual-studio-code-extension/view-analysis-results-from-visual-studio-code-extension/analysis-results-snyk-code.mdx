@@ -1,0 +1,41 @@
+---
+title: "Analysis results: Snyk Code"
+description: "How to view Snyk Code security results in the Visual Studio Code extension"
+nav_context: "classic"
+last_reviewed: "2026-08-13"
+last_reviewed_source: "focused-edit"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Analysis results: Snyk Code
+
+Snyk Code analysis shows security vulnerabilities in your code with every scan.
+
+### Snyk Code vulnerability window
+
+<Frame caption="Snyk Code vulnerability window"><img src="/images/developer-tools/snyk-code-vulnerability-window.png" alt="Snuk Code vulnerability window" /></Frame>
+
+The Snyk suggestion panel on the right of the results screen shows the Snyk Code Vulnerability name, the line it was found in, a suggestion for a fix, and an option to ignore, either in the entire file or a specific line.
+
+On the **Problems** tab of the Visual Studio Code results screen, you can see all Code issues found in your Project.
+
+<Frame caption="Visual Studio Code Problems tab"><img src="/images/developer-tools/visual-studio-code-problems-tab.png" alt="Visual Studio Code Problems tab" /></Frame>
+
+Snyk also includes a feedback mechanism to report false positives so others do not see the same issue (bottom left).
+
+### Snyk Code editor window
+
+The vulnerabilities are visible within the editor, with the detailed information available on hover.
+
+<Frame caption="Snyk Code editor window"><img src="/images/developer-tools/snyk-code-editor-window.png" alt="Snyk Code editor window" /></Frame>
+
+Choose **Quick Fix** to open the details panel for an issue using Code Action.
+
+You can also choose to ignore a suggestion, either a particular one or a recurring one in the current file, using **Quick Fix**.
+
+<Frame caption="Quick Fix menu"><img src="/images/developer-tools/quick-fix-menu.png" alt="Quick Fix menu" /></Frame>
+
+<Frame caption="Ignore options with issue detail"><img src="/images/developer-tools/ignore-options-issue-detail.png" alt="Ignore options with issue detail" /></Frame>

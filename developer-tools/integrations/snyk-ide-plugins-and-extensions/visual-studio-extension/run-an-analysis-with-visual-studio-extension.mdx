@@ -1,0 +1,42 @@
+---
+title: "Run an analysis with Visual Studio extension"
+description: "How to run a Snyk scan on your solution with the Visual Studio extension"
+nav_context: "classic"
+last_reviewed: "2026-10-16"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+## Run an analysis with Visual Studio extension
+
+Open your solution and click **Run scan**. Depending on the size of your solution and the time needed to build a dependency graph, it takes less than one or two minutes to get the vulnerabilities.
+
+<Frame caption="Run a scan"><img src="/images/developer-tools/runscan.png" alt="Run a scan" /></Frame>
+
+The extension provides two kinds of results:
+
+* Open Source vulnerabilities
+* Snyk Code issues
+
+### Open Source vulnerabilities
+
+Note that your solution must be built successfully in order to allow the CLI to pick up the dependencies and find the vulnerabilities.
+
+If you see only npm vulnerabilities or vulnerabilities that are not related to your C#/.NET Projects, your Project may not have been built successfully and thus not detected by the CLI. If you have difficulty or questions, submit a request to [Snyk Support](https://support.snyk.io).
+
+<Frame caption="Open Source vulnerabilities"><img src="/images/developer-tools/ossec.png" alt="Open Source vulnerabilities" /></Frame>
+
+### Snyk Code issues
+
+Snyk Code analysis shows a list of security vulnerabilities and code issues found in the application code. For more details and examples of how others fixed the issue, select a security vulnerability or a code security issue and examine the suggestions that Snyk provides.
+
+<Frame caption="Snyk suggestion panel"><img src="/images/developer-tools/codesec.png" alt="Snyk suggestion panel" /></Frame>
+
+The suggestions from Snyk include the recommendation of the Snyk engine using, for example, variable names in your code and the line numbers in red. You can also see:
+
+* Links to external resources that explain the bug pattern in more detail.
+* Tags that were assigned by Snyk, such as Security (the issue found is a security issue), Database (the issue is related to database interaction), or In Test (the issue is within the test code).
+* Code from open-source repositories that can be of help to see how others have fixed the issue.
