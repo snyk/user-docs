@@ -1,0 +1,37 @@
+---
+title: "Connect Factory Terminal/IDE to Snyk"
+description: "How to connect Droid in a terminal or IDE to the local Snyk MCP server"
+nav_context: "classic"
+last_reviewed: "2026-09-17"
+last_reviewed_source: "bulk-sync"
+---
+
+Connect Droid in your terminal or IDE to the local Snyk MCP server. Use the same user-level MCP configuration as the Factory App: `~/.factory/mcp.json`.
+
+<span id="install-factory-terminalide" />
+<span id="install-snyk-studio" />
+<span id="authenticate" />
+<span id="run-snyk-studio" />
+
+## Connect Droid to Snyk
+
+1. Follow the [Factory IDE integration instructions](https://docs.factory.com/ide-integrations) for your environment.
+2. Follow [Install the Snyk MCP server in Factory](/agent-security/agentic-security-with-snyk-studio/quickstart-guides/factory-guide#install-the-snyk-mcp-server-in-factory) to add the Snyk entry to `~/.factory/mcp.json`. Use this shared configuration for the Factory App and Droid.
+3. Run `snyk auth` as the developer who runs Droid. Open the repository and complete any Snyk repository-trust request.
+4. In Droid, use `/mcp` to inspect the Snyk connection and tool list. Ask the assistant to scan the repository:
+
+   ```text
+   Scan this repository for code and dependency vulnerabilities. Summarize the findings before making changes.
+   ```
+
+## Set up the Snyk MCP server
+
+For the configuration example and troubleshooting handoff, visit [Connect Factory to Snyk](/agent-security/agentic-security-with-snyk-studio/quickstart-guides/factory-guide). This setup provides agent-invoked MCP tools. It does not install Studio Secure at inception hooks or Agentic Development Security (ADS) Agent Behavior Governance hooks for Factory.
+
+## Secure at inception rules
+
+Use the [Factory project instructions](/agent-security/agentic-security-with-snyk-studio/quickstart-guides/factory-guide#secure-at-inception-rules) to request scans during development. Rules rely on the model following the instructions and do not guarantee scan execution. For the generic rule text, visit [Rules for manual MCP integrations](/agent-security/agentic-security-with-snyk-studio/directives#rules-for-manual-mcp-integrations).
+
+## Examples
+
+Use the [Factory scanning example](/agent-security/agentic-security-with-snyk-studio/quickstart-guides/factory-guide#examples) and check the actual tool calls and scan results.

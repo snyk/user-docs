@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadDescription</key>
+			<string>Keeps the Snyk ADS jobs, such as the scheduled scan, allowed in Login Items, and stops users switching them off.</string>
+			<key>PayloadDisplayName</key>
+			<string>Snyk ADS - Login Items</string>
+			<key>PayloadIdentifier</key>
+			<string>CF1087FF-35F2-4D31-830B-330CE1F167A2</string>
+			<key>PayloadOrganization</key>
+			<string>Snyk</string>
+			<key>PayloadType</key>
+			<string>com.apple.servicemanagement</string>
+			<key>PayloadUUID</key>
+			<string>CF1087FF-35F2-4D31-830B-330CE1F167A2</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>Rules</key>
+			<array>
+				<dict>
+					<key>Comment</key>
+					<string>Snyk ADS jobs</string>
+					<key>RuleType</key>
+					<string>TeamIdentifier</string>
+					<key>RuleValue</key>
+					<string>97QYW7LHSF</string>
+				</dict>
+			</array>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Keeps the Snyk ADS jobs, such as the scheduled scan, allowed in Login Items, and stops users switching them off.</string>
+	<key>PayloadDisplayName</key>
+	<string>Snyk ADS - Login Items</string>
+	<key>PayloadIdentifier</key>
+	<string>78FF30B9-9A29-48F4-A3BD-67A3DB763D52</string>
+	<key>PayloadOrganization</key>
+	<string>Snyk</string>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>78FF30B9-9A29-48F4-A3BD-67A3DB763D52</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
