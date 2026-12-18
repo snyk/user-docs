@@ -1,0 +1,46 @@
+---
+title: "View, add, and remove environments"
+description: "How to view, add, and remove Snyk cloud environments"
+nav_context: "classic"
+last_reviewed: "2026-09-17"
+last_reviewed_source: "bulk-sync"
+---
+
+import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+
+<NewNavigationBanner />
+
+To view all Snyk environments in an Organization, navigate to your Organization **Settings** > **Cloud environments**.
+
+The cloud environments table displays the following information for each environment:
+
+* Name
+* Native ID (for example, AWS account ID, Google project ID, Azure subscription, CLI)
+* Kind (for example, AWS, Google, Azure, CLI)
+* Date onboarded
+
+<Frame caption="The Snyk environments page in the Snyk Web UI"><img src="/images/scan-fix-and-prevent/snyk-cloud-environments-page.png" alt="The Snyk environments page in the Snyk Web UI" /></Frame>
+
+## Add a cloud environment
+
+To add a cloud environment, select the **Add environment** drop-down and select the cloud provider. Follow the steps in [AWS Integration: Web UI](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/cloud-platform-integrations/aws-integration/aws-integration-web-ui), [Google Cloud Integration: Web UI](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/cloud-platform-integrations/google-cloud-integration/google-cloud-integration-web-ui), or [Azure Integration: Web UI](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/cloud-platform-integrations/azure-integration-for-cloud-configurations/azure-integration-web-ui) to create the environment.
+
+<Frame><img src="/images/scan-fix-and-prevent/snyk-cloud-environments-page-add-env.png" alt="Add environment dropdown on the cloud environments page" /></Frame>
+
+You can also add an environment using the Snyk API:
+
+* [AWS Integration: API](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/cloud-platform-integrations/aws-integration/aws-integration-api)
+* [Google Cloud Integration: API](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/cloud-platform-integrations/google-cloud-integration/google-cloud-integration-api)
+* [Azure Integration: API](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/cloud-platform-integrations/azure-integration-for-cloud-configurations/azure-integration-api)
+
+## Remove a cloud environment
+
+To remove a cloud environment:
+
+1. In the **Actions** column, select the three dots for the environment you want to remove.
+2. Select **Remove**.
+3. In the confirmation modal, select **Yes, remove**.
+
+<Frame><img src="/images/scan-fix-and-prevent/snyk-cloud-remove-env-ui.png" alt="Removing a cloud environment" /></Frame>
+
+You can also remove an environment using the [Snyk API](/scan-fix-and-prevent/scan-with-snyk/snyk-iac/getting-started-with-cloud-scans/manage-cloud-environments/remove-a-cloud-environment#api).
