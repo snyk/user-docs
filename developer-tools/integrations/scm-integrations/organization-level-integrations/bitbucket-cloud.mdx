@@ -38,7 +38,7 @@ To ensure continued support and functionality, update your Bitbucket Cloud integ
 1. To give Snyk access to your Bitbucket account, set up a dedicated service account in Bitbucket with admin permissions. See the [Bitbucket documentation](https://support.atlassian.com/bitbucket-cloud/docs/grant-access-to-a-workspace/) to learn more about adding users to a workspace. The newly created user must have **Admin** permissions to all the repositories you need to monitor with Snyk.
 2. In Snyk, go to the **Integrations** page, open the **Bitbucket Cloud** card, and configure the **Account credentials**.
 3. In BitBucket, under the Personal settings, select **Atlassian account settings** > **Security** > **Create and manage API tokens**.
-4.  Follow the Bitbucket procedure to set up an API Token with the scopes as defined in [Bitbucket permission requirements](/developer-tools/integrations/scm-integrations/user-permissions-and-access-scopes#bitbucket-cloud-and-bitbucket-data-center-server-scopes).
+4.  Follow the Bitbucket procedure to set up an API Token with the scopes as defined in [Bitbucket permission requirements](/developer-tools/integrations/scm-integrations/user-permissions-and-access-scopes#bitbucket-cloud).
 
     See the [Bitbucket documentation](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/) for more details about the procedure.
 5. Enter the email and the [API key for the Bitbucket account](https://developer.atlassian.com/cloud/bitbucket/rest/intro/#api-tokens) you created, and **save** your changes.\
@@ -64,11 +64,11 @@ After the integration is in place, you will be able to use capabilities such as:
 * [Project monitoring and automatic fix pull requests](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud#project-monitoring-and-automatic-fix-pull-requests)
 * [Pull request testing](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud#pull-request-tests)
 
-**Project-level security reports**
+##### Project-level security reports {#project-level-security-reports}
 
 Snyk produces advanced [remediation reports](/scan-fix-and-prevent/prevent/analytics/reports-tab/remediation-reports) that let you explore the vulnerabilities found in your repositories and fix them immediately by opening a fix pull request directly to your repository, with the required upgrades or patches.
 
-**Project monitoring and automatic fix Pull Requests**
+##### Project monitoring and automatic fix Pull Requests {#project-monitoring-and-automatic-fix-pull-requests}
 
 Snyk scans your Projects on either a daily or a weekly basis. When new vulnerabilities are found, Snyk notifies you by email and by opening [automated pull requests](/scan-fix-and-prevent/fix/snyk-pull-or-merge-requests/enable-automatic-fix-prs) with fixes for your repositories.
 
@@ -85,7 +85,7 @@ For more information, see [Snyk automated pull requests](/scan-fix-and-prevent/f
 
 </Info>
 
-**Pull request tests**
+##### Pull request tests {#pull-request-tests}
 
 Snyk tests any newly created pull request in your repositories for security vulnerabilities and sends a build check to Bitbucket Cloud. You can see directly from Bitbucket Cloud whether or not the pull request introduces new security issues.
 
