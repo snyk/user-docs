@@ -2,4 +2,12 @@
 useDefault = true
 
 [allowlist]
-paths = ['''\.gitbook''', '''.*\/\.gitbook\/.*''']
+paths = [
+  '''\.gitbook''',
+  '''.*\/\.gitbook\/.*''',
+  # Vendored Snyk OpenAPI specs at their Mintlify location (openapi/ at the repo
+  # root, promoted from docs/openapi/ in user-docs-internal). Every match inside is
+  # an `example:` value, not a secret.
+  '''openapi/v1-api-spec\.yaml''',
+  '''openapi/rest-spec\.json''',
+]
