@@ -1819,7 +1819,7 @@ To resolve this, do one of the following:
 
 **Help Links:**
 
-* [https://docs.snyk.io/scan-with-snyk/project-repositories/snyk-repo-content-sync](/scan-with-snyk/project-repositories/snyk-repo-content-sync)
+* [https://docs.snyk.io/scan-with-snyk/project-repositories/snyk-repo-content-sync](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/import-project-repository/snyk-repo-content-sync)
 
 ### [SNYK-OS-DOTNET-0017](/scan-fix-and-prevent/prevent/error-catalog#snyk-os-dotnet-0017)
 
@@ -1839,6 +1839,27 @@ To resolve this, import the repository again. Snyk then creates one project for 
 
 * [https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#targetframework](https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#targetframework)
 * [https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#targetframeworks](https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#targetframeworks)
+
+### [SNYK-OS-DOTNET-0018](/scan-fix-and-prevent/prevent/error-catalog#snyk-os-dotnet-0018)
+
+**Floating package version used with package source cooldown**
+
+The `dotnet restore` command failed with NuGet error NU1020.
+
+This occurs because a `PackageReference` uses a floating version, such as `1.2.*`, while a package source in `nuget.config` sets `minPublishAgeHours`. NuGet calls this setting package source cooldown. From the .NET 11 SDK, restore rejects floating versions on these sources. Earlier SDKs ignored the setting.
+
+To resolve this, perform one of the following actions:
+
+1. Replace the floating version with an exact version, such as `1.2.3`. For centrally managed packages, change the `PackageVersion` in `Directory.Packages.props`.
+2. If your policy allows the package to skip the minimum publish age, add it to the `minPublishAgeExceptions` section of `nuget.config`.
+3. Remove `minPublishAgeHours`, or set it to `0`, on the package source. This removes the delay for every package from that source.
+
+**HTTP Status:** [422](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422)
+
+**Help Links:**
+
+* [https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1020](https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1020)
+* [https://learn.microsoft.com/en-us/nuget/consume-packages/minimum-package-publish-age](https://learn.microsoft.com/en-us/nuget/consume-packages/minimum-package-publish-age)
 
 ### [SNYK-OS-GO-0001](/scan-fix-and-prevent/prevent/error-catalog#snyk-os-go-0001)
 
@@ -1969,6 +1990,8 @@ The Go tool encountered a permissions error while fetching one of the private de
 The Snyk Go integration only supports private dependencies that are used inside the same Organization as the Project you are scanning.
 
 This error appears when Snyk is unable to properly access the authorization credentials for the requested private dependency. 
+
+If the Project uses a non-brokered GitHub Cloud App or GitHub Server App with full source code analysis disabled, Snyk does not pass SCM credentials to the Go scan. Broker the integration through Universal Broker, or enable full source code analysis.
 
 **HTTP Status:** [401](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401)
 
@@ -2264,7 +2287,7 @@ In order to solve this issue, refer to the specific details of this error messag
 
 **Help Links:**
 
-* [https://docs.snyk.io/integrate-with-snyk/package-repository-integrations](/supported-languages/supported-languages-list/java-and-kotlin/git-repositories-with-maven-and-gradle)
+* [https://docs.snyk.io/integrate-with-snyk/package-repository-integrations](/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/package-repository-integrations)
 
 ### [SNYK-OS-MAVEN-0018](/scan-fix-and-prevent/prevent/error-catalog#snyk-os-maven-0018)
 
