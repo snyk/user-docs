@@ -24,6 +24,12 @@ When the registry cannot apply a policy, it records the request as blocked. Open
 
 When a Cooldown policy skips vulnerability fixes, the registry records a download served before its cooldown ends as `served`. Open the request to see the version under **Intercepted versions** with the **Cooldown skipped** label, the cooldown rule, and the advisories the version fixes. Evo shows no action for the version and does not count it as a warning. For details, visit [Skip the cooldown for vulnerability fixes](/agent-security/evo-by-snyk/dependency-firewall/manage-dependency-firewall-policies#skip-the-cooldown-for-vulnerability-fixes).
 
+## Recognize a Known vulnerabilities decision
+
+Open the request to see the version under **Intercepted versions**. A Known vulnerabilities decision shows the label **Known vulnerability**, and the request drawer lists the advisories behind it as **Affected by**, each with its severity. A **Warn** policy records the match on downloads only, not on package listings. A **Block** policy records it on both.
+
+When Snyk could not check a version against advisory data, a **Block** policy blocks it and the request shows **Could not be checked for vulnerabilities**, with no advisories. Check the reason before assuming that an advisory affects the version. For details, visit [Known vulnerabilities](/agent-security/evo-by-snyk/dependency-firewall/manage-dependency-firewall-policies#known-vulnerabilities).
+
 ## Recognize an Unmaintained package block
 
 Open the request's **Decision** panel to see the matched rule and reason. For a 12-month threshold, the reason is `package has not had a release in the last 12 months`. A policy created in the UI has an ID such as `unmaintained-npm` or `unmaintained-pypi`.

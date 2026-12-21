@@ -15,6 +15,7 @@ Policy changes apply to the next request. To review changes, click **History** o
 | ------------------------- | -------------------------------------------------- | ----------------------- | ----------------------- | ----------------------- |
 | Known malware             | Snyk malware detection and third-party disclosures | Snyk malware detection and third-party disclosures | Third-party disclosures | Third-party disclosures |
 | Cooldown                  | Available                                          | Available               | Available               | Available               |
+| Known vulnerabilities     | Available                                          | Available               | Available               | Available               |
 | Unmaintained package      | Available                                          | Available               | Available               | Available               |
 | Exception list            | Available                                          | Available               | Available               | Available               |
 
@@ -81,6 +82,38 @@ To turn on the skip:
 4. In **Minimum severity**, select the lowest advisory severity whose fix skips the cooldown. The default is **High**.
 5. Click **Save changes**.
 
+### Known vulnerabilities
+
+Warns on or blocks package versions that a Snyk vulnerability advisory affects at or above a minimum severity. Evo does not add this policy by default. Add it for each ecosystem where you want it.
+
+| Setting          | Value                                                                                                                                  |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Minimum severity | **Low**, **Medium**, **High**, or **Critical**. Default: **High**                                                                      |
+| Action           | **Block** or **Warn**. Default: **Warn**                                                                                               |
+| Limit            | One Known vulnerabilities policy per ecosystem.                                                                                        |
+
+A version matches when at least one Snyk advisory affects it at or above the minimum severity. An advisory that has no severity does not match.
+
+* Severity comes from Snyk advisory data. Dependency Firewall does not apply severity overrides or ignores from Snyk Open Source Organization or Group policies.
+* Malicious package advisories belong to the **Known malware** policy, so this policy ignores them.
+* **Warn** serves the version and records the advisories in **Install requests**. Developers see no message. Evo records a warning on downloads only, not on package listings. Use **Warn** to assess the impact before you switch to **Block**.
+* **Block** removes matching versions from indexes, so the package manager resolves to the newest allowed version when one exists. When a developer requests a blocked version, the message names up to three advisories with their severity, then the number of other advisories. For details, visit [Developer experience with Dependency Firewall](/agent-security/evo-by-snyk/dependency-firewall/developer-experience-with-dependency-firewall).
+* The policy acts when a package is installed. It does not remove installed packages, and an advisory that Snyk publishes after an install does not change that install.
+
+<Warning>
+
+When Snyk cannot check the advisories for a version, a **Block** policy refuses that version and the message says Snyk could not check it. Only the versions that Snyk could not check are refused. For npm and NuGet, a package search fails when no advisory lookup succeeds, instead of leaving packages out of the results. A **Warn** policy serves the version.
+
+</Warning>
+
+To add the policy:
+
+1. In Evo, navigate to **Application Supply Chain** > **Policies**.
+2. Add a **Known vulnerabilities** policy for the ecosystem.
+3. In **Minimum severity**, select the lowest advisory severity that matches. The default is **High**.
+4. Select **Warn** or **Block**. The default is **Warn**.
+5. Click **Save changes**.
+
 ### Unmaintained package
 
 Blocks packages whose most recent release is older than a configured number of months.
@@ -119,11 +152,11 @@ Pin versions exactly. The exception list does not support range syntax. PyPI pac
 
 | Mode      | Behavior                                                      | Available for                                           |
 | --------- | ------------------------------------------------------------- | ------------------------------------------------------- |
-| **Block** | Removes matching versions from indexes and rejects downloads. | Known malware, Cooldown, and Unmaintained package.      |
-| **Warn**  | Serves matching versions and records the match.               | Cooldown and Unmaintained package.                      |
+| **Block** | Removes matching versions from indexes and rejects downloads. | Known malware, Cooldown, Known vulnerabilities, and Unmaintained package. |
+| **Warn**  | Serves matching versions and records the match.               | Cooldown, Known vulnerabilities, and Unmaintained package. |
 | **Allow** | Serves listed packages.                                       | Exception list, and when all other policies are disabled. |
 
-Use warn mode to assess Cooldown and Unmaintained package policies. Review **Install requests**, then switch to **Block**.
+Use warn mode to assess Cooldown, Known vulnerabilities, and Unmaintained package policies. Review **Install requests**, then switch to **Block**.
 
 For npm, a policy set to **Block** also has a **Message** section, where you can replace the next step that npm prints when the policy blocks every version of a package. For details, visit [Customize the npm instructions](/agent-security/evo-by-snyk/dependency-firewall/developer-experience-with-dependency-firewall#customize-the-npm-instructions).
 
@@ -147,7 +180,7 @@ Each Tenant starts with these enabled block policies for npm, PyPI, Go modules, 
 1. **Known malware**
 2. **Cooldown**, set to seven days
 
-Unmaintained package and Exception list policies are optional and are not enabled by default. Review the Cooldown before routing production traffic through the Snyk registry.
+Known vulnerabilities, Unmaintained package, and Exception list policies are optional and are not enabled by default. Review the Cooldown before routing production traffic through the Snyk registry.
 
 ## Policy history
 
