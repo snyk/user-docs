@@ -1,6 +1,6 @@
 ---
 title: "Map Snyk roles to Snyk API & Web permissions"
-description: "Find which Snyk role grants a permission in a Snyk-managed account"
+description: "Find which Snyk role or Snyk permission grants a permission in a Snyk-managed account"
 nav_context: "agnostic"
 last_reviewed: "2026-11-19"
 last_reviewed_source: "reviewed"
@@ -12,7 +12,7 @@ This page applies to Snyk-managed accounts. For details, visit [Understand Snyk-
 
 </Info>
 
-In a Snyk-managed account, you do not assign roles in Snyk API & Web. Snyk API & Web reads each user's Snyk roles and grants the permissions listed on this page. Use this page to choose the Snyk role a user needs.
+In a Snyk-managed account, you do not assign roles in Snyk API & Web. Snyk API & Web reads each user's Snyk roles and grants the permissions listed on this page. Use this page to choose the Snyk role a user needs, or the Snyk permissions to include in a custom role.
 
 ## Where each role applies
 
@@ -52,7 +52,48 @@ The Group Member role lets a user see the Organization but grants no permissions
 
 ## Custom roles
 
-Snyk API & Web supports the custom roles you create in Snyk. A custom role grants the permissions that match what it allows in Snyk. For example, a custom role that can create Projects in Snyk grants Create Target. If a user holds a built-in role and a custom role for the same Organization, the one that grants more applies.
+Snyk API & Web supports the custom roles you create in Snyk. A custom role grants a Snyk API & Web permission when it includes at least one of the Snyk permissions listed for it in the following tables. For example, a custom role with **Add Projects** grants Create Target. If a user holds a built-in role and a custom role for the same Organization, the one that grants more applies.
+
+### Tenant permissions
+
+| Snyk API & Web permission | Granted by |
+| --- | --- |
+| Account Settings | **Edit Tenant Details** (tenant.edit) |
+| Audit Log | **View Tenant Details** (tenant.read) |
+| Discovery | **Edit Tenant Details** (tenant.edit) |
+| Discovery Read-Only | **View Tenant Details** (tenant.read) |
+| Domain Management | **Edit Tenant Details** (tenant.edit) |
+
+### Group and Organization permissions
+
+Permissions given at the Group level in Snyk cascade down to every Organization of that Group. This means that a Snyk permission held through a Group role grants the Snyk API & Web permission in every Organization of that Group. The same Snyk permission held through an Organization role grants it in that Organization only.
+
+If the user holds a role at the Group level and another set directly on an Organization, the one that grants more applies in that Organization, as described earlier.
+
+| Snyk API & Web permission | Granted by any of |
+| --- | --- |
+| View Target | **View Projects** (org.project.read) |
+| Correlation Viewer | **View Projects** (org.project.read) |
+| Create Target | **Add Projects** (org.project.create) |
+| Delete Target | **Remove Projects** (org.project.delete) |
+| Start Scan | **Test Projects** (org.project.test) |
+| Start re-test | **Test Projects** (org.project.test) |
+| Correlation Admin | **Edit Projects** (org.project.edit) |
+| Change Target Settings | **Edit Projects** (org.project.edit), **Edit Project Attributes** (org.project.attributes.edit) |
+| Manage Credentials | **Edit Project Attributes** (org.project.attributes.edit) |
+| Change risk | **Edit Ignores** (org.project.ignore.edit) |
+| Change Finding State | **Create Ignores** (org.project.ignore.create), **Edit Ignores** (org.project.ignore.edit) |
+| Change Finding | **View Projects** (org.project.read), **Create Ignores**, **Edit Ignores**, **Create Jira Issues** (org.project.jira.issue.create), **View Jira Issues** (org.project.jira.issue.read), **Edit Project Tags** (org.project.tag.edit) |
+
+<Info>
+
+A role with only **View Projects** also grants Change Finding, because **View Projects** is one of the permissions that grants it. This is why the built-in Group Viewer role has Change Finding.
+
+</Info>
+
+A custom role cannot grant Scanning Agent Management, which only Tenant Admin has, or moving targets between Organizations, which only the built-in Tenant Admin and Group Admin roles have. No Snyk permission grants them at the Group or Organization level. A custom role grants nothing for Snyk permissions that are not listed here.
+
+You manage billing, users, roles, Organizations, and authentication in Snyk, so Snyk API & Web has no permissions for them.
 
 ## When a role change takes effect
 
