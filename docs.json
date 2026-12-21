@@ -49761,8 +49761,12 @@
   },
   "seo": {
     "metatags": {
-      "robots": "noindex",
       "og:image": "/assets/branding/og-image.png"
+    }
+  },
+  "integrations": {
+    "ga4": {
+      "measurementId": "G-X9SH3KP7B4"
     }
   },
   "errors": {
