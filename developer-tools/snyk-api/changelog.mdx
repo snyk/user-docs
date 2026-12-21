@@ -652,27 +652,27 @@ credentials, without the Snyk Broker.
 ## 2026-03-25 - Updated 2026-05-12 {#id-2026-03-25-updated-2026-05-12}
 
 ### GET - `/orgs/{org_id}/issues` - Updated {#get-orgs-org_id-issues-updated-3}
-- the `data/items/attributes/coordinates/items/remedies/items/description` response property`s maxLength was increased from `4096` to `20480` for the response status `200`
+- the `data/items/attributes/coordinates/items/remedies/items/description` response property's maxLength was increased from `4096` to `20480` for the response status `200`
 <img src="https://img.shields.io/badge/Breaking-yellow" alt="Badge" noZoom className="inline my-0 align-middle" />
-- the `data/items/attributes/description` response property`s maxLength was increased from `4096` to `20480` for the response status `200`
+- the `data/items/attributes/description` response property's maxLength was increased from `4096` to `20480` for the response status `200`
 <img src="https://img.shields.io/badge/Breaking-yellow" alt="Badge" noZoom className="inline my-0 align-middle" />
 
 ### GET - `/orgs/{org_id}/issues/{issue_id}` - Updated {#get-orgs-org_id-issues-issue_id-updated-3}
-- the `data/attributes/coordinates/items/remedies/items/description` response property`s maxLength was increased from `4096` to `20480` for the response status `200`
+- the `data/attributes/coordinates/items/remedies/items/description` response property's maxLength was increased from `4096` to `20480` for the response status `200`
 <img src="https://img.shields.io/badge/Breaking-yellow" alt="Badge" noZoom className="inline my-0 align-middle" />
-- the `data/attributes/description` response property`s maxLength was increased from `4096` to `20480` for the response status `200`
+- the `data/attributes/description` response property's maxLength was increased from `4096` to `20480` for the response status `200`
 <img src="https://img.shields.io/badge/Breaking-yellow" alt="Badge" noZoom className="inline my-0 align-middle" />
 
 ### GET - `/groups/{group_id}/issues` - Updated {#get-groups-group_id-issues-updated-3}
-- the `data/items/attributes/coordinates/items/remedies/items/description` response property`s maxLength was increased from `4096` to `20480` for the response status `200`
+- the `data/items/attributes/coordinates/items/remedies/items/description` response property's maxLength was increased from `4096` to `20480` for the response status `200`
 <img src="https://img.shields.io/badge/Breaking-yellow" alt="Badge" noZoom className="inline my-0 align-middle" />
-- the `data/items/attributes/description` response property`s maxLength was increased from `4096` to `20480` for the response status `200`
+- the `data/items/attributes/description` response property's maxLength was increased from `4096` to `20480` for the response status `200`
 <img src="https://img.shields.io/badge/Breaking-yellow" alt="Badge" noZoom className="inline my-0 align-middle" />
 
 ### GET - `/groups/{group_id}/issues/{issue_id}` - Updated {#get-groups-group_id-issues-issue_id-updated-3}
-- the `data/attributes/coordinates/items/remedies/items/description` response property`s maxLength was increased from `4096` to `20480` for the response status `200`
+- the `data/attributes/coordinates/items/remedies/items/description` response property's maxLength was increased from `4096` to `20480` for the response status `200`
 <img src="https://img.shields.io/badge/Breaking-yellow" alt="Badge" noZoom className="inline my-0 align-middle" />
-- the `data/attributes/description` response property`s maxLength was increased from `4096` to `20480` for the response status `200`
+- the `data/attributes/description` response property's maxLength was increased from `4096` to `20480` for the response status `200`
 <img src="https://img.shields.io/badge/Breaking-yellow" alt="Badge" noZoom className="inline my-0 align-middle" />
 
 ## 2026-03-25 - Updated 2026-05-01 {#id-2026-03-25-updated-2026-05-01}
@@ -979,8 +979,8 @@ credentials, without the Snyk Broker.
 
 #### GET - `/orgs/{org_id}/packages/{purl}/issues` - Updated
 
-* for the `query` request parameter `limit`, the type/format was changed from `number`/ ``to `integer`/`` ![Badge](https://img.shields.io/badge/Breaking-yellow)
-* for the `query` request parameter `offset`, the type/format was changed from `number`/ ``to `integer`/`` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* for the `query` request parameter `limit`, the type/format was changed from `number`/`""` to `integer`/`""` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* for the `query` request parameter `offset`, the type/format was changed from `number`/`""` to `integer`/`""` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * for the `query` request parameter `limit`, the max was set to `1000.00` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * for the `query` request parameter `limit`, the min was set to `1.00` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * for the `query` request parameter `offset`, the min was set to `0.00` ![Badge](https://img.shields.io/badge/Breaking-yellow)
@@ -1055,19 +1055,19 @@ credentials, without the Snyk Broker.
 
 **GET - `/orgs/{org_id}/issues` - Updated**
 
-* the `data/items/attributes/coordinates/items/representations/items/oneOf[subschema #3]/cloud_resource/resource/name` response property`s maxLength was unset from` 256`for the response status`200\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/items/attributes/coordinates/items/representations/items/oneOf[subschema #3]/cloud_resource/resource/name` response property's maxLength was unset from `256` for the response status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 
 **GET - `/orgs/{org_id}/issues/{issue_id}` - Updated**
 
-* the `data/attributes/coordinates/items/representations/items/oneOf[subschema #3]/cloud_resource/resource/name` response property`s maxLength was unset from` 256`for the response status`200\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/attributes/coordinates/items/representations/items/oneOf[subschema #3]/cloud_resource/resource/name` response property's maxLength was unset from `256` for the response status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 
 **GET - `/groups/{group_id}/issues` - Updated**
 
-* the `data/items/attributes/coordinates/items/representations/items/oneOf[subschema #3]/cloud_resource/resource/name` response property`s maxLength was unset from` 256`for the response status`200\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/items/attributes/coordinates/items/representations/items/oneOf[subschema #3]/cloud_resource/resource/name` response property's maxLength was unset from `256` for the response status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 
 **GET - `/groups/{group_id}/issues/{issue_id}` - Updated**
 
-* the `data/attributes/coordinates/items/representations/items/oneOf[subschema #3]/cloud_resource/resource/name` response property`s maxLength was unset from` 256`for the response status`200\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/attributes/coordinates/items/representations/items/oneOf[subschema #3]/cloud_resource/resource/name` response property's maxLength was unset from `256` for the response status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 
 #### 2025-09-28
 
@@ -1333,7 +1333,7 @@ credentials, without the Snyk Broker.
 * added the optional property `data/attributes/created_at` to the response with the `200` status
 * added the optional property `data/attributes/updated_at` to the response with the `200` status
 * the response property `data/attributes` became required for the status `200`
-* the `data/type` response`s property pattern` ^\[a-z]\[a-z0-9]_(\_\[a-z]\[a-z0-9]_)\*&#36;`was added for the status`200\`
+* the `data/type` response's property pattern `^[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*$` was added for the status `200`
 
 **2024-10-15 - Updated 2025-05-20**
 
@@ -1508,13 +1508,13 @@ credentials, without the Snyk Broker.
 
 **POST - `/orgs/{org_id}/policies` - Updated**
 
-* the `data/attributes/action/data/reason` request property`s maxLength was set to` 10000\`![Badge](https://img.shields.io/badge/Breaking-yellow)
-* the `data/attributes/name` request property`s maxLength was set to` 255\`![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/attributes/action/data/reason` request property's maxLength was set to `10000` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/attributes/name` request property's maxLength was set to `255` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 
 **PATCH - `/orgs/{org_id}/policies/{policy_id}` - Updated**
 
-* the `data/attributes/action/data/reason` request property`s maxLength was set to` 10000\`![Badge](https://img.shields.io/badge/Breaking-yellow)
-* the `data/attributes/name` request property`s maxLength was set to` 255\`![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/attributes/action/data/reason` request property's maxLength was set to `10000` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/attributes/name` request property's maxLength was set to `255` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 
 **GET - `/orgs/{org_id}/brokers/connections` - Added**
 
@@ -1679,7 +1679,7 @@ _Org level Policy APIs Access Notice:_ Access to our Org level Policy APIs is cu
 * added the optional property `data/attributes/created_at` to the response with the `200` status
 * added the optional property `data/attributes/updated_at` to the response with the `200` status
 * the response property `data/attributes` became required for the status `200`
-* the `data/type` response`s property pattern` ^\[a-z]\[a-z0-9]_(\_\[a-z]\[a-z0-9]_)\*&#36;`was added for the status`200\`
+* the `data/type` response's property pattern `^[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*$` was added for the status `200`
 
 **2024-10-15 - Updated 2024-11-28**
 
@@ -1784,7 +1784,7 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **GET - `/orgs/{org_id}/invites` - Updated**
 
-* the `data/items/attributes/role` response`s property type/format changed from` string`/`uuid`to`string`/`` for status` 200\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/items/attributes/role` response's property type/format changed from `string`/`uuid` to `string`/`""` for status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * removed the `org_invitation` enum value from the `data/items/type` response property for the response status `200`
 
 **2024-08-25 - Updated 2024-09-11**
@@ -1800,13 +1800,13 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **GET - `/orgs/{org_id}/apps` - Updated**
 
-* the `data/items/attributes/redirect_uris` response property`s minItems was decreased from` 1`to`0`for the response status`200\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/items/attributes/redirect_uris` response property's minItems was decreased from `1` to `0` for the response status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * the response property `data/items/attributes/client_id` became required for the status `200`
 * the response property `data/items/attributes/redirect_uris` became required for the status `200`
 
 **PATCH - `/orgs/{org_id}/apps/{client_id}` - Updated**
 
-* the `data/attributes/redirect_uris` response property`s minItems was decreased from` 1`to`0`for the response status`200\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/attributes/redirect_uris` response property's minItems was decreased from `1` to `0` for the response status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * removed the request property `data` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * added the new optional request property `access_token_ttl_seconds`
 * added the new optional request property `name`
@@ -1816,7 +1816,7 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **GET - `/orgs/{org_id}/apps/{client_id}` - Updated**
 
-* the `data/attributes/redirect_uris` response property`s minItems was decreased from` 1`to`0`for the response status`200\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/attributes/redirect_uris` response property's minItems was decreased from `1` to `0` for the response status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * the response property `data/attributes/client_id` became required for the status `200`
 * the response property `data/attributes/redirect_uris` became required for the status `200`
 
@@ -1908,7 +1908,7 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **DELETE - `/orgs/{org_id}/memberships/{membership_id}` - Added**
 
-* Remove a user\`s membership of the group.
+* Remove a user's membership of the group.
 
 **GET - `/groups/{group_id}/org_memberships` - Added**
 
@@ -2115,7 +2115,7 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **GET - `/orgs/{org_id}/targets` - Added**
 
-* Get a list of an organization\`s targets.
+* Get a list of an organization's targets.
 
 **GET - `/orgs/{org_id}/targets/{target_id}` - Added**
 
@@ -2141,7 +2141,7 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **GET - `/orgs/{org_id}/issues` - Added**
 
-* Get a list of an organization\`s issues.
+* Get a list of an organization's issues.
 
 **GET - `/orgs/{org_id}/issues/{issue_id}` - Added**
 
@@ -2149,7 +2149,7 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **GET - `/groups/{group_id}/issues` - Added**
 
-* Get a list of a group\`s issues.
+* Get a list of a group's issues.
 
 **GET - `/groups/{group_id}/issues/{issue_id}` - Added**
 
@@ -2327,7 +2327,7 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **GET - `/orgs/{org_id}/collections` - Added**
 
-* Return a list of organization\`s collections with issues counts and projects count.
+* Return a list of organization's collections with issues counts and projects count.
 
 **PATCH - `/orgs/{org_id}/collections/{collection_id}` - Added**
 
@@ -2347,7 +2347,7 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **GET - `/orgs/{org_id}/collections/{collection_id}/relationships/projects` - Added**
 
-* Return a list of organization\`s projects that are from the specified collection.
+* Return a list of organization's projects that are from the specified collection.
 
 **DELETE - `/orgs/{org_id}/collections/{collection_id}/relationships/projects` - Added**
 
@@ -2507,7 +2507,7 @@ Going forward, Snyk will expose one API specification per version-date, rather t
 
 **PATCH - `/groups/{group_id}/service_accounts/{serviceaccount_id}` - Added**
 
-* Update the name of a group\`s service account by its ID.
+* Update the name of a group's service account by its ID.
 
 **GET - `/groups/{group_id}/service_accounts/{serviceaccount_id}` - Added**
 
@@ -2554,7 +2554,7 @@ Note, after the first image in a repository gets added, a versioning schema cann
 
 **PATCH - `/custom_base_images/{custombaseimage_id}` - Added**
 
-* Updates a custom base image\`s attributes
+* Updates a custom base image's attributes
 
 **GET - `/custom_base_images/{custombaseimage_id}` - Added**
 
@@ -2589,14 +2589,14 @@ Note, after the first image in a repository gets added, a versioning schema cann
 **POST - `/orgs/{org_id}/invites` - Updated**
 
 * added the new required request property `data` ![Badge](https://img.shields.io/badge/Breaking-yellow)
-* the `data/attributes/role` response`s property type/format changed from` string`/`` to` string`/`uuid`for status`201\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/attributes/role` response's property type/format changed from `string`/`""` to `string`/`uuid` for status `201` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * removed the request property `email` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * removed the request property `role` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * added the new `org_invitation` enum value to the `data/type` response property for the response status `201` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 
 **GET - `/orgs/{org_id}/invites` - Updated**
 
-* the `data/items/attributes/role` response`s property type/format changed from` string`/`` to` string`/`uuid`for status`200\` ![Badge](https://img.shields.io/badge/Breaking-yellow)
+* the `data/items/attributes/role` response's property type/format changed from `string`/`""` to `string`/`uuid` for status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 * added the new `org_invitation` enum value to the `data/items/type` response property for the response status `200` ![Badge](https://img.shields.io/badge/Breaking-yellow)
 
 **2023-04-17**
