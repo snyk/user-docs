@@ -142,7 +142,7 @@ Now the regex looks like this:
 The optional flavor is last. Add another MATCH group here and make it optional:
 
 ```regex
-(?:\_(?<M1>.*))?
+(?:\-(?<M1>.*))?
 ```
 
 This avoids getting `slim` recommended if it is not in use and only gets `slim` recommended if it is being used.
@@ -226,7 +226,7 @@ For information on the regex syntax, see [Regular expression syntax flavor](/sca
 
 This error can happen if an expression is passed that contains unsupported regex features such as lookahead assertions and backreferences.
 
-For example `(?<thing>.+)_\\k<thing>/`.
+For example `(?<thing>.+)_\k<thing>/`.
 
 #### How to fix it {#how-to-fix-it-1}
 

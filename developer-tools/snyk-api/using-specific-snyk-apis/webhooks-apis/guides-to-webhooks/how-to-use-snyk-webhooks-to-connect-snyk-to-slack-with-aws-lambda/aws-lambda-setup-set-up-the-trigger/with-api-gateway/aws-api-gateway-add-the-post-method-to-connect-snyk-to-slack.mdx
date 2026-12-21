@@ -18,14 +18,18 @@ Follow these steps to add the POST Method:
     Select **Default Timeout**.
 5. In the **Resources**, click the new **POST** method.
 6. Click **Integration Request** (top right on the AWS Gateway POST method execution screen).
-7. Scroll to the bottom and add a **Mapping Template** with **application/json Content-Type**. To the template add the following code:\
-   `{`\
-   `"method": "$context.httpMethod",`\
-   `"body" : $input.json('$'),`\
-   `"headers": {`\
-   `#foreach($param in $input.params().header.keySet())`\
-   `"$param": "$util.escapeJavaScript($input.params().header.get($param))"`\
-   `#if($foreach.hasNext),#end #end`\
-   `}`\
-   `}`
+7. Scroll to the bottom and add a **Mapping Template** with **application/json Content-Type**. To the template add the following code:
+
+   ```
+   {
+     "method": "$context.httpMethod",
+     "body" : $input.json('$'),
+     "headers": {
+       #foreach($param in $input.params().header.keySet())
+       "$param": "$util.escapeJavaScript($input.params().header.get($param))"
+       #if($foreach.hasNext),#end #end
+     }
+   }
+   ```
+
 8. Verify that the **Mapping Template** shows the code you added.
