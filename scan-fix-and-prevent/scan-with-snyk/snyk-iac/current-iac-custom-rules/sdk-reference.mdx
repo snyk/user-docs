@@ -62,18 +62,20 @@ The mandatory name of the rule you want to define. This generates a `rules/` fol
 
 The scaffolded folder structure looks like this:
 
-`rules`\
-`└── RULE`\
-`├── fixtures`\
-`├── allowed.<extension>`\
-`└── denied.<extension>`\
-`├── main.rego`\
-`└── main_test.rego`\
-`lib`\
-`└── testing`\
-`└── main.rego`\
-`└── tfplan.rego`\
-`└── main.rego`
+```
+rules
+└── RULE
+    ├── fixtures
+    │   ├── allowed.<extension>
+    │   └── denied.<extension>
+    ├── main.rego
+    └── main_test.rego
+lib
+├── testing
+│   ├── main.rego
+│   └── tfplan.rego
+└── main.rego
+```
 
 Note: the rule name cannot contain any whitespace or start with `SNYK-`.
 

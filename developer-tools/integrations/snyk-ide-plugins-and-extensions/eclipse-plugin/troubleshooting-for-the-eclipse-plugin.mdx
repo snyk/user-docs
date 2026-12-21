@@ -87,11 +87,35 @@ If you are facing issues installing Eclipse plugins, it might be due to the inco
 
 You are now ready to install any Eclipse plugin of your choice.
 
-An example follows showing how the `eclipse.ini` file could look after adding the path to the JDK 17 or higher version. The last line is the relevant change; the rest of the file can be touched, but does not need to be.
+An example follows showing how the `eclipse.ini` file could look after adding the path to the JDK 17 or higher version. The relevant change is the `-vm` line and the path on the line after it. Place them before `-vmargs`, because Eclipse passes everything after `-vmargs` to the JVM. You do not need to change the rest of the file.
 
-`-startup plugins/org.eclipse.equinox.launcher_1.6.200.v20210416-2027.jar --launcher.library plugins/org.eclipse.equinox.launcher.win32.win32.x86_64_1.2.200.v20210429-1609 -product org.eclipse.epp.package.jee.product -showsplash org.eclipse.epp.package.common --launcher.defaultAction openFile --launcher.appendVmargs -vmargs -Dosgi.requiredJavaVersion=11 -Xms256m -Xmx2048m --add-modules=ALL-SYSTEM --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -vm C:\\Program Files\\Java\\jdk-17.0.1\\bin`
+```ini
+-startup
+plugins/org.eclipse.equinox.launcher_1.6.200.v20210416-2027.jar
+--launcher.library
+plugins/org.eclipse.equinox.launcher.win32.win32.x86_64_1.2.200.v20210429-1609
+-product
+org.eclipse.epp.package.jee.product
+-showsplash
+org.eclipse.epp.package.common
+--launcher.defaultAction
+openFile
+--launcher.appendVmargs
+-vm
+C:\Program Files\Java\jdk-17.0.1\bin
+-vmargs
+-Dosgi.requiredJavaVersion=11
+-Xms256m
+-Xmx2048m
+--add-modules=ALL-SYSTEM
+--add-opens=java.base/java.util=ALL-UNNAMED
+--add-opens=java.base/java.lang=ALL-UNNAMED
+--add-opens=java.base/java.io=ALL-UNNAMED
+--add-opens=java.base/java.nio=ALL-UNNAMED
+--add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+```
 
-Ensure you replace `C:\\\\Program Files\\\\Java\\\\jdk-17.0.1\\\\bin` with the actual path where the JDK 17 or higher version is installed on your system.
+Ensure you replace `C:\Program Files\Java\jdk-17.0.1\bin` with the actual path where the JDK 17 or higher version is installed on your system.
 
 ### Application development and JDK version {#application-development}
 

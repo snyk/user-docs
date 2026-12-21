@@ -44,33 +44,28 @@ You can use the endpoint [Provision a user to the organizaton](/developer-tools/
 
 **Request model:**
 
-`{`
-
-`"email": "test@example.com",`
-
-`"rolePublicId": "",`
-
-`"role": "ADMIN"`
-
-`}`
+```json
+{
+  "email": "test@example.com",
+  "rolePublicId": "",
+  "role": "ADMIN"
+}
+```
 
 **Response model:**
 
-`{`
-
-`"email": "test@example.com",`
-
-`"rolePublicId": "",`
-
-`"role": "ADMIN",`
-
-`"created": Date`
-
-`}`
+```json
+{
+  "email": "test@example.com",
+  "rolePublicId": "",
+  "role": "ADMIN",
+  "created": Date
+}
+```
 
 <Info>
 
-Enterprise plan users can define their own customized [member roles](/platform-administration/user-management/user-role-management) and can use the`rolePublicId` for assignment.\
+Enterprise plan users can define their own customized [member roles](/platform-administration/user-management/user-role-management) and can use the `rolePublicId` for assignment.\
 \
 You can use either `role` or `rolePublicId` but not both in the same call.
 
@@ -84,25 +79,18 @@ The endpont [List pending user provisions](/developer-tools/snyk-api/reference/o
 
 **Response model:**
 
-`[`
-
-`....`
-
-`{`
-
-`"email": "test@example.com",`
-
-`"rolePublicId": "",`
-
-`"role": "ADMIN",`
-
-`"created": Date`
-
-`},`
-
-`....`
-
-`]`
+```json
+[
+  ....
+  {
+    "email": "test@example.com",
+    "rolePublicId": "",
+    "role": "ADMIN",
+    "created": Date
+  },
+  ....
+]
+```
 
 #### Delete pending user provision
 
