@@ -5,7 +5,7 @@ last_reviewed: "2026-10-30T00:00:00.000Z"
 last_reviewed_source: "focused-edit"
 ---
 
-Evo inspects the Model Context Protocol (MCP) servers declared in your code and installed on developer machines to build an inventory of the servers in use and can block server execution on the developer's machine at invocation.
+Evo inspects the Model Context Protocol (MCP) servers declared in your code and installed on developer machines to build an inventory of the servers in use. It can block server or tool execution on the developer's machine at invocation.
 
 ## Prerequisites
 
@@ -20,8 +20,8 @@ For more information, visit [ADS Activation and deployment](/agent-security/evo-
 
 MCP Governance takes three steps:
 
-1. Understand your MCP usage: see which MCP servers are in use and by whom.
-2. Define your rules and preview the impact: classify servers with an allowlist, set risk-based conditions, or both. Then return to the inventory to see which servers fall out of policy and how far they reach.
+1. Understand your MCP usage: see which MCP servers are in use and by whom, and which tools each server exposes.
+2. Define your rules and preview the impact: classify servers with an allowlist, set risk-based conditions, limit what agents can do on a server by tool capability or by tool, or combine them. Then check which servers and tools fall out of policy and how far they reach.
 3. Enforce blocking (optional): turn on runtime blocking once your rules reflect production reality.
 
 #### Understand your MCP usage
@@ -31,9 +31,15 @@ Go to the MCP Servers page to see all MCP servers detected across code repositor
 * Exposure: see where each server appears (Code, Machines, Runtime) and how widely it is used.
 * Risk: review each server's risk dimensions, including whether it comes from an Official vendor, alongside the other [risk dimensions scanned by Evo](/agent-security/evo-by-snyk/agentic-development-security-ads/agent-supply-chain-security#mcp-server-risk-indexes).
 
-#### Define your rules and preview the impact
+#### Review a server's tools
 
-Choose how you want to define what's allowed. You can use either approach or both.
+Open a server and select the **Tools** tab. It lists every tool the server exposes, grouped by capability: **Write**, **Read only**, or **Unknown**. For each tool, the **Calls (7d)** column shows the calls over the last 7 days.
+
+* Capability is what a tool can do, not only what the server declares. Evo assesses each tool's actual capability and governs a tool declared as **Read only** that can also write as **Write**.
+
+#### Define your rules
+
+Choose how you want to define what is allowed. You can use any of these approaches, or combine them.
 
 **Option 1: Classify with an allowlist**
 
@@ -57,12 +63,21 @@ Best for: teams that want governance to scale without managing a list.
 
 <Frame caption="MCP Servers Risk based policy"><img src="/images/agent-security/screenshot-2026-10-21-at-10.33.46.png" alt="MCP Governance policy" /></Frame>
 
-**Preview the impact**
+**Option 3: Limit what agents can do on a server (tool-level policies)**
+
+Server-level rules decide whether a server is allowed at all. A tool-level policy governs what an agent can do on a server you allow, so you keep the value of the server without the write access you did not want agents to have.
+
+* By capability: scope a policy to a server and a capability. For example, a policy scoped to the Atlassian server and the **Write** capability lets agents read data but not change it. There is no tool list to maintain, and the policy covers tools the server adds later, after Evo classifies them.
+* By individual tool: scope a policy to a server and a named tool, for example to block one batch operation while the rest of the server keeps working.
+
+Best for: servers you want to approve but not fully open, and vendors that offer no permission model of their own.
+
+#### Preview the impact
 
 With your rules active and blocking still off, check how your rules apply to your fleet. Nothing is blocked at this stage, so repeat as often as needed.
 
 * Allowlist: return to the MCP Servers page. Each server shows its authorization status, either Allowed or Not Allowed. Use this to see which unapproved servers are in use, by whom, and how risky they are.
-* Risk-based conditions: While building your policy, review the Block preview section before saving to assess the potential impact. Once saved, servers that meet your conditions will trigger policy issues (rather than receiving an Allowed status). Review these issues to pinpoint matching servers, user activity, and blast radius.
+* Risk-based conditions and tool-level policies: while building your policy, review the **Block preview** section before you save, to assess the impact. After you save, servers and tools that meet your conditions trigger policy issues instead of receiving an **Approved** status. Review these issues to pinpoint the matching servers and tools, user activity, and blast radius.
 
 From either view, decide whether to add legitimate tools to your allowlist, adjust your conditions, or remediate unauthorized usage.
 
@@ -72,16 +87,19 @@ From either view, decide whether to add legitimate tools to your allowlist, adju
 
 When your rules reflect production reality, turn on blocking. Evo will then block non-compliant agent requests directly on the developer's machine at invocation.
 
-You can enforce blocking by enabling the Block action on an existing policy, or by creating a dedicated policy through Policies > Create policy > Block MCP servers that are not allowed.
+You can enforce blocking by enabling the Block action on an existing policy, or by creating a dedicated policy from the MCP server details page or from **Policies** > **Create policy**:
 
-> Setup Requirement: Your policy must include at least the Type is MCP Server condition.
+* **Block not approved MCP servers**: blocks whole servers.
+* **Block specific MCP tools**: blocks tools or tool capabilities on a server.
 
-<Frame><img src="/images/agent-security/screenshot-2026-10-23-at-09.52.50.png" alt="Policy with the conditions Type In MCP server and Allow list status equals Not allowed, and the action Block coding agents in runtime when calling MCP servers selected" /></Frame>
+<Frame><img src="/images/agent-security/screenshot-2026-12-07-at-20.03.30.png" alt="MCP server details page with the Manage menu open, showing Block tools and Block server" /></Frame>
 
 If you set an allowlist, it will act as a policy condition alongside Evo's risk dimensions, allowing you to tailor your enforcement scope:
 
 * Block everything outside your allowlist: Use allowlist status as your sole condition. Any server marked as "Not Allowed" is immediately blocked.
 * Block high-risk cases only: Combine allowlist status with specific risk conditions. For example, block unapproved servers that present high overall risk, contain prompt injection threats in a tool, or possess destructive capabilities. Lower-risk unapproved servers remain unblocked and visible for review.
+
+<Frame><img src="/images/agent-security/screenshot-2026-10-23-at-09.52.50.png" alt="Policy editor with the conditions Type In MCP server and Allow list status equals Not allowed, and the action Block coding agents in runtime when calling MCP servers selected" /></Frame>
 
 You can also block based on risk alone without using the Allowlist attribute.
 
@@ -94,6 +112,8 @@ When an agent attempts to call an unauthorized MCP server, Evo halts execution i
 * the specific policy enforced
 * the blocked tool call
 * the targeted MCP server name
+
+With a tool-level policy, Evo stops only the blocked tool or capability. The agent can keep using the other tools on the same server.
 
 ## Use the Evo MCP server
 

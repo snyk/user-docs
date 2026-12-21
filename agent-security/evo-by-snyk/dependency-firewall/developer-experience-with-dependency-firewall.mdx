@@ -29,10 +29,12 @@ A lockfile, pinned dependency, or cache can request an exact blocked version. Th
 | Known malware        | `package was removed from npm as malware; only a placeholder remains`    |
 | Known malware        | `version could not be verified as safe`                                  |
 | Cooldown             | `version is younger than the minimum allowed age`                        |
+| Known vulnerabilities | `version is affected by SNYK-JS-EXAMPLE-1234567 (high), at or above the high threshold` |
+| Known vulnerabilities | `version could not be checked for known vulnerabilities`                |
 | Unmaintained package | `package has not had a release in the last 12 months`                    |
 | None                 | `package temporarily unavailable`                                        |
 
-The first Known malware reason is a third-party disclosure, and the second is malware detection by Snyk, which applies to npm and PyPI. The placeholder reason applies to npm only. The Unmaintained package reason names the configured threshold. `package temporarily unavailable` means the registry could not apply the policy. For details, visit [Policy application failures](/agent-security/evo-by-snyk/dependency-firewall/dependency-firewall-limitations-and-troubleshooting#policy-application-failures).
+The first Known malware reason is a third-party disclosure, and the second is malware detection by Snyk, which applies to npm and PyPI. The placeholder reason applies to npm only. The Unmaintained package reason names the configured threshold. The first Known vulnerabilities reason names up to three advisories with their severity, highest first, followed by `and <number> more` when other advisories apply, and the configured minimum severity. The second Known vulnerabilities reason applies when Snyk could not check the version against advisory data. `package temporarily unavailable` means the registry could not apply the policy. For details, visit [Policy application failures](/agent-security/evo-by-snyk/dependency-firewall/dependency-firewall-limitations-and-troubleshooting#policy-application-failures).
 
 ## Block messages by ecosystem
 
@@ -94,9 +96,11 @@ npm and npx print npm notices. pnpm, Yarn, and bun ignore them and report only t
 | Known malware        | `it violates your Known malware policy because npm removed it as malware and only a placeholder remains`         |
 | Known malware        | `it violates your Known malware policy because Snyk could not verify it is free of malware`                      |
 | Cooldown             | `it violates your Cooldown policy because it was published less than 7 days ago`                                 |
+| Known vulnerabilities | `it violates your Known vulnerabilities policy because it is affected by SNYK-JS-EXAMPLE-1234567 (high), at or above the high threshold` |
+| Known vulnerabilities | `it violates your Known vulnerabilities policy because Snyk could not check it for known vulnerabilities`        |
 | Unmaintained package | `it violates your Unmaintained package policy because its latest release was published more than 12 months ago`  |
 
-The Cooldown and Unmaintained package reasons name the configured threshold.
+The Cooldown, Known vulnerabilities, and Unmaintained package reasons name the configured threshold. The first Known vulnerabilities reason lists up to three advisories. When the block has no advisories to name, the reason reads `affected by a known vulnerability`, followed by the threshold. When Snyk could not check a version, the notice tells the developer to try again in a few minutes instead of asking an administrator for an exception.
 
 #### Lockfile installs
 
@@ -123,14 +127,14 @@ The response body carries the sentence in `error`, with the reason and the match
 
 pnpm, bun, and Yarn 2 and later print only the status, for example `[ERR_PNPM_FETCH_403] GET …/left-pad-1.3.0.tgz: Forbidden - 403`. Inspect the request in **Install requests** to see the matched rule.
 
-Rule IDs identify the configured policy. Policies created in the UI use IDs such as `malware-npm`, `cooldown-npm`, or `unmaintained-npm`.
+Rule IDs identify the configured policy. Policies created in the UI use IDs such as `malware-npm`, `cooldown-npm`, or `unmaintained-npm`. Inspect the request in **Install requests** to see the ID of a Known vulnerabilities rule.
 
 #### Customize the npm instructions
 
 When a policy blocks every version of a package, the notice ends with instructions for the developer. The default is `No version is allowed. Choose another package or ask your Snyk admin for an exception.` An administrator can replace it for each npm policy, for example to name the channel where developers request an exception.
 
 1. In Evo, navigate to **Application Supply Chain** > **Policies**.
-2. Open an npm policy with the **Block** action: Known malware, Cooldown, or Unmaintained package.
+2. Open an npm policy with the **Block** action: Known malware, Cooldown, Known vulnerabilities, or Unmaintained package.
 3. Under **Message**, review the preview of the notice that npm prints.
 4. Turn on **Customize instructions** and enter your text. The preview shows it in place of the default.
 5. Click **Save changes**.
@@ -212,8 +216,9 @@ Go does not fall back to `direct` after this response. Remove or replace the mod
 1. Check the message for the policy and reason. If it does not name them, open the request in **Install requests**.
 2. For a Cooldown block, use a previous release or wait for the cooldown. The version becomes installable automatically.
 3. For a Known malware block, remove the dependency or replace it. If it is transitive, update the direct dependency that requires it.
-4. For an Unmaintained package block, choose a maintained alternative or ask an administrator to review the age threshold or an exception list entry. Installing an older version of the same package does not avoid this policy.
-5. For urgent cooldown blocks, an administrator can shorten the cooldown, use warn mode, or add an exception list entry. If the blocked version is the fix that a security advisory names, an administrator can let it skip the cooldown. For details, visit [Skip the cooldown for vulnerability fixes](/agent-security/evo-by-snyk/dependency-firewall/manage-dependency-firewall-policies#skip-the-cooldown-for-vulnerability-fixes).
+4. For a Known vulnerabilities block, install the newest allowed version, or upgrade to a version that no advisory at or above the threshold affects. If the message says Snyk could not check the version, try again in a few minutes. If no allowed version exists, ask an administrator to review the minimum severity or add an exception list entry.
+5. For an Unmaintained package block, choose a maintained alternative or ask an administrator to review the age threshold or an exception list entry. Installing an older version of the same package does not avoid this policy.
+6. For urgent cooldown blocks, an administrator can shorten the cooldown, use warn mode, or add an exception list entry. If the blocked version is the fix that a security advisory names, an administrator can let it skip the cooldown. For details, visit [Skip the cooldown for vulnerability fixes](/agent-security/evo-by-snyk/dependency-firewall/manage-dependency-firewall-policies#skip-the-cooldown-for-vulnerability-fixes).
 
 <Warning>
 

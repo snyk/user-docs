@@ -24,7 +24,7 @@ Dependency Firewall prevents risky packages on the install path. It does not ins
 
 If the registry cannot apply the policy, it rejects the request with HTTP `403` and marks it `degraded`, with the reason `package temporarily unavailable`.
 
-This occurs when the proxy cannot read policy, fetch or read upstream metadata, or apply policy. If malicious package intelligence is unavailable while the Known malware policy is enabled, affected versions are unverified and blocked.
+This occurs when the proxy cannot read policy, fetch or read upstream metadata, or apply policy. If malicious package intelligence is unavailable while the Known malware policy is enabled, affected versions are unverified and blocked. A Known vulnerabilities policy set to **Block** behaves the same way for the versions that Snyk cannot check against advisory data. A **Warn** policy serves them.
 
 Broad install failures with this reason need the same attention as any other outage. To confirm the cause of an individual request, open it in [Install requests](/agent-security/evo-by-snyk/dependency-firewall/review-dependency-firewall-install-requests) and check whether a blocked install displays **Degraded** or a policy decision. You cannot filter or count degraded requests in the interface.
 
@@ -36,6 +36,7 @@ Enforcement applies only to traffic sent through the registry. It does not cover
 * Direct traffic to public registries. Block direct egress separately.
 * Local caches, existing installations, virtual environments, or warm private package repository caches.
 * Ecosystems other than npm, PyPI, Go modules, and NuGet.
+* Advisories that Snyk publishes after an install. The Known vulnerabilities policy acts when a package is installed and does not remove installed packages.
 
 Deploy client configuration with fleet management. Bake it into CI images and base containers. Audit for drift.
 
@@ -98,7 +99,7 @@ If `latest` points to a blocked version, the proxy repoints it to the highest al
 
 ### Policy limits
 
-* Create one Known malware, Cooldown, Unmaintained package, and Exception list policy per ecosystem.
+* Create one Known malware, Cooldown, Known vulnerabilities, Unmaintained package, and Exception list policy per ecosystem.
 * Avoid exception list entries for known-malware blocks. Use them only to address a confirmed false positive.
 * Add up to 100 packages and 50 exact versions per package to an exception list.
 * Scope policy by Tenant, not Organization, Project, or repository.
@@ -117,6 +118,7 @@ If `latest` points to a blocked version, the proxy repoints it to the highest al
 | A prior build now fails for malware | Snyk identified the version as malicious. Replace the dependency. Waiting does not unblock it.                                                          |
 | Go `403 refused by the upstream`    | The public Go module mirror refused the module, for example as malicious. Replace the module. Go does not fall back to `direct` after a `403`.          |
 | A version is missing from the index | Policy filtered it. Review the package in **Install requests**.                                                                                         |
+| A version with a vulnerability is still installed | Confirm that a Known vulnerabilities policy exists for the ecosystem, that its action is **Block**, and that the advisory severity is at or above the **Minimum severity**. Dependency Firewall does not apply Snyk Open Source Organization or Group severity overrides, and an advisory with no severity does not match. A cached version in a private package repository or on a developer machine does not reach the registry. |
 | A security fix is still held by Cooldown | The skip serves only the exact version an advisory names, at or above the policy **Minimum severity**, on a **Block** cooldown. For details, visit [Skip the cooldown for vulnerability fixes](/agent-security/evo-by-snyk/dependency-firewall/manage-dependency-firewall-policies#skip-the-cooldown-for-vulnerability-fixes). |
 | No install request appears          | Traffic is not reaching the proxy. Check the client registry configuration and caches.                                                                  |
 | Installs are never blocked          | Confirm policies are enabled and use **Block**, not **Warn**. Confirm that no exception list entry is placed above the blocking policy in the policy order. |
