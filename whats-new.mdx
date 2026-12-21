@@ -377,7 +377,7 @@ The most recent updates include significant changes to the user docs, such as fe
 ### Snyk Code {#snyk-code-3}
 
 * The [Snyk Code Security policies](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/ignore-issues/consistent-ignores-for-snyk-code#manage-ignores-at-the-group-level-through-snyk-code-security-policies) documentation has been updated to clarify that Snyk Code Security policies are different to Snyk Security Policies.
-* The [Enable Snyk Agent Fix](/scan-fix-and-prevent/scan-with-snyk/snyk-code/manage-code-vulnerabilities/fix-code-vulnerabilities-automatically#enable-snyk-agent-fix) section has been enhanced with more details and clear configuration steps.
+* The [Enable Snyk Agent Fix](/scan-fix-and-prevent/scan-with-snyk/snyk-code/manage-code-vulnerabilities/fix-code-vulnerabilities-automatically#enable-snyk-agent-fix-in-the-snyk-web-ui) section has been enhanced with more details and clear configuration steps.
 
 ### Snyk CLI {#snyk-cli-6}
 
@@ -393,8 +393,8 @@ The most recent updates include significant changes to the user docs, such as fe
 ### Snyk Studio {#snyk-studio-1}
 
 * The [Agentic security with Snyk Studio](/agent-security) documentation has been restructured to accurately reflect the workflow you would go through when using Snyk Studio for the first time, and using the available [Quickstart guides](/agent-security/agentic-security-with-snyk-studio/quickstart-guides).
-* The [Snyk Studio Adoption](/agent-security/agentic-security-with-snyk-studio/usage-analytics) report is now available under [Redesigned analytics](/scan-fix-and-prevent/prevent/analytics/overview-tab#snyk-studio-adoption).
-* The [supported tools list](/agent-security#mcp-server-supported-tools) was updated to clarify that Snyk supports `snyk_send_feedback`.
+* The [Snyk Studio Adoption](/agent-security/agentic-security-with-snyk-studio/usage-analytics) report is now available under [Redesigned analytics](/scan-fix-and-prevent/prevent/analytics/overview-tab#key-performance-indicators).
+* The [supported tools list](/agent-security/agentic-security-with-snyk-studio/getting-started-with-snyk-studio#configure-the-snyk-mcp-profile) was updated to clarify that Snyk supports `snyk_send_feedback`.
 
 ### Snyk supported languages {#snyk-supported-languages-2}
 
@@ -474,7 +474,7 @@ The most recent updates include significant changes to the user docs, such as fe
 #### Snyk Broker
 
 * The [Universal Broker](/developer-tools/snyk-api/reference/universal-broker/list-broker-connections-for-a-given-organization) release status has transitioned to Generally Available.
-* The page [Upgrade an Organization from Classic Broker to Universal Broker](/platform-administration/snyk-broker/universal-broker/upgrade-an-organization-integration-from-classic-broker-to-universal-broker#migrating-multiple-organizations) has been updated with steps to migrate multiple Organizations at a time.
+* The page [Upgrade an Organization from Classic Broker to Universal Broker](/platform-administration/snyk-broker/universal-broker/upgrade-an-organization-integration-from-classic-broker-to-universal-broker#migrate-multiple-organizations) has been updated with steps to migrate multiple Organizations at a time.
 
 #### Snyk CLI {#snyk-cli-8}
 
@@ -527,7 +527,7 @@ The most recent updates include significant changes to the user docs, such as fe
 
 #### Snyk CLI {#snyk-cli-9}
 
-* [Experimental builds](/developer-tools/snyk-cli/releases-and-channels-for-the-snyk-cli#experimental-builds) information is now available for the CLI releases and channels.
+* [Experimental builds](/developer-tools/snyk-cli/releases-and-channels-for-the-snyk-cli#stable) information is now available for the CLI releases and channels.
 * The [AI-BOM](/developer-tools/snyk-cli/commands/aibom) Snyk CLI command is now available with any stable CLI release.
 * A new Snyk CLI analytics page is now available, providing information about [Essential Operational Analytics](/developer-tools/snyk-cli/snyk-cli-analytics#essential-operational-analytics) and [Optional Usage Analytics](/developer-tools/snyk-cli/snyk-cli-analytics#optional-usage-analytics).
 
@@ -554,7 +554,7 @@ The most recent updates include significant changes to the user docs, such as fe
 #### Snyk CLI {#snyk-cli-10}
 
 * MCP updates:
-  * [Updated the list of supported Snyk security tools into an AI system](/agent-security#mcp-server-supported-tools).
+  * [Updated the list of supported Snyk security tools into an AI system](/agent-security/agentic-security-with-snyk-studio/getting-started-with-snyk-studio#configure-the-snyk-mcp-profile).
   * Updated release status from experimental to [Early access](/snyk-release-process#legacy-release-statuses) and removed the experimental flag.
   * Added [Cursor](/agent-security/agentic-security-with-snyk-studio/quickstart-guides/cursor-guide) as a new supported agentic IDE for MCP.
 * PAT updates:
@@ -807,7 +807,7 @@ Information has been added about Snyk support for the Model Context Protocol (MC
 
 **Snyk API**
 
-* A prerequisites section has been added to the Group level of [GitHub integration](/developer-tools/integrations/scm-integrations/organization-level-integrations/github-enterprise#prerequisites), and more details about the [Pull personal repositories](/developer-tools/integrations/scm-integrations/group-level-integrations/github-for-snyk-essentials) option have been added to the same documentation page.
+* A prerequisites section has been added to the Group level of [GitHub integration](/developer-tools/integrations/scm-integrations/organization-level-integrations/github-enterprise#prerequisites-for-github-enterprise-integration), and more details about the [Pull personal repositories](/developer-tools/integrations/scm-integrations/group-level-integrations/github-for-snyk-essentials) option have been added to the same documentation page.
 * The [Set up Insights](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/set-up-insights) section was updated to emphasize the risk factors availability for each integration option.
 * The Snyk Runtime Sensor has been updated to reflect the importance of adopting it to achieve the most effective integration and to access its continuously expanded set of features.
 
@@ -883,6 +883,6 @@ The Snowflake Data Share section has been updated to include a [Data Share Dicti
 
 * **Snyk Reports:** The [issue column dictionary](/scan-fix-and-prevent/prevent/analytics/reports-tab/issue-columns-dictionary#issue-vulnerability-details) includes new filters and columns for Jira (JIRA ISSUES LIST, LATEST JIRA ISSUE) and EPSS (EPSS SCORE, EPSS PERCENTILE). This allows you to manage your work with Jira and to include EPSS in your prioritization steps.
 * **Snyk Security:** Snyk has improved the prioritization workflow and risk assessment by adopting [CVSS V4.0](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/severity-levels#severity-levels-and-cvss) as the default evaluation for new vulnerabilities.
-* **Fix code vulnerabilities automatically:** [DeepCode AI Fix](/scan-fix-and-prevent/scan-with-snyk/snyk-code/manage-code-vulnerabilities/fix-code-vulnerabilities-automatically#snyk-agent-fix-language-support) is now available in AWS Environments and JetBrains IDEs. If you use AWS multi-tenant environments, turn on the Snyk Preview [Snyk Code Fix Suggestions](/scan-fix-and-prevent/scan-with-snyk/snyk-code/manage-code-vulnerabilities/fix-code-vulnerabilities-automatically#enable-snyk-agent-fix) and retest with Snyk in your IDE.
+* **Fix code vulnerabilities automatically:** [DeepCode AI Fix](/scan-fix-and-prevent/scan-with-snyk/snyk-code/manage-code-vulnerabilities/fix-code-vulnerabilities-automatically) is now available in AWS Environments and JetBrains IDEs. If you use AWS multi-tenant environments, turn on the Snyk Preview [Snyk Code Fix Suggestions](/scan-fix-and-prevent/scan-with-snyk/snyk-code/manage-code-vulnerabilities/fix-code-vulnerabilities-automatically#enable-snyk-agent-fix-in-the-snyk-web-ui) and retest with Snyk in your IDE.
 
 </Accordion>
