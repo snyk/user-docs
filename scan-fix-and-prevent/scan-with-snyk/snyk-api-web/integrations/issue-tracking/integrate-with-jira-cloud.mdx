@@ -6,54 +6,85 @@ last_reviewed: "2026-08-03"
 last_reviewed_source: "bulk-sync"
 ---
 
-import NewNavigationBanner from "/snippets/new-navigation-banner.mdx";
+Connect Snyk API & Web to your Jira Cloud site to get two-way synchronization of your findings with Jira. Snyk sends a reported finding to Jira, and as soon as the finding is closed, Snyk triggers a retest. If the finding is fixed, the Jira issue remains closed. Otherwise, Snyk reopens it.
 
-<NewNavigationBanner />
+Jira Cloud and Jira Server are separate integrations. A Jira Cloud site has an address that ends in `.atlassian.net`. If you use a self-hosted Jira, visit [Integrate with Jira Server](/scan-fix-and-prevent/scan-with-snyk/snyk-api-web/integrations/issue-tracking/integrate-with-jira-server) instead.
 
-You can connect Snyk API & Web with either Jira Cloud or your own Jira Server instance. This gives you two-way synchronization of your findings with Jira. Snyk sends a reported finding to Jira, and as soon as the finding is closed, Snyk triggers a retest. If the finding is fixed, the Jira issue remains closed. Otherwise, Snyk reopens it.
+## Prerequisites
 
-Regardless of your Jira setup, you must choose which targets to synchronize and how, either manually or automatically.
+A Snyk API & Web account connects to one Jira site at a time, and a Jira site connects to one Snyk API & Web account.
 
-For information about integrating with Jira Server, visit [Integrate with Jira Server](/scan-fix-and-prevent/scan-with-snyk/snyk-api-web/integrations/issue-tracking/integrate-with-jira-server).
+To set up the integration, you need:
 
-## Configure Jira synchronization settings
+* Permission to install apps on your Jira Cloud site.
+* A Jira project for the findings. Visit [Prepare your Jira project](#prepare-your-jira-project).
+* A Snyk plan that includes the Jira Cloud integration in Snyk API & Web. If your plan does not include it, the **Jira Cloud** module asks you to upgrade.
 
-After connecting your Jira Cloud instance to Snyk, configure which targets to synchronize and how. The available options are the same for both Jira Cloud and Jira Server.
+## Step 1: Install the Snyk API & Web app in Jira {#step-1-install-the-snyk-api-and-web-app-in-jira}
 
-To set up the configuration, access the **Integrations** tab of your **Target Settings** and locate the **Jira Cloud** module, depending on the integration you configured.
+1. Open [Snyk API & Web in Jira](https://marketplace.atlassian.com/apps/1220207/snyk-api-web-in-jira) on the Atlassian Marketplace. You can also navigate to **Settings** > **Integrations**, or **Target settings** > **Integrations**, and click **Install Snyk API & Web on Atlassian Marketplace** in the **Jira Cloud** module.
+2. Install the app on your Jira site.
 
-### Project
+## Step 2: Connect Jira to Snyk API & Web {#step-2-connect-jira-to-snyk-api-and-web}
 
-Choose which Jira project to sync with.
+1. In Jira, click **Configure app**, then click **Connect to Snyk API & Web**. You can do this from the Marketplace page where you installed the app.
+2. Log in to Snyk API & Web with the account that owns the connection.
 
-### Issue Type
+Snyk API & Web confirms that your accounts are connected and takes you to the **Targets** list.
 
-Choose the type of issue for the findings.
+## Prepare your Jira project
 
-The available options depend on the project you chose. The same applies to the status and priority mapping that follows.
+Use an existing Jira project or create one. In the issue type you want to use for findings:
 
-### Automatically sync all findings
+* Add the **Priority** field.
+* Add **Invalid** and **Accepted risk** statuses to the workflow if you want to map those finding states.
+* Give a default value to every required custom field. Snyk API & Web does not fill custom fields, so Jira rejects issues that need one.
 
-If enabled, Snyk automatically synchronizes all findings, existing and future, with Jira. If disabled, you must choose individual findings to sync in each finding's details.
+## Step 3: Configure a target
 
-### Status mapping
+1. In Snyk API & Web, locate the target you want to configure and navigate to its **Target settings** > **Integrations**.
+2. In the **Jira Cloud** module, fill in the form:
+   * **Project**: the Jira project to sync with.
+   * **Issue Type**: the type of issue for the findings. The options depend on the project, and so do the mappings that follow.
+   * **Automatically sync all findings**: when enabled, Snyk synchronizes all findings, existing and future. When disabled, you choose individual findings to sync from the details page of each finding.
+   * **Status Mapping**: maps Snyk API & Web states to Jira statuses. You can use each Jira status only once for each project.
+     * **Not fixed** (required): the initial state, right after Snyk reports the finding.
+     * **Invalid** (optional): you manually mark the finding as a false positive.
+     * **Accepted risk** (optional): you manually accept the risk and choose not to fix the finding.
+     * **Fixed** (required): Snyk confirms that the finding is fixed.
+   * **Priority Mapping**: maps Snyk API & Web severities to Jira priorities. Each severity needs a Jira priority: **Critical**, **High**, **Medium**, and **Low**.
+3. Click **Save**.
 
-Maps Snyk API & Web status to Jira status:
+If you cannot use an issue type because it lacks the fields or statuses that the mappings need, the form says so. Choose another issue type, or add the missing field or status in Jira, then refresh the page and try again.
 
-* **Not Fixed**: The initial state of the finding, right after Snyk reports it.
-* **Invalid** (optional): The user changes the finding manually to report a false positive.
-* **Accepted Risk** (optional): The user changes the finding manually to acknowledge it but accept its risk and not fix it.
-* **Fixed**: Snyk confirms that the finding is fixed.
+## Remove the integration from a target
 
-You can use each Jira status only once for each project.
+In **Target settings** > **Integrations** > **Jira Cloud**, click **Delete**. This removes the Jira settings of that target. It does not uninstall the app.
 
-### Priority mapping
+## Disconnect Jira Cloud
 
-Maps Snyk API & Web severity to Jira priority:
+1. Navigate to **Settings** > **Integrations**.
+2. In the **Jira Cloud** module, click **Uninstall**.
+3. Confirm in the dialog.
 
-* **Critical**: A finding that represents a critical risk for the application and requires immediate remediation.
-* **High**: A finding that represents a high risk for the application, whose exploitation can relatively easily cause damage to the application.
-* **Medium**: A finding that alone is unlikely to cause damage to the application. However, if combined with another one, or in rare situations by itself, it can cause damage.
-* **Low**: Alone, a low-risk finding does not compromise your application, except in extreme situations. The attacker normally requires another higher-risk finding to take advantage of this one.
+Snyk API & Web stops synchronizing findings for every target in your account. On each target, Snyk clears the Jira project, issue type, and mappings, and unlinks findings from their Jira issues. The issues stay in Jira.
 
-After you finish, click **Save** so that you do not lose your changes.
+Uninstalling in Snyk API & Web does not remove the app from your Jira site. To connect again, follow [Step 2](#step-2-connect-jira-to-snyk-api-and-web) in Jira, then configure each target again. You can also uninstall **Snyk API & Web in Jira** in Jira, which disconnects the integration in the same way.
+
+## Troubleshoot the Jira Cloud integration
+
+### Selecting a project fails or the issue types do not load
+
+This usually means you connected your Jira Cloud site with the Jira Server integration. The two integrations use different formats, so the connection succeeds and lists projects but fails on issue types. Remove the Jira Server integration and follow this page from [Step 1](#step-1-install-the-snyk-api-and-web-app-in-jira).
+
+### "Jira Cloud project is not accessible"
+
+Snyk API & Web cannot reach the connected Jira site or project. This happens when the site was deleted or renamed, or when the project changed. Check the project in Jira, then connect your current site again, as described in [Step 2](#step-2-connect-jira-to-snyk-api-and-web).
+
+### Jira Cloud does not connect
+
+A Jira site can be linked to only one Snyk API & Web account. If the site is already linked to another account, uninstall **Snyk API & Web in Jira** from the Jira site, install it again, and connect from the account you want. Uninstalling stops the synchronization for the account that was linked, so check with its owner first.
+
+### Issues are not created in Jira
+
+Check that the target has a **Project** and an **Issue Type** saved, and that **Automatically sync all findings** is on or the finding has **Sync finding** turned on. Then check that the Jira issue type has no required custom field without a default value.
