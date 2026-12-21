@@ -49761,7 +49761,7 @@
   },
   "seo": {
     "metatags": {
-      "og:image": "/assets/branding/og-image.png"
+      "og:image": "https://docs.snyk.io/assets/branding/og-image.png"
     }
   },
   "integrations": {
