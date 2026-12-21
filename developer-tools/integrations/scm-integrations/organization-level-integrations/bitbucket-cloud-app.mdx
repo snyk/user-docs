@@ -15,60 +15,97 @@ import BitbucketCloudForgeMigrationBanner from "/snippets/bitbucket-cloud-forge-
 
 ## Bitbucket Cloud App
 
-The Bitbucket Cloud App is positioned to be the default Bitbucket Cloud integration
+The Bitbucket Cloud App is the default Bitbucket Cloud integration. Snyk builds the app on Atlassian Forge, the current Atlassian app framework, and distributes it through the Atlassian Marketplace as **Snyk Security for Bitbucket Cloud**. The regional apps are **Snyk Security for Bitbucket Cloud (US)** for `SNYK-US-02`, **Snyk Security for Bitbucket Cloud (EU)** for `SNYK-EU-01`, and **Snyk Security for Bitbucket Cloud (AU)** for `SNYK-AU-01`. Install the app for your Snyk region.
 
-The Bitbucket Cloud App integration lets you connect your Snyk Organization to a Bitbucket Cloud Workspace and get all Snyk's core SCM integration features:
+The Bitbucket Cloud App integration lets you connect your Snyk Organization to a Bitbucket Cloud workspace and get the core Snyk SCM integration features:
 
 * Continuously perform security scanning across all the integrated repositories
 * Detect vulnerabilities in your Open Source components
 * Provide automated fixes and upgrades
-* Provides developer teams with first-party visibility for security issues directly in the Bitbucket interface
+* Provide developer teams with first-party visibility of vulnerabilities in the Bitbucket interface
 
 <Info>
 
 Snyk recommends using the Bitbucket Cloud App integration for smoother integration and to ensure long-term support.
 
-If you are using the [Bitbucket Cloud API token integration](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud), see [Migrate a Bitbucket Cloud integration](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud#migrate-to-the-bitbucket-cloud-app) for more information.
-
 </Info>
 
-#### Setting up a Bitbucket Cloud App
+### Set up the Bitbucket Cloud App
 
-To give Snyk access to your Bitbucket account, you need to install the Snyk App on your Bitbucket Cloud workspace.
+To give Snyk access to your Bitbucket Cloud workspace, install **Snyk Security for Bitbucket Cloud** from the Atlassian Marketplace, then connect the app to your Snyk Organization from Bitbucket Cloud.
 
-<Info>
+<Warning>
 
-To install the Snyk App on your Bitbucket Cloud workspace, you must have **Admin** permissions for the Workspace in Bitbucket.
+If your workspace already uses the original Connect version of the app, do not follow these steps. Visit [Migrate the Bitbucket Cloud App to Forge](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app-forge-migration) instead, so that Snyk links the Forge app to your existing integration and keeps your Projects.
 
-</Info>
+To check which version your workspace uses, visit [Who must migrate](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app-forge-migration#who-must-migrate).
 
-1. In Snyk, navigate to **Integrations (Source control)**, then **Bitbucket Cloud App** tile, and click **Connect** to install the Snyk Bitbucket Cloud App on your Bitbucket Cloud workspace.
-2.  In the new Bitbucket tab, select the relevant workspace to connect to your Snyk Organization from the list and [**Grant access** to let Snyk](/developer-tools/integrations/scm-integrations/user-permissions-and-access-scopes#bitbucket-cloud-app-scopes):
+</Warning>
 
-    * Read your account information 
-    * Read and modify your repositories and their pull requests
-    * Read and modify your repositories' webhooks
+To set up the integration, you must have the following permissions:
 
-    <Frame caption="Allow access for Snyk to Bitbucket Cloud"><img src="/images/developer-tools/allow-access-snyk-bitbucket-cloud.png" alt="Allow access for Snyk to Bitbucket Cloud" width="563" /></Frame>
-3.  Grant access to your Snyk Organization when you're prompted.
+* **Admin** permissions for the workspace in Bitbucket Cloud
+* Permission to edit integrations in the Snyk Organization
 
-    <Frame caption="Allow Bitbucket Cloud access to your Snyk Organization"><img src="/images/developer-tools/bitbucket-cloud-permissions_10nov2022.png" alt="Allow Bitbucket Cloud access to your Snyk Organization" width="365" /></Frame>
+Without permission to edit integrations, the **Install from Atlassian Marketplace** button does not appear.
 
-    After you allow access to the Snyk Organization, the Snyk **Organization Settings** page opens and confirms that the Bitbucket Cloud App is connected.
+<Warning>
 
-After Snyk is integrated with Bitbucket Cloud, you can see the new Snyk security tab on the repository page and import and explore the issues and vulnerabilities for your repository Projects directly in Bitbucket.
+The Bitbucket Cloud App supports only a one-to-one connection: one Snyk Organization connects to one Bitbucket Cloud workspace. You cannot connect one workspace to several Snyk Organizations, or one Snyk Organization to several workspaces. To connect several workspaces, use a separate Snyk Organization for each workspace.
+
+</Warning>
+
+#### Install the app
+
+1. In Snyk, navigate to **Integrations** > **Source control** > **Bitbucket Cloud App**.
+2. In the **Install Snyk for Bitbucket Cloud** box, click **Install from Atlassian Marketplace**.\
+   The Atlassian Marketplace listing for **Snyk Security for Bitbucket Cloud** opens in a new tab.
+3. On the listing, review the [permissions that the app requests](/developer-tools/integrations/scm-integrations/user-permissions-and-access-scopes#bitbucket-cloud-app-scopes):
+   * Access and interact from outside of Atlassian
+   * View users
+   * View repositories
+   * Modify repositories
+   * View pull requests
+   * Modify pull requests
+   * View workspaces
+   * Share data with one domain outside of Atlassian: the Snyk API domain for your Snyk region, for example, `https://api.snyk.io`
+4. Click **Get app**.
+5. In **Select a site to install this app on**, select the workspace to connect and click **Install**.\
+   The list shows only the workspaces where you are an administrator.
+
+#### Connect the app to your Snyk Organization
+
+1. In Bitbucket Cloud, navigate to **Workspace settings** > **Forge Apps** > **Snyk Security for Bitbucket Cloud** > **Snyk Integration Settings**.
+2. In the **Connect Bitbucket with Snyk** box, click **Sign up or Log in** and log in to Snyk.
+3. On the **Bitbucket Cloud is requesting access permissions** page, review the access that the app requests in Snyk:
+   * Read and write access:
+     * Add new Projects
+     * Edit Organization integration information
+   * Read access:
+     * View Organization information, settings, and integration information
+     * View Project information and settings
+     * View Project dependencies, vulnerabilities, and other scan results
+4. In the **Give Bitbucket Cloud access to the following** list, select the Snyk Group that contains your Organization.
+5. Under **Give Bitbucket Cloud access to the following organizations**, select the **Select Organizations** option.
+6. In the **Organization** field, find the Organization to connect and select it. Select only one Organization.
+7. Click **Grant app access**.\
+   The **You successfully authorized Bitbucket** page opens. Close the tab.
+8. In Snyk, navigate to **Integrations** > **Source control** > **Bitbucket Cloud App** and refresh the page.\
+   When the setup is complete, the **Integration details** box lists your workspace under **Connected Bitbucket workspaces**.
+
+After you connect Snyk to Bitbucket Cloud, the **Snyk security** tab appears on the repository page. In this tab, you can import repositories and explore the issues and vulnerabilities for your repository Projects directly in Bitbucket.
 
 <Frame caption="Bitbucket security insights with Snyk Bitbucket Cloud App"><img src="/images/developer-tools/bbcloud-app_snyk-security_6oct2022.png" alt="Bitbucket security insights with Snyk Bitbucket Cloud App" /></Frame>
 
-#### Installing the Snyk App from Bitbucket Cloud
+### Installing the Snyk App from Bitbucket Cloud
 
-If you need to, you can also install the Snyk Bitbucket Cloud App integration while you are in Bitbucket Cloud.
+You can also start the installation from a repository in Bitbucket Cloud:
 
-In one of your Bitbucket Cloud workspaces, navigate to the **Security** tab in one of your repositories, click **Try now**, and follow the procedure.
+1. In Bitbucket Cloud, open a repository in the workspace to connect and navigate to **Security**.
+2. In the **Integrate security into your Bitbucket workspace with Snyk** section, click **Install Snyk**. This path installs the app for the `SNYK-US-01` region only. For any other Snyk region, follow the steps in [Install the app](#install-the-app).
+3. Follow the installation prompts, then connect the app to your Snyk Organization as described in [Connect the app to your Snyk Organization](#connect-the-app-to-your-snyk-organization).
 
-<Frame caption="Install the Snyk Bitbucket Cloud App from Bitbucket"><img src="/images/developer-tools/install-app-bbc_6oct-2022.png" alt="Install the Snyk Bitbucket Cloud App from Bitbucket" /></Frame>
-
-#### Adding Bitbucket repositories to Snyk
+### Adding Bitbucket repositories to Snyk
 
 After you connect Snyk to your Bitbucket Cloud account, you can select repositories for Snyk to monitor.
 
@@ -79,15 +116,15 @@ After you add them, Snyk scans the selected repositories for dependency files in
 
 The imported Projects appear on your **Projects** page and are continuously checked for vulnerabilities.
 
-#### Bitbucket integration features
+### Bitbucket integration features
 
 After the integration is in place, you can use capabilities such as:
 
-* [Project-level security reports](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app#project-level-security-reports)
-* [Pull request testing](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app#pull-request-tests)
-* [First-party interface in Bitbucket Cloud](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app#first-party-interface-in-bitbucket-cloud)
+* [Project-level security reports](#project-level-security-reports)
+* [Pull request testing](#pull-request-tests)
+* [First-party interface in Bitbucket Cloud](#first-party-interface-in-bitbucket-cloud)
 
-##### Project-level security reports {#project-level-security-reports}
+#### Project-level security reports
 
 Snyk produces advanced [remediation reports](/scan-fix-and-prevent/prevent/analytics/reports-tab/remediation-reports) that let you explore the vulnerabilities found in your repositories, and fix them immediately by opening a fix pull request directly to your repository, with the required upgrades or patches.
 
@@ -103,7 +140,7 @@ The example that follows shows a fix pull request opened by Snyk.
 
 To review and adjust the automatic fix pull request settings:
 
-1. In Snyk, go to **Organization settings** > **Integrations** > **Source control** > **Bitbucket Cloud App**, and click **Edit Settings**.
+1. In Snyk, navigate to **Organization settings** > **Integrations** > **Source control** > **Bitbucket Cloud App**, and click **Edit Settings**.
 2.  Scroll to the **Automatic fix PRs** section and configure the relevant options.
 
     <div style={{ textAlign: "left" }}><Frame caption="Automatic fix PR settings"><img src="/images/developer-tools/automatic-fix-pr-settings.png" alt="Automatic fix PR settings" /></Frame></div>
@@ -112,13 +149,13 @@ To review and adjust the automatic fix pull request settings:
 
 Unlike manual pull requests opened from the Bitbucket interface, Snyk pull requests are _not_ automatically assigned to the default reviewer set in your Bitbucket Cloud account.
 
-For more information, see [Automated pull request creation for new fixes](/scan-fix-and-prevent/fix/snyk-pull-or-merge-requests/enable-automatic-fix-prs).
+For more information, visit [Automated pull request creation for new fixes](/scan-fix-and-prevent/fix/snyk-pull-or-merge-requests/enable-automatic-fix-prs).
 
 </Info>
 
-##### Pull request tests {#pull-request-tests}
+#### Pull request tests
 
-Snyk tests any newly created pull request in your repositories for security vulnerabilities and sends a build check to Bitbucket Cloud. You can see directly from Bitbucket Cloud whether or not the pull request introduces new security issues.
+Snyk tests any newly created pull request in your repositories for security vulnerabilities and sends a build check to Bitbucket Cloud. You can see directly from Bitbucket Cloud whether the pull request introduces new vulnerabilities.
 
 The example that follows shows a Snyk pull request build check on the Bitbucket Cloud **Pull Request** page.
 
@@ -126,10 +163,10 @@ The example that follows shows a Snyk pull request build check on the Bitbucket 
 
 To review and adjust the pull request test settings, follow these steps:
 
-1. In Snyk, go to Organization settings > **Integrations** > **Source control** > **Bitbucket Cloud App**, and click **Edit Settings**.
-2. Scroll to **Default Snyk test for pull requests > Open Source Security & Licenses**, and configure the relevant options. See [Configure PR Checks](/scan-fix-and-prevent/prevent/pull-request-checks/configure-pull-request-checks) for more details.
+1. In Snyk, navigate to **Organization settings** > **Integrations** > **Source control** > **Bitbucket Cloud App**, and click **Edit Settings**.
+2. Scroll to **Default Snyk test for pull requests** > **Open Source Security & Licenses**, and configure the relevant options. For more information, visit [Configure PR Checks](/scan-fix-and-prevent/prevent/pull-request-checks/configure-pull-request-checks).
 
-##### First-party interface in Bitbucket Cloud {#first-party-interface-in-bitbucket-cloud}
+#### First-party interface in Bitbucket Cloud
 
 When you install the Snyk Bitbucket Cloud App integration in your Bitbucket workspace, the members of your workspace can import repositories and see the security issues related to their repositories in a dedicated Snyk security tab in Bitbucket Cloud.
 
@@ -137,31 +174,29 @@ When you install the Snyk Bitbucket Cloud App integration in your Bitbucket work
 
 <Warning>
 
-The first-party interface currently supports only the [Snyk Open Source](/scan-fix-and-prevent/scan-with-snyk/snyk-open-source) and [Snyk Container](/scan-fix-and-prevent/scan-with-snyk/snyk-container) products. Issues from other Snyk products do not show up on this page.
+The first-party interface supports only the [Snyk Open Source](/scan-fix-and-prevent/scan-with-snyk/snyk-open-source) and [Snyk Container](/scan-fix-and-prevent/scan-with-snyk/snyk-container) products. Issues from other Snyk products do not show up on this page.
 
 </Warning>
 
 You can **associate a first-party interface with a different Snyk account or Organization**.
 
-During the first-time Bitbucket Cloud App onboarding process, the first-party interface is associated with a specific Snyk Organization. This is the Snyk Organization to which Bitbucket users will import repositories and for which they will view Snyk issues.
+During the first-time Bitbucket Cloud App onboarding process, you associate the first-party interface with one Snyk Organization. Bitbucket users import repositories to this Organization and view its Snyk issues.
 
-To change the Snyk Organization after onboarding, go to the workspace settings > **Security for Bitbucket Cloud** > **Integration Settings** and click **Connect via a different Snyk user/organization**.
-
-<Frame caption="Create integration settings for a different Organization"><img src="/images/developer-tools/bbc-app-1st-party_change-org_6oct2022.png" alt="Create integration settings for a different Organization" /></Frame>
+To change the Snyk Organization after onboarding, navigate in Bitbucket Cloud to **Workspace settings** > **Forge Apps** > **Snyk Security for Bitbucket Cloud** > **Snyk Integration Settings** and click **Connect via a different Snyk user/organization**.
 
 The installation process begins again, and you can choose the relevant Snyk Organization.
 
-#### Required permission scopes for the Bitbucket Cloud App integration
+### Required permission scopes for the Bitbucket Cloud App integration
 
-For detailed information on the permissions required for this integration, see [Bitbucket permission requirements](/developer-tools/integrations/scm-integrations/user-permissions-and-access-scopes#bitbucket-cloud-app-scopes).
+For detailed information on the permissions required for this integration, visit [Bitbucket permission requirements](/developer-tools/integrations/scm-integrations/user-permissions-and-access-scopes#bitbucket-cloud-app-scopes).
 
-#### Disabling the Bitbucket Cloud App integration
+### Disabling the Bitbucket Cloud App integration
 
 <Warning>
 
-When you disconnect Snyk from your repository Projects, your credentials are removed from Snyk, and any integration-specific Projects that Snyk is monitoring are deactivated in Snyk.
+When you disconnect the integration, Snyk removes the integration credentials and deactivates the Projects that it monitors through this integration.
 
-If you choose to re-enable this integration later, you must re-enter your credentials and activate your Projects.
+To re-enable the integration later, repeat the steps in [Connect the app to your Snyk Organization](#connect-the-app-to-your-snyk-organization) and reactivate your Projects.
 
 </Warning>
 
@@ -170,10 +205,12 @@ To disable this integration, in **Organization settings** > **Integrations** > *
 1. In your list of integrations, select the Bitbucket Cloud App integration you want to deactivate and click **Edit settings** to open a page with the current status of your integration.\
    \
    The page includes sections that are specific to each integration, where you can manage your credentials, API key, Service Principal, or connection details.
-2. Scroll to the **Disconnect** section and click **Remove** to remove the integration.
+2. Scroll to the **Disconnect** section and click **Remove Bitbucket Cloud**.
 
 <Info>
 
-Disconnecting the integration from the Snyk side does not uninstall the app from your workspace in Bitbucket Cloud. To uninstall the Bitbucket app, navigate to your workspace settings in Bitbucket.org -<span>-</span>> Installed Apps and remove the Snyk Security for Bitbucket Cloud app.
+Disconnecting the integration in Snyk does not uninstall the app from your Bitbucket Cloud workspace. To uninstall the app, navigate in Bitbucket Cloud to **Workspace settings** > **Apps and features** > **Installed apps**. In the **Forge apps** section, click **Uninstall** for **Snyk Security for Bitbucket Cloud**.
+
+If the workspace still uses the original Connect app and you are not migrating to the Forge app, expand **Snyk Security for Bitbucket Cloud** in the **Connect apps** section and click **Remove**. If you are migrating, remove the Connect app only after Snyk confirms that it is safe. For details, visit [Remove the Connect app](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app-forge-migration#remove-the-connect-app).
 
 </Info>
