@@ -45,7 +45,10 @@ Provides quick insights into discovered repositories, enabling AppSec teams to e
 
 **Repositories tested**
 
-Use this widget to get an overview of all repositories discovered and the number of repositories that Snyk has not yet tested. Click the **Not Tested** section of the widget to see the full list of not-tested repositories. You can import all not-tested repositories into the correct Snyk Organization so that they can be tested.
+Use this widget to see the percentage of discovered repositories that Snyk counts as tested. Click **Not tested** to view the list.
+
+* If you have not imported a repository yet, [import it into the appropriate Snyk Organization](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/import-project-repository).
+* If you already imported a repository, check whether the Snyk products you enabled support any of its files. For example, if a repository contains only a README file and Snyk Secrets is not enabled, Snyk creates no Projects and the repository stays under **Not tested**. Importing it again with the same files and settings does not change the result.
 
 **Control coverage gaps**
 
