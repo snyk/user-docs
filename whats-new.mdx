@@ -2,11 +2,74 @@
 title: "What's new?"
 description: "Recent updates to Snyk products and documentation, including new features, changes, and knowledge base improvements"
 nav_context: "new"
-last_reviewed: "2026-12-04"
+last_reviewed: "2026-12-31"
 last_reviewed_source: "reviewed"
 ---
 
 The most recent updates include significant changes to the user docs, such as features added or removed, structural changes that affect how you find relevant information, and other improvements to enhance your interaction with the Snyk knowledge base.
+
+## December 2026
+
+### Evo by Snyk
+
+* Dependency Firewall is now in Open Preview and prevents malicious and untrusted public packages from reaching developer machines, CI/CD pipelines, and private package repositories. See [Dependency Firewall](/agent-security/evo-by-snyk/dependency-firewall).
+* A new Known vulnerabilities policy in Dependency Firewall warns on or blocks package versions affected by a Snyk vulnerability advisory at or above a minimum severity. A Cooldown policy that blocks packages can also allow a version to skip the cooldown when a security advisory names that version as the fix. See [Manage Dependency Firewall policies](/agent-security/evo-by-snyk/dependency-firewall/manage-dependency-firewall-policies).
+* MCP Governance now documents tool-level policies, which control what an agent can do on an allowed MCP server. Evo stops only the blocked tool or capability, and the agent can keep using the other tools on the same server. See [MCP Governance](/agent-security/evo-by-snyk/agentic-development-security-ads/agent-behavior-governance/mcp-governance).
+* A new tutorial shows Tenant Admins how to log in to Evo, give their team access, connect source code, and see their first assets in **Inventory**. See [Getting started with Evo by Snyk](/agent-security/getting-started/getting-started-with-evo-by-snyk).
+* Snyk adds separate Evo pages for roles and permissions, access troubleshooting, and the tools, supported features, and rate limits of the Evo MCP server. See [Roles and permissions](/agent-security/evo-by-snyk/roles-and-permissions), [Troubleshoot Evo access](/agent-security/evo-by-snyk/troubleshoot-evo-access), and [Evo MCP server tools](/agent-security/evo-by-snyk/platform-surfaces/evo-mcp-server/evo-mcp-server-tools).
+* A new Model Risk Score page explains how the score combines likelihood and impact, and a new Supported agents page lists agent support by operating system and describes Claude component detection. See [Model Risk Score](/agent-security/evo-by-snyk/ai-spm/risk-intelligence/risk-score) and [Supported agents](/agent-security/evo-by-snyk/agentic-development-security-ads/supported-agents).
+* Starting with version 1.99.0, the ADS installer registers a sync job by default in user mode and managed mode. The sync job keeps components up to date every 24 hours by default, without an MDM push. See [Activation and deployment](/agent-security/evo-by-snyk/agentic-development-security-ads/activation-and-deployment).
+* A new page explains how to deploy a macOS Login Items profile that keeps ADS allowed in the background, which prevents users from stopping the scheduled scan. The single-machine installation page also describes how to choose an **Installer version** under **Settings**. See [Allow ADS in Login Items on macOS](/agent-security/evo-by-snyk/agentic-development-security-ads/activation-and-deployment/allow-ads-in-login-items-on-macos) and [Install on a single machine](/agent-security/evo-by-snyk/agentic-development-security-ads/activation-and-deployment/install-on-a-single-machine).
+* Two new Continuous Offensive Security (COS) pages explain how to verify domain ownership and how Target Readiness checks whether COS can reach a target and log in as each test user before a scan. See [Verify Domain Ownership](/agent-security/evo-by-snyk/continuous-offensive-security-cos/targets/verify-domain-ownership) and [Validate your target readiness](/agent-security/evo-by-snyk/continuous-offensive-security-cos/targets/validate-your-target-readiness).
+
+### Platform administration
+
+* The capability control panel now lists Evo by Snyk capabilities and their billing units. These capabilities are off by default and start consuming credits only after a Tenant Admin enables them and billable usage occurs. See [Enable and disable capabilities](/platform-administration/snyk-platform-subscription/capability-control-panel).
+* The Ignore Approval Workflow now lets you approve or reject up to 50 ignore requests at a time, using **Manage selected**. See [Ignore Approval Workflow](/scan-fix-and-prevent/fix/prioritize-issues-for-fixing/ignore-issues/ignore-approval-workflow).
+* The Snyk documentation now explains how ignore expiry works with `snyk ignore` and in a hand-edited `.snyk` file. If you ignore an issue with `snyk ignore` and omit `--expiry`, the CLI sets the expiry to 30 days from that moment. See [Ignore](/developer-tools/snyk-cli/commands/ignore).
+
+### Snyk API
+
+* The Snyk REST API adds endpoints to create an upload revision, upload files to it, and seal it so that Snyk can process the files. See [Changelog](/developer-tools/snyk-api/changelog).
+* The Snyk REST API adds an optional `ignore_case` query parameter to the endpoints that list issues for a package, and a `dot_snyk_file_excludes_enabled` property to the Snyk Code settings endpoints. See [Changelog](/developer-tools/snyk-api/changelog).
+
+### Snyk API & Web
+
+* The Jira Cloud integration page adds guided setup steps and a troubleshooting section. Snyk sends a reported finding to Jira and starts a retest when the finding is closed. See [Integrate with Jira Cloud](/scan-fix-and-prevent/scan-with-snyk/snyk-api-web/integrations/issue-tracking/integrate-with-jira-cloud).
+* The role mapping page for Snyk-managed accounts now explains which Snyk permissions a custom role needs to grant permissions in Snyk API & Web. See [Map Snyk roles to Snyk API & Web permissions](/scan-fix-and-prevent/scan-with-snyk/snyk-api-web/managing-account/snyk-role-permission-mapping).
+
+### Snyk Code
+
+* Snyk Code adds a new security rule for Go and other languages: Use of non-post-quantum cryptography. See [Go rules](/scan-fix-and-prevent/scan-with-snyk/snyk-code/snyk-code-security-rules/go-rules).
+* Organization Admins can now choose whether Snyk Code applies the `exclude` options from `.snyk` files. When this setting is disabled, Snyk Code scans all files, including those that a `.snyk` file excludes. See [Exclude directories and files from Project import](/scan-fix-and-prevent/scan-with-snyk/snyk-projects/import-project-repository/exclude-directories-and-files-from-project-import).
+* Snyk Code technical specifications list the file extensions that Snyk Code analyzes and explain how Snyk Code attempts to convert other encodings, such as Latin-1 and Windows-1252, to UTF-8. See [Technical specifications and guidance](/supported-languages/technical-specifications-and-guidance).
+* The troubleshooting page for Snyk Code appearing disabled in an IDE now describes common causes, such as a different Organization selected in the plugin or a user who is not a member of that Organization. See [Snyk Code appears disabled](/developer-tools/integrations/snyk-ide-plugins-and-extensions/troubleshooting-ides/snyk-code-appears-disabled).
+
+### Snyk Integrations
+
+* The Bitbucket Cloud App page now describes how to install the Snyk app built on Atlassian Forge from the Atlassian Marketplace, with regional apps for SNYK-US-02, SNYK-EU-01, and SNYK-AU-01. Bitbucket workspaces that use the original Connect version need to follow the migration guide. See [Bitbucket Cloud App](/developer-tools/integrations/scm-integrations/organization-level-integrations/bitbucket-cloud-app).
+* Snyk documents the notifications it receives depending on the SCM integration and webhook configuration, including pushed code, pull request and merge request activity, comments, and GitHub merge queue activity. See [Snyk Pull or Merge Requests](/scan-fix-and-prevent/fix/snyk-pull-or-merge-requests).
+* The troubleshooting page for pull request checks now organizes help into a diagnosis order and a symptom lookup, with steps to fix a missing or inactive webhook and to handle merge queues that hang on a Snyk check. See [Troubleshoot PR checks](/scan-fix-and-prevent/prevent/pull-request-checks/troubleshoot-pr-checks).
+
+### Snyk Open Source
+
+* Snyk Open Source now supports PHP versions 5.2 through 8.6 and Swift versions from 3.0 up to 6.4. See [PHP](/supported-languages/supported-languages-list/php) and [Swift and Objective-C](/supported-languages/supported-languages-list/swift-and-objective-c).
+* Snyk Open Source now supports .NET 11, with all SDK versions. See [.NET (C# and VB.NET)](/supported-languages/supported-languages-list/.net).
+* The Snyk CLI now supports `sbt` 2 projects for Scala by using the built-in `dependencyTree` command, with no plugin required. This support requires Snyk CLI version 1.1309.0 or later. See [Scala](/supported-languages/supported-languages-list/scala).
+* The Artifactory Gatekeeper Plugin page now describes the data exchanged between Artifactory and Snyk and how to test Maven, npm, and pip packages with the REST API. See [Artifactory Gatekeeper Plugin](/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/manage-vulnerabilities/artifactory-gatekeeper-plugin).
+
+### Snyk Secrets
+
+* Snyk Secrets now supports custom regular expression suppression rules, which remove matching findings from scan results, in addition to rules that detect secrets. See [Custom RegEx for Secrets](/scan-fix-and-prevent/scan-with-snyk/snyk-secrets/custom-regex-for-secrets).
+* The Secrets scanning documentation for the Snyk CLI now explains that repository size and file-count limits apply to the plain text files that remain after Snyk filters out files outside the scan scope. The Secrets CLI page also documents `--remote-repo-url`. See [Secrets scanning in the Snyk CLI](/scan-fix-and-prevent/scan-with-snyk/snyk-secrets/secrets-scanning-in-the-snyk-cli) and [Secrets test](/developer-tools/snyk-cli/commands/secrets-test).
+
+### Other updates
+
+* The `snyk test` and `snyk monitor` commands add `--swift-cleanup-build-dir=false`, which keeps Swift build output in the `.build` folder instead of removing the temporary build folder after the scan. See [Test](/developer-tools/snyk-cli/commands/test) and [Monitor](/developer-tools/snyk-cli/commands/monitor).
+* Snyk Container now supports Alpine Linux 3.25. See [Operating system distributions supported by Snyk Container](/scan-fix-and-prevent/scan-with-snyk/snyk-container/how-snyk-container-works/operating-system-distributions-supported-by-snyk-container).
+* Remediation campaigns are in Early Access. The Remediation campaigns page now describes the sandbox toolchains and how campaigns handle npm, Yarn, and pnpm workspaces. See [Remediation campaigns](/scan-fix-and-prevent/fix/remediation-agent/remediation-campaigns).
+* The Snyk Learn deprecation notice now describes a partnership with Secure Code Warrior to help Snyk Learn customers transition. See [Developer security education and Snyk product training with Snyk Learn](/developer-education-with-snyk-learn/snyk-learn).
+* The Error Catalog adds SNYK-WS-9007, SNYK-WS-9008, SNYK-WS-9009, and SNYK-OS-DOTNET-0018. See [Error Catalog](/scan-fix-and-prevent/prevent/error-catalog).
 
 ## November 2026
 
